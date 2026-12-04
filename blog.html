@@ -44,6 +44,15 @@
       background: rgba(205, 167, 255, .22); border-left: 4px solid var(--island-lavender);
       color: var(--island-plum); text-indent: 0;
     }
+    .site-page .blog-essay .blog-essay-portrait {
+      max-width: 24rem;
+      margin: 1rem auto 1.35rem;
+    }
+    .site-page .blog-essay h4 {
+      color: var(--island-berry);
+      font-weight: 800;
+      margin: 1.15rem 0 0.4rem;
+    }
     .blog-soon { color: var(--island-plum); font-style: italic; font-size: .95rem; }
   </style>
   <script>document.documentElement.classList.add('js');</script>
@@ -68,7 +77,7 @@
     </header>
 
     <div class="blog-tabs" role="tablist" aria-label="Blog sections">
-      <button type="button" role="tab" id="tab-tech" data-tab="tech" aria-controls="panel-tech" aria-selected="true">💻 Tech <span class="blog-tab-count">6</span></button>
+      <button type="button" role="tab" id="tab-tech" data-tab="tech" aria-controls="panel-tech" aria-selected="true">💻 Tech <span class="blog-tab-count">9</span></button>
       <button type="button" role="tab" id="tab-life" data-tab="life" aria-controls="panel-life" aria-selected="false" tabindex="-1">🌸 Life <span class="blog-tab-count">4</span></button>
     </div>
 
@@ -76,6 +85,9 @@
       <div class="blog-panel-name">💻 Tech</div>
       <p class="blog-panel-lede">Code, AI, and what I've learned building things and working in engineering.</p>
       <ul class="blog-index" aria-label="Tech posts">
+        <li><a href="#i-could-stay-mad-or-i-could-teach">I Could Stay Mad, or I Could Teach</a><time class="blog-index-date" datetime="2026-12-03">Dec 3, 2026</time></li>
+        <li><a href="#ford-starbot-robotics">Ford Didn't Reinvent the Car. He Made It Cheaper. Robotics Needs the Same Move.</a><time class="blog-index-date" datetime="2026-12-02">Dec 2, 2026</time></li>
+        <li><a href="#make-it-well-make-it-cheap-make-it-scale">Make It Well. Make It Cheap. Make It Scale.</a><time class="blog-index-date" datetime="2026-12-02">Dec 2, 2026</time></li>
         <li><a href="#we-have-food-at-home">We Have Food at Home</a><span class="blog-index-date">Oct 30, 2026</span></li>
         <li><a href="#education-and-ai">Education Needs AI, and Not for the Reasons You Think</a><span class="blog-index-date">Essay + demo video</span></li>
         <li><a href="#technical-musings">Technical Musings</a><span class="blog-index-date">Oct 28, 2026</span></li>
@@ -83,6 +95,201 @@
         <li><a href="#the-manager">The Manager: Meeting Your Workplace Fate</a><span class="blog-index-date">Aug 15, 2025</span></li>
         <li><a href="#ai-ethics">AI Ethics in Software Development</a><span class="blog-index-date">Aug 12, 2025 · coming soon</span></li>
       </ul>
+
+    <article class="blog-post blog-essay" id="i-could-stay-mad-or-i-could-teach" aria-labelledby="i-could-teach-title" style="margin: 2rem 0; padding: 1.5rem;">
+      <h2 id="i-could-teach-title">I Could Stay Mad, or I Could Teach</h2>
+      <p class="blog-essay-meta"><a href="https://x.com/marisummerss">Mari Summers (@marisummerss)</a> · <time datetime="2026-12-03">December 3, 2026</time></p>
+
+      <p class="blog-essay-lede">In 4th grade, I announced I was going to Harvard. I meant it. I wanted an Ivy League school my whole life.</p>
+      <p>I went to a state school instead. No student loans, which I'm grateful for now. But back then I carried a serious chip on my shoulder.</p>
+      <p>A mentor gave me advice I took literally: watch everything the Ivy League and top-20 students are doing, and do the same. So I did. Every program, every internship cycle, every move.</p>
+      <p>It worked. I got hired at a prestigious finance firm. Finance is about as metric-driven as industries get, and in my interview the woman across the table said, "I had no idea this school existed, but your resume was good."</p>
+      <p>I got the job. And then I was reminded I went to a state school, constantly. I left that summer with a $15K scholarship to finish college, some emotional baggage, and no return offer because I didn't hit "exceeds."</p>
+      <p>That was my villain origin story.</p>
+
+      <h3>Fast forward</h3>
+      <p>I got into UC Berkeley, the #1 public university in the world. I thought, finally, I made it.</p>
+      <p>Then the illusion faded.</p>
+      <p>I'd use words like "myopic" or "provincial" and get blank stares. I made a Frankenstein joke I thought was hilarious, and no one could laugh with me.</p>
+      <p>my English teacher would love this</p>
+      <p>I mention Jean Valjean and no one knows who he is. Some of my peers can't read cursive.</p>
+      <p>And the life skills gap surprised me even more. My first formal job was as a server at 15. Between every internship there was a retail job. I was even a manager at Claire's for about 2.5 seconds. I've fixed the air conditioning in my own car. So when "let's do the dishes" ends with water all over the floor, or a broken sink turns into a committee meeting, yes, I got agitated.</p>
+      <p>Add San Francisco's constant need to mix business and pleasure. For the record: I don't drink. I don't do drugs. Please stop asking. I prefer a clean line between the two, because I think mixing them is bad for productivity and bad for business outcomes.</p>
+
+      <h3>So yes, I was triggered</h3>
+      <p>And I probably complained a lot.</p>
+      <p>But I believe in transmuting feelings. I'm upset about X, but I want outcome Z, so what bridges the gap?</p>
+      <p>I could be mad from sunup to sundown that my path was harder, while the people around me had more access and fewer of the skills I had to build to get here.</p>
+      <p>Or I could teach.</p>
+      <p>So I emailed the people I needed to email and asked about becoming a TA. Right around then, UC Berkeley announced its partnership with OpenAI.</p>
+      <p>I'm choosing to be the change I want to see. The chip on my shoulder doesn't have to be a weight. It can be the thing that makes me a better teacher, because I know exactly what it's like to be the one nobody expected in the room.</p>
+    </article>
+
+    <article class="blog-post blog-essay" id="ford-starbot-robotics" aria-labelledby="ford-starbot-title" style="margin: 2rem 0; padding: 1.5rem;">
+      <h2 id="ford-starbot-title">Ford Didn't Reinvent the Car. He Made It Cheaper. Robotics Needs the Same Move.</h2>
+      <img
+        class="blog-essay-hero"
+        src="/images/starbot-ford-robotics.png"
+        alt="Pink Starbot with green joint markers beside the subtitle: How better diagnostics can cut costs for robotics companies."
+        width="1500"
+        height="600"
+      />
+      <p class="blog-essay-meta"><time datetime="2026-12-02">December 2, 2026</time></p>
+
+      <p class="blog-essay-lede">The price to manufacture a robot is <strong>STEEP</strong>, which would probably make Henry Ford shake his head. He did not make America the leading force in the automotive industry of his era by making a product the average American could not afford. He dominated by making cars cheaper and faster, and by distributing them at scale.</p>
+
+      <h3>Modern Day</h3>
+      <p>On average, Chinese robots have been cheaper. That's the real competition, and pretending otherwise won't help.</p>
+      <p>Henry Ford didn’t dominate because he reinvented the car. He dominated because he made it cheaper. The assembly line and the Model T turned the car from a luxury only the ultra wealthy could afford into something synonymous with the American dream and a cornerstone of American culture.</p>
+      <p>That’s America’s job in robotics: make robots cheaper to build, cheaper to run, and cheaper to fix. Better diagnostics are one of the fastest ways to get there, and that’s what I’m building with Starbot.</p>
+
+      <h3>The Situation</h3>
+      <p>On the cheap research robot, actuator diagnostics save maybe a few thousand dollars per avoided failure. Good, not life-changing.</p>
+      <p>On a robot working a factory line, the savings could be hundreds of thousands to millions of dollars per year. The robot isn't the expensive part. The expensive part is the line stopping.</p>
+
+      <h3>Downtime is the real bill</h3>
+      <p>Siemens' <cite>True Cost of Downtime 2024</cite> found that an hour of downtime in a large automotive plant costs about $2.3M. That's more than $600 per second. ABB reported that the typical industrial business loses close to $125,000 for every hour of unplanned outage.</p>
+      <p>So if a humanoid's joint fails mid-shift, that's the bill. If Starbot flags the problem early, the repair happens during a planned break and the line keeps moving.</p>
+
+      <h3>What predictive maintenance actually buys you</h3>
+      <p>McKinsey's research says predictive maintenance typically cuts downtime by 30–50% and extends machine life by 20–40% in mature programs. Maintenance costs can drop 10–40%.</p>
+      <p>These aren't small numbers. Most of them come down to one thing: finding out before it breaks.</p>
+
+      <h3>The robot itself isn't cheap either</h3>
+      <p>A Unitree H1 costs about $90,000. Enterprise humanoids run $100K to $320K.</p>
+      <p>Catching a failing actuator early also prevents secondary damage. A joint that dies quietly is annoying. A joint that dies mid-step can mean a fall, or a burned-out driver board, and then you're paying for a lot more than one actuator.</p>
+
+      <h3>Example math</h3>
+      <img
+        class="blog-essay-hero"
+        src="/images/starbot-actuator-savings.png"
+        alt="How much could actuator diagnostics save an expensive robot? A graphic featuring pink Starbot and its joint-status legend."
+        width="1500"
+        height="600"
+        loading="lazy"
+      />
+      <p class="blog-essay-lede">These are assumptions, so here's all the math. Take 20 hours of unplanned downtime a year. Cut it by 30%, the low end of McKinsey's range. That's 6 hours avoided.</p>
+      <p>At general manufacturing rates, that's about $750K a year. At large automotive rates, it's about $13.8M a year.</p>
+
+      <h3>Meet Starbot</h3>
+      <p>Real robots already have most of the sensors Starbot needs: motor current, joint position, and often temperature. So on a production robot, Starbot is mostly software. That means the per-robot cost approaches zero while the savings scale with the fleet. It's cheap to add and expensive not to have.</p>
+      <p>That's how America wins robotics. Not by building a fancier robot, but by making robots cheaper to build, run, and fix.</p>
+
+      <h3>Honesty note</h3>
+      <p>Everything above is based on industry benchmarks for mature systems. None of it is a measured Starbot result.</p>
+      <p>Starbot's own numbers, like detection lead time and false alarm rate, will come from the hardware demo.</p>
+      <p class="blog-essay-lede"><a href="/actuator-diagnostics">Try the Starbot demo</a></p>
+
+      <h3>Sources</h3>
+      <ul>
+        <li><a href="https://blog.siemens.com/2024/07/the-true-cost-of-an-hours-downtime-an-industry-analysis/">Siemens, True Cost of Downtime 2024</a></li>
+        <li><a href="https://new.abb.com/news/detail/107660/abb-survey-reveals-unplanned-downtime-costs-125-000-per-hour">ABB, Value of Reliability survey (2023)</a></li>
+        <li><a href="https://www.mckinsey.com/capabilities/operations/our-insights/manufacturing-analytics-unleashes-productivity-and-profitability">McKinsey, predictive maintenance research</a> and <a href="https://www.mckinsey.com/~/media/McKinsey/Business%20Functions/McKinsey%20Digital/Our%20Insights/Digital%20in%20industry%20From%20buzzword%20to%20value%20creation/Digital-in-industry-From-buzzword-to-value-creation.pdf#page=2">Digital Compass benchmarks</a></li>
+        <li><a href="https://shop.unitree.com/products/unitree-h1">Unitree H1</a> and <a href="https://robozaps.com/products/unitree-h1">RoboZaps humanoid price guide (2026)</a></li>
+      </ul>
+    </article>
+
+    <article class="blog-post blog-essay" id="make-it-well-make-it-cheap-make-it-scale" aria-labelledby="make-it-well-title" style="margin: 2rem 0; padding: 1.5rem;">
+      <h2 id="make-it-well-title">Make It Well. Make It Cheap. Make It Scale.</h2>
+      <img
+        class="blog-essay-hero"
+        src="/images/make-it-well-builder.png"
+        alt="Illustration of a bear in a yellow hard hat holding a hammer at a pink construction site."
+        width="1983"
+        height="793"
+        loading="lazy"
+      />
+      <p class="blog-essay-meta"><time datetime="2026-12-02">December 2, 2026</time></p>
+
+      <p class="blog-essay-lede">I've called myself an engineer for years. Turns out I've been a product engineer (but still a software engineer) the whole time.</p>
+      <p>I recently said this in an interview:</p>
+      <blockquote>Make it well, make it cheap, make it scale is my methodology.</blockquote>
+      <p>That is how I approach all my work, which, unbeknownst to me, is very tied to various core principles of product engineering.</p>
+
+      <h3>Engineer vs. Product Engineer</h3>
+      <p>An engineer asks: does it work?</p>
+      <p>A product engineer asks that too, and then keeps going. Who is it for? What does it cost? What happens when ten thousand people use it instead of ten?</p>
+      <p>I've always asked the second set of questions. I just never had a name for it. Now I do, and it comes in three parts.</p>
+
+      <h3>Make it well</h3>
+      <p>A while back I interviewed at a school for a data analyst position. Part of the process was grading 50 papers and modeling the data. Tedious, so I got creative. In about an hour I built a RAG system based on the worksheet concepts, used an LLM to grade the assignments, and put it all in an interactive dashboard with an AI chatbot teachers could ask about their students.</p>
+      <p>What I'm proud of isn't the stack. It's that I started with the teacher's problem. Student data was reactive: by the time you see the test score, the gap has already happened. The dashboard made it proactive. Teachers could see which concepts each student needed help with, where the whole class had gaps, and what to do next.</p>
+      <p>That's what "well" means to me. Not elegant code. A user who can actually act on what you gave them.</p>
+      <p>Even when I sketched the bigger vision, a teacher copilot that pulls together SIS, LMS, assessments and attendance, I measured it in teacher time: one to two hours back per week. That's not an engineering metric. That's a product metric.</p>
+
+      <h3>Make it cheap</h3>
+      <p>I learned about cost the way a lot of kids do: "we have food at home."</p>
+      <p>Some kids accept that there's no Happy Meal. I started figuring out how to get one myself. Pet sitting my neighbor's bird. Turning over my aunt's Airbnb. Serving pho. Taking $150 from a political campaign ad and turning it into a lash and press-on nail business on early TikTok, with no ad budget.</p>
+      <p>At the time it was just hustling. Looking back, it was product work. Dropshipping on early TikTok wasn't really about the lashes. It was about understanding a distribution channel before everyone else caught on.</p>
+      <p>Years later, a macroeconomics class gave me the words for it: infinite wants, limited resources. That became how I engineer. When you can't throw money at a problem, you have to understand it deeply enough to find the leverage. A $0 conference networking kit instead of printed swag. A simulated robot instead of hardware. A 3D portfolio I built myself instead of a template.</p>
+      <p>Cheap isn't cutting corners. Cheap is a design constraint, and usually it's the one that decides whether something reaches people at all.</p>
+
+      <h3>Make it scale</h3>
+      <p>Henry Ford didn't dominate because he reinvented the car. He dominated because he made it cheaper and got it to everyone. That's the argument I made about robotics, and it's why I'm building Starbot.</p>
+      <p>Starbot is actuator diagnostics for humanoid robots. Production robots already have most of the sensors it needs: motor current, joint position, and often temperature. So on a real robot, Starbot is mostly software. That means the cost per robot approaches zero while the savings grow with the fleet.</p>
+      <p>That sentence is the whole philosophy. Cheap to add. Expensive not to have. Worth more the more of it there is.</p>
+      <p>I also did the math, because a product engineer has to. Downtime is the real bill: an hour in a large automotive plant costs about $2.3M. Take a hypothetical plant with 20 hours of unplanned downtime a year and cut it by 30%, the low end of McKinsey's predictive maintenance range, and the savings land somewhere between about $750K and $13.8M a year.</p>
+      <p>Then I put an honesty note right under it: those numbers are industry benchmarks, not Starbot results. Knowing the difference between a pitch and proof is part of making it well too.</p>
+
+      <h3>The pattern is in all my best work</h3>
+      <p><a href="#education-and-ai">Education Needs AI.</a> The problem: reactive student data. The constraint: one hour, no budget. What I shipped: a grader, dashboard and chatbot.</p>
+      <p><a href="#we-have-food-at-home">We Have Food at Home.</a> The problem: wanting more than you have. The constraint: $0. What I shipped: a lifetime of scrappy builds.</p>
+      <p><a href="#ford-starbot-robotics">Ford Didn't Reinvent the Car.</a> The problem: robots too expensive to run. The constraint: no hardware. What I shipped: the Starbot diagnostics demo.</p>
+      <p>Every one names a user, a cost, and a path to scale. Every one ends with something you can click and try.</p>
+      <p>Engineers write about how they built something. Product engineers write about why it matters, and then they let you try it.</p>
+
+      <h3>It always starts with something I saw</h3>
+      <p>I've always been like this. I wanted the Happy Meal, so I started a dog walking business. I didn't want to spend my summer lifeguarding, I wanted to work in my field, so I cold called tech companies until Xometry said yes. See a want, find a way.</p>
+      <p>It's not just work, either. I used to get paid to do people's makeup, a skill I taught myself from YouTube. And when the air conditioning in my car went out, I fixed it with YouTube tutorials and the emotional support of the guy at AutoZone.</p>
+      <p>It still works that way. Almost everything I build starts with something I saw in real life, not with a technology I wanted to try.</p>
+      <img
+        class="blog-essay-hero blog-essay-portrait"
+        src="/images/make-it-cheap-car-ac.jpg"
+        alt="Marissa working under the open hood of a white car in the Make it cheap graphic."
+        width="1080"
+        height="1350"
+        loading="lazy"
+      />
+
+      <h3>Smaller Projects</h3>
+      <img
+        class="blog-essay-hero blog-essay-portrait"
+        src="/images/great-grids-upload-preview.jpg"
+        alt="Great Grids mockup showing a new Instagram post beside the existing feed, with example posting times and hashtag analytics."
+        width="1080"
+        height="1350"
+        loading="lazy"
+      />
+      <h4><a href="https://logonlogoff.vercel.app/">Log On Log Off</a></h4>
+      <p>I watched a 60 Minutes segment about AI and kids, and honestly, it made me sad. Parents are being asked to keep up with something that's moving faster than anyone can. I didn't want to just feel bad about it. I wanted to help parents, so I started building.</p>
+      <h4><a href="/sprout">Sprout</a></h4>
+      <p>I come from an agricultural state. When I was home, everyone was talking about data centers, and the conversation was loud and confusing. People had real questions and very few clear answers. Sprout started as a way to give them clarity.</p>
+      <h4>Great Grids</h4>
+      <p>This one started closer to home. I kept asking my friend for advice on what to post, over and over. Eventually I realized the problem wasn't my content, it was that I had no system. So I built an AI Instagram strategy tool that gives me that advice on demand, and now nobody has to answer my texts about it.</p>
+      <p>Different problems, same starting point: notice something real, figure out who it affects, then build. That's the empathy behind "make it well," and it comes before any code.</p>
+
+      <h3>Why naming it matters</h3>
+      <p>Naming it changes what I go after. It changes which problems I pick, how I pitch, and which teams I want to be on. I'm not just looking for hard technical problems. I'm looking for problems where well, cheap and scale all matter at once.</p>
+      <p>And there's one detail from the education story I keep coming back to. The school loved the tool. They just didn't have the budget to hire me.</p>
+      <p>That was "we have food at home" all over again. It's also exactly why I design for cheap. The people who need good tools the most are usually the ones who can't pay much for them.</p>
+
+      <h3>So</h3>
+      <p><strong>Make it well. Make it cheap. Make it scale.</strong></p>
+      <p>I've been an engineer this whole time. I've also been shipping products this whole time. The job title is just catching up.</p>
+
+      <h3>Demos &amp; Projects</h3>
+      <ul>
+        <li><a href="/actuator-diagnostics">Try Starbot</a></li>
+        <li><a href="#education-and-ai">Try the education dashboard</a></li>
+      </ul>
+
+      <h3>Read About Projects Mentioned</h3>
+      <ul>
+        <li><a href="https://www.linkedin.com/pulse/education-needs-ai-reasons-you-think-marissa-curry-edfjc/">Education Needs AI on LinkedIn</a></li>
+        <li><a href="https://www.linkedin.com/pulse/we-have-food-home-marissa-curry-risfc/">We Have Food at Home on LinkedIn</a></li>
+        <li><a href="https://www.linkedin.com/pulse/ford-didnt-reinvent-car-he-made-cheaper-robotics-needs-marissa-curry-8qlpc/">Ford Didn't Reinvent the Car on LinkedIn</a></li>
+      </ul>
+    </article>
 
     <div class="blog-post blog-essay" id="we-have-food-at-home" style="margin: 2rem 0; padding: 1.5rem; background: rgba(255, 255, 255, 0.8); border-radius: 15px; border: 2px solid #ff69b4;">
       <h2>We Have Food at Home</h2>
