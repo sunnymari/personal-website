@@ -408,30 +408,38 @@ export default function DataCenterWatch() {
           </div>
         </div>
 
-        <div
-          className="mt-4 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-extrabold"
-          style={{
-            background: "rgba(255,255,255,0.7)",
-            border: "1.5px solid rgba(143,168,118,0.35)",
-            color: live ? "#4F6B3A" : "#8A5F12",
-          }}
-          role="status"
-        >
-          <span
-            className={live ? "pulse" : ""}
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <a className="sprout-preview-button" href="/sprout?view=app">
+            See the iOS app preview <span aria-hidden="true">→</span>
+          </a>
+          <a className="sprout-preview-button sprout-preview-button--secondary" href="/sprout?view=app#meet-the-team">
+            Meet the team
+          </a>
+          <div
+            className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-extrabold"
             style={{
-              width: 8,
-              height: 8,
-              borderRadius: 999,
-              background: live ? "#8FA876" : "#D9A441",
-              display: "inline-block",
+              background: "rgba(255,255,255,0.7)",
+              border: "1.5px solid rgba(143,168,118,0.35)",
+              color: live ? "#4F6B3A" : "#8A5F12",
             }}
-          />
-          {live
-            ? `Live · CAISO ${(live.currentMW / 1000).toFixed(1)} GW · ${live.pctOfPeak}% of forecast peak · ${live.asOf}`
-            : gridStatus === "loading"
-              ? "Checking the grid…"
-              : "Demo mode · live grid feed unavailable"}
+            role="status"
+          >
+            <span
+              className={live ? "pulse" : ""}
+              style={{
+                width: 8,
+                height: 8,
+                borderRadius: 999,
+                background: live ? "#8FA876" : "#D9A441",
+                display: "inline-block",
+              }}
+            />
+            {live
+              ? `Live · CAISO ${(live.currentMW / 1000).toFixed(1)} GW · ${live.pctOfPeak}% of forecast peak · ${live.asOf}`
+              : gridStatus === "loading"
+                ? "Checking the grid…"
+                : "Demo mode · live grid feed unavailable"}
+          </div>
         </div>
 
         <div

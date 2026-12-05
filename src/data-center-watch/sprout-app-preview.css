@@ -1,0 +1,233 @@
+.sprout-preview-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.55rem 1rem;
+  border: 1px solid #9e204c;
+  border-radius: 14px;
+  background: #9e204c;
+  color: #fff7fa;
+  font: 800 1rem/1.3 Nunito, system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.sprout-preview-button:hover {
+  background: #82173c;
+}
+
+.sprout-preview-button--secondary {
+  background: #fff7fa;
+  color: #891a43;
+}
+
+.sprout-preview-button--secondary:hover {
+  background: #ffdfec;
+}
+
+.sprout-preview-button:focus-visible,
+.sprout-app-preview__screen:focus-visible {
+  outline: 3px solid #891a43;
+  outline-offset: 4px;
+}
+
+body.sprout-app-preview-page {
+  padding: 0;
+}
+
+.sprout-app-preview {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 80% 0%, #ffbaff, transparent 45%), #fff1f5;
+  color: #391a29;
+  font: 600 1rem/1.55 Nunito, system-ui, sans-serif;
+  text-align: left;
+}
+
+.sprout-app-preview__content {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 3rem);
+}
+
+.sprout-app-preview__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  text-align: left;
+}
+
+.sprout-app-preview__intro {
+  margin: clamp(1.75rem, 4vw, 3.25rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.sprout-app-preview h1,
+.sprout-app-preview h2,
+.sprout-app-preview h3 {
+  display: block;
+  color: inherit;
+  font-family: Fredoka, Nunito, system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.12;
+  text-align: left;
+  text-shadow: none;
+}
+
+.sprout-app-preview h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+}
+
+.sprout-app-preview h1 span {
+  color: #891a43;
+}
+
+.sprout-app-preview h2,
+.sprout-app-preview h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.sprout-app-preview p {
+  max-width: 62ch;
+  margin: 0.45rem 0 0;
+  color: #5b3445;
+}
+
+.sprout-app-preview__intro p {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.sprout-app-preview__gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 414fr) minmax(0, 414fr) minmax(0, 675fr);
+  gap: clamp(0.8rem, 2vw, 1.5rem);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.sprout-app-preview__gallery figure {
+  margin: 0;
+}
+
+.sprout-app-preview__screen {
+  display: block;
+  border: 3px solid #71384e;
+  border-radius: clamp(0.9rem, 2.5vw, 1.6rem);
+  overflow: hidden;
+  background: #ffbaff;
+  box-shadow: 0 9px 22px #651c3920;
+}
+
+.sprout-app-preview__screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sprout-app-preview figcaption {
+  margin-top: 0.9rem;
+}
+
+.sprout-app-preview__coverage {
+  margin-top: 2.25rem;
+  padding: 1.2rem 1.35rem;
+  border: 1px solid #d998b0;
+  border-radius: 14px;
+  background: #fff8fb;
+}
+
+.sprout-app-preview__team {
+  margin-top: 2.5rem;
+  scroll-margin-top: 1.25rem;
+}
+
+.sprout-app-preview__team > h2 {
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+}
+
+.sprout-app-preview__people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.sprout-app-preview__person {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid #d998b0;
+  border-radius: 14px;
+  background: #fff8fb;
+}
+
+.sprout-app-preview__person img {
+  width: 7rem;
+  height: 7rem;
+  margin: 0;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: center 65%;
+}
+
+.sprout-app-preview__person .sprout-preview-button {
+  margin-top: 0.65rem;
+}
+
+.sprout-app-preview__story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 15rem);
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 1.5rem;
+  padding-left: 1rem;
+  border-left: 3px solid #9e204c;
+}
+
+.sprout-app-preview__story figure {
+  margin: 0;
+}
+
+.sprout-app-preview__story img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.sprout-app-preview__story figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.9rem;
+  color: #5b3445;
+}
+
+.sprout-app-preview__byline {
+  font-weight: 800;
+}
+
+@media (max-width: 740px) {
+  .sprout-app-preview__gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1.6rem;
+  }
+
+  .sprout-app-preview__gallery li:last-child {
+    grid-column: 1 / -1;
+    width: min(100%, 26rem);
+  }
+}
+
+@media (max-width: 540px) {
+  .sprout-app-preview__people,
+  .sprout-app-preview__story {
+    grid-template-columns: 1fr;
+  }
+
+  .sprout-app-preview__story figure {
+    width: min(100%, 16rem);
+  }
+}
