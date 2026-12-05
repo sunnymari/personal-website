@@ -272,19 +272,28 @@ export default function JudgingCriteria({ InfoIcon, onOpenTab }) {
           ))}
         </ol>
 
-        <button
-          type="button"
-          className="dcw-tab mt-8"
-          onClick={() => onOpenTab("watch")}
-          style={{
-            background: "linear-gradient(180deg, #FFF8F4 0%, #F2C6C2 100%)",
-            color: "#7A3B36",
-            boxShadow: "0 8px 18px rgba(242,198,194,0.4)",
-            border: "2px solid #E8A8A3",
-          }}
-        >
-          See it working →
-        </button>
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <button
+            type="button"
+            className="dcw-tab"
+            onClick={() => onOpenTab("watch")}
+            style={{
+              background: "linear-gradient(180deg, #FFF8F4 0%, #F2C6C2 100%)",
+              color: "#7A3B36",
+              boxShadow: "0 8px 18px rgba(242,198,194,0.4)",
+              border: "2px solid #E8A8A3",
+            }}
+          >
+            See it working →
+          </button>
+          <a
+            href="#app-status"
+            className="dcw-about-link display-font text-lg font-bold"
+            style={{ color: "#7A3B36" }}
+          >
+            Hackathon pitch →
+          </a>
+        </div>
       </div>
     </section>
   );
