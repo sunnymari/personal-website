@@ -1,13 +1,15 @@
 /**
- * Ask Sprout: Gemini turns the current grid state plus a household's utility
+ * Ask Sprout turns the current grid state plus a household's utility
  * and time-of-use plan into an appliance-timing plan, and writes the same
  * advice two ways (AI-demand framing vs generic "peak hours" framing).
  *
  * POST /api/ask-sprout
- * Env: GEMINI_API_KEY (required), GEMINI_MODEL (optional)
+ * Env: GEMINI_API_KEY, GEMINI_MODEL (optional), RUNWARE_API_KEY (optional)
  */
 
 const MODELS = [...new Set([process.env.GEMINI_MODEL, "gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest", "gemini-3.1-flash-lite", "gemini-3.5-flash-lite"].filter(Boolean))];
+const RUNWARE_MODEL = "openai:gpt@6-luna";
+const PROVIDERS = new Set(["auto", "gemini", "runware"]);
 
 const GRID_STATES = {
   low: {
@@ -44,6 +46,7 @@ Rules:
 - Stay on household appliance timing. No medical, legal, or financial advice.
 - Be concrete and brief. Plain language, no jargon.
 - Give exactly one step per appliance the user selected.
+- Describe data centers as broader context. The regional reading captures total demand and cannot attribute that demand by facility or sector.
 - "framing_ai" and "framing_generic" must give the SAME advice and the same action. They differ only in attribution: framing_ai explains the grid strain as coming from AI and data center demand; framing_generic explains it only as generic "peak hours" demand, with no mention of AI or data centers. One or two sentences each.`;
 
 const RESPONSE_SCHEMA = {
@@ -126,11 +129,14 @@ function clean(value, max) {
 }
 
 function normalize(payload) {
+  const provider = payload.provider ?? "gemini";
+  if (!PROVIDERS.has(provider)) return { error: "Choose a supported planner model." };
+
   const grid = String(payload.grid || "");
-  if (!GRID_STATES[grid]) return { error: "Pick a grid state." };
+  if (!Object.hasOwn(GRID_STATES, grid)) return { error: "Pick a grid state." };
 
   const appliances = Array.isArray(payload.appliances)
-    ? [...new Set(payload.appliances.map(String))].filter((a) => APPLIANCES[a])
+    ? [...new Set(payload.appliances.map(String))].filter((a) => Object.hasOwn(APPLIANCES, a))
     : [];
   if (!appliances.length) return { error: "Pick at least one appliance." };
 
@@ -151,6 +157,7 @@ function normalize(payload) {
       : null;
 
   return {
+    provider,
     grid,
     live,
     appliances,
@@ -183,8 +190,7 @@ function buildUserPrompt(input) {
     .join("\n");
 }
 
-function parseModelJson(data) {
-  const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
+function parseModelJson(text) {
   const parsed = JSON.parse(text);
   const steps = Array.isArray(parsed.steps) ? parsed.steps : [];
   const actions = new Set(["run_now", "wait", "either"]);
@@ -202,16 +208,62 @@ function parseModelJson(data) {
   };
 }
 
+function strictSchema({ type, properties, items, ...rules }) {
+  return {
+    type: type.toLowerCase(),
+    ...rules,
+    ...(properties && {
+      additionalProperties: false,
+      properties: Object.fromEntries(
+        Object.entries(properties).map(([key, value]) => [key, strictSchema(value)]),
+      ),
+    }),
+    ...(items && { items: strictSchema(items) }),
+  };
+}
+
+const RUNWARE_SCHEMA = strictSchema(RESPONSE_SCHEMA);
+
+function validatePlan(plan) {
+  if (!plan.steps.length || !plan.framing_ai || !plan.framing_generic) {
+    throw new Error("Incomplete appliance plan.");
+  }
+  return plan;
+}
+
+async function askRunware(input, prompt, apiKey, timeoutMs) {
+  const response = await fetch("https://api.runware.ai/v1/responses", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
+    body: JSON.stringify({
+      model: RUNWARE_MODEL,
+      instructions: SYSTEM_PROMPT,
+      input: prompt,
+      store: false,
+      reasoning: { effort: "none" },
+      max_output_tokens: 900,
+      text: { format: { type: "json_schema", name: "sprout_plan", strict: true, schema: RUNWARE_SCHEMA } },
+    }),
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const data = await response.json();
+  const text = data?.output?.filter((item) => item.type === "message")
+    .flatMap((item) => item.content ?? [])
+    .filter((part) => part.type === "output_text")
+    .map((part) => part.text)
+    .join("") ?? "";
+  const plan = validatePlan(parseModelJson(text));
+  if (!plan.summary || plan.steps.length !== input.appliances.length) {
+    throw new Error("Unexpected appliance plan shape.");
+  }
+  return { provider: "runware", model: RUNWARE_MODEL, plan };
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     json(res, 405, { error: "Method not allowed." });
-    return;
-  }
-
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    json(res, 503, { error: "Ask Sprout isn’t configured yet. Check back soon." });
     return;
   }
 
@@ -233,9 +285,37 @@ export default async function handler(req, res) {
     return;
   }
 
+  const apiKey = process.env.GEMINI_API_KEY;
+  const runwareKey = process.env.RUNWARE_API_KEY;
+  const prompt = buildUserPrompt(input);
+  if (input.provider === "runware" && !runwareKey) {
+    json(res, 503, { error: "Runware isn’t configured for Sprout yet. Choose Gemini or Auto." });
+    return;
+  }
+
+  if (runwareKey && input.provider !== "gemini") {
+    try {
+      const timeoutMs = input.provider === "auto" && apiKey ? 7_000 : 18_000;
+      const result = await askRunware(input, prompt, runwareKey, timeoutMs);
+      json(res, 200, { ok: true, ...result });
+      return;
+    } catch (error) {
+      console.error("ask-sprout Runware request failed", error?.name);
+      if (input.provider === "runware" || !apiKey) {
+        json(res, 502, { error: "Runware couldn’t return a plan. Try again or choose Gemini." });
+        return;
+      }
+    }
+  }
+
+  if (!apiKey) {
+    json(res, 503, { error: "Ask Sprout isn’t configured yet. Check back soon." });
+    return;
+  }
+
   const body = JSON.stringify({
     systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-    contents: [{ role: "user", parts: [{ text: buildUserPrompt(input) }] }],
+    contents: [{ role: "user", parts: [{ text: prompt }] }],
     generationConfig: {
       responseMimeType: "application/json",
       responseSchema: RESPONSE_SCHEMA,
@@ -255,29 +335,25 @@ export default async function handler(req, res) {
       },
     );
     if (!upstream.ok) {
-      const detail = await upstream.text().catch(() => "");
-      console.error("ask-sprout upstream", model, upstream.status, detail.slice(0, 300));
       throw new Error(`${model} ${upstream.status}`);
     }
-    const plan = parseModelJson(await upstream.json());
-    if (!plan.steps.length || !plan.framing_ai || !plan.framing_generic) {
-      console.error("ask-sprout incomplete answer", model);
-      throw new Error(`${model} incomplete`);
-    }
-    return { model, plan };
+    const data = await upstream.json();
+    const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
+    return { provider: "gemini", model, plan: validatePlan(parseModelJson(text)) };
   }
 
-  for (let round = 0; round < 2; round++) {
+  const maxRounds = input.provider === "auto" && runwareKey ? 1 : 2;
+  for (let round = 0; round < maxRounds; round++) {
     const controller = new AbortController();
-    const timeout = AbortSignal.timeout(20_000);
+    const timeout = AbortSignal.timeout(maxRounds === 1 ? 14_000 : 20_000);
     try {
-      const { model, plan } = await Promise.any(MODELS.map((m) => ask(m, controller, timeout)));
-      controller.abort();
-      json(res, 200, { ok: true, model, plan });
+      const result = await Promise.any(MODELS.map((m) => ask(m, controller, timeout)));
+      json(res, 200, { ok: true, ...result });
       return;
     } catch {
+      if (round + 1 < maxRounds) await new Promise((r) => setTimeout(r, 1500));
+    } finally {
       controller.abort();
-      if (round === 0) await new Promise((r) => setTimeout(r, 1500));
     }
   }
   json(res, 502, { error: "Gemini is very busy right now. Please try again in a moment." });
