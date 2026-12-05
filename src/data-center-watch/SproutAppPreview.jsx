@@ -93,7 +93,7 @@ export default function SproutAppPreview() {
                 alt="Marissa Curry in a lab coat in the greenhouse" loading="lazy" />
               <div>
                 <h3>Marissa Curry</h3>
-                <p>Co-builder</p>
+                <p>Founder &amp; Builder</p>
                 <a className="sprout-preview-button sprout-preview-button--secondary" href="/about">
                   About Marissa
                 </a>
@@ -104,7 +104,7 @@ export default function SproutAppPreview() {
                 alt="Sarthak Chauhan" loading="lazy" />
               <div>
                 <h3>Sarthak Chauhan</h3>
-                <p>Co-builder</p>
+                <p>Hackathon Partner</p>
                 <a className="sprout-preview-button sprout-preview-button--secondary" href="https://github.com/sarthak0699">
                   Sarthak on GitHub
                 </a>
@@ -121,8 +121,7 @@ export default function SproutAppPreview() {
                 mean for our community and the grid.
               </p>
               <p>
-                I’m a software engineer at CoStar (Homes.com), and I study the
-                grid at UC Berkeley. I started Sprout to make it easier for
+                I study the grid at UC Berkeley. I built Sprout to make it easier for
                 households to understand where their power goes and decide when
                 to run the things they use every day.
               </p>
