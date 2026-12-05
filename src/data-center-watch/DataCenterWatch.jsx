@@ -6,6 +6,7 @@ import AboutProject, { AboutFooterBlurb } from "./AboutProject.jsx";
 import LiveDataTracker from "./LiveDataTracker.jsx";
 import GridTrends from "./GridTrends.jsx";
 import JudgingCriteria from "./JudgingCriteria.jsx";
+import HackathonPitch, { PITCH_SECTION_IDS } from "./HackathonPitch.jsx";
 import AskSprout from "./AskSprout.jsx";
 import { logGridSnapshotEvent } from "./researchLog.js";
 
@@ -258,7 +259,31 @@ export default function DataCenterWatch() {
   const [hovered, setHovered] = useState(null);
   const [tab, setTab] = useState("watch");
   const [sub, setSub] = useState("why");
+  const [pendingScroll, setPendingScroll] = useState(null);
   const onHoverChange = useCallback((name) => setHovered(name), []);
+
+  useEffect(() => {
+    const id = window.location.hash.replace(/^#/, "");
+    if (PITCH_SECTION_IDS.includes(id)) {
+      setTab("research");
+      setSub("why");
+      setPendingScroll(id);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!pendingScroll || tab !== "research" || sub !== "why") return;
+    const el = document.getElementById(pendingScroll);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    setPendingScroll(null);
+  }, [pendingScroll, tab, sub]);
+
+  function openPitch() {
+    setTab("research");
+    setSub("why");
+    setPendingScroll("meet-team-rosa");
+  }
 
   useEffect(() => {
     if (gridStatus === "live") logGridSnapshotEvent(state, live);
@@ -363,6 +388,23 @@ export default function DataCenterWatch() {
         }
         .dcw-root .dcw-about-link:hover {
           opacity: 0.85;
+        }
+        .dcw-root .dcw-text-btn {
+          margin-top: 0.85rem;
+          padding: 0;
+          border: none;
+          background: none;
+          cursor: pointer;
+          font-family: 'Nunito', sans-serif;
+          font-size: 0.92rem;
+          font-weight: 800;
+          color: #7A3B36;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+        .dcw-root .dcw-text-btn:focus-visible {
+          outline: 2px solid #8FA876;
+          outline-offset: 3px;
         }
         .dcw-root .dcw-sprout-dance {
           width: clamp(96px, 18vw, 140px);
@@ -469,6 +511,9 @@ export default function DataCenterWatch() {
             );
           })}
         </div>
+        <button type="button" className="dcw-text-btn" onClick={openPitch}>
+          Draki Pink Hackathon pitch
+        </button>
       </section>
 
       {tab === "ask" ? (
@@ -526,7 +571,12 @@ export default function DataCenterWatch() {
 
       {tab === "hardware" ? <HardwareInterest SproutIcon={SproutIcon} /> : null}
 
-      {tab === "research" && sub === "why" ? <JudgingCriteria InfoIcon={InfoIcon} onOpenTab={setTab} /> : null}
+      {tab === "research" && sub === "why" ? (
+        <>
+          <JudgingCriteria InfoIcon={InfoIcon} onOpenTab={setTab} />
+          <HackathonPitch />
+        </>
+      ) : null}
 
       {tab === "research" && sub === "about" ? <AboutProject InfoIcon={InfoIcon} /> : null}
 
