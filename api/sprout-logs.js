@@ -141,21 +141,19 @@ async function fetchResearchLogs(cfg) {
   const res = await fetch(
     `${cfg.url}/rest/v1/sprout_research_logs?select=*&order=log_date.desc,created_at.desc&limit=120`,
     {
+      signal: AbortSignal.timeout(4_000),
       headers: {
         apikey: cfg.key,
         Authorization: `Bearer ${cfg.key}`,
       },
     }
   );
-  if (!res.ok) {
-    const text = await res.text();
-    return { ok: false, status: res.status, detail: text.slice(0, 300), rows: [] };
-  }
+  if (!res.ok) return { ok: false, rows: [] };
   const rows = await res.json();
-  return { ok: true, rows: Array.isArray(rows) ? rows : [] };
+  return Array.isArray(rows) ? { ok: true, rows } : { ok: false, rows: [] };
 }
 
-async function fetchWaitlistDateSignals(cfg) {
+async function fetchWaitlistDateSignals() {
   // Aggregate signup dates only — never return emails/names.
   const writeCfg = supabaseConfig({ write: true });
   if (!writeCfg?.canWrite) return [];
@@ -163,6 +161,7 @@ async function fetchWaitlistDateSignals(cfg) {
   const res = await fetch(
     `${writeCfg.url}/rest/v1/sprout_hardware_waitlist?select=created_at&order=created_at.asc`,
     {
+      signal: AbortSignal.timeout(4_000),
       headers: {
         apikey: writeCfg.key,
         Authorization: `Bearer ${writeCfg.key}`,
@@ -242,30 +241,24 @@ export default async function handler(req, res) {
   const cfg = supabaseConfig();
 
   if (req.method === "GET") {
-    let dbRows = [];
-    let live = false;
+    const [research, waitlist] = await Promise.allSettled([
+      cfg ? fetchResearchLogs(cfg) : null,
+      fetchWaitlistDateSignals(),
+    ]);
+    const result = research.status === "fulfilled" ? research.value : null;
+    const live = Boolean(result?.ok);
+    const waitlistSignals = waitlist.status === "fulfilled" ? waitlist.value : [];
     let note = null;
-
-    if (cfg) {
-      const result = await fetchResearchLogs(cfg);
-      if (result.ok) {
-        dbRows = result.rows;
-        live = true;
-      } else {
-        note =
-          result.status === 404 || /does not exist|Could not find the table/i.test(String(result.detail))
-            ? "Research log table not applied yet. Showing milestones + waitlist date signals when available. Run sprout/schema/research_logs.sql in Supabase for full live writes."
-            : "Database temporarily unavailable; showing seed milestones.";
-      }
-    } else {
-      note = "Showing seed milestones until Supabase is linked.";
+    if (!cfg) {
+      note = "Showing project milestones until the research database is connected.";
+    } else if (!live) {
+      note = "The live research feed is temporarily unavailable. Showing project milestones.";
     }
 
-    const waitlistSignals = await fetchWaitlistDateSignals(cfg);
     json(res, 200, {
       ok: true,
       live,
-      logs: mergeLogs(SEED_LOGS, dbRows, waitlistSignals),
+      logs: mergeLogs(SEED_LOGS, result?.rows ?? [], waitlistSignals),
       note,
     });
     return;
