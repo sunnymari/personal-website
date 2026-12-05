@@ -287,7 +287,7 @@ export default function JudgingCriteria({ InfoIcon, onOpenTab }) {
             See it working →
           </button>
           <a
-            href="#app-status"
+            href="#meet-team-rosa"
             className="dcw-about-link display-font text-lg font-bold"
             style={{ color: "#7A3B36" }}
           >

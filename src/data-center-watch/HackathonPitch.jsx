@@ -2,8 +2,8 @@
 // Do not add prices, dates, or counts that are not in that deck.
 
 export const PITCH_SECTION_IDS = [
-  "app-status",
   "meet-team-rosa",
+  "app-status",
   "first-pilot",
   "grid-surge-alerts",
   "sprout-timeline",
@@ -12,8 +12,8 @@ export const PITCH_SECTION_IDS = [
 ];
 
 const NAV = [
-  { href: "#app-status", label: "App status" },
   { href: "#meet-team-rosa", label: "Team" },
+  { href: "#app-status", label: "App status" },
   { href: "#first-pilot", label: "Pilot" },
   { href: "#grid-surge-alerts", label: "Alerts" },
   { href: "#sprout-timeline", label: "Timeline" },
@@ -741,15 +741,6 @@ export default function HackathonPitch() {
         </ul>
       </nav>
 
-      <Card id="app-status" label="App status">
-        <Eyebrow>SwiftUI iPhone app</Eyebrow>
-        <h2 className="display-font text-3xl sm:text-4xl font-semibold">App status</h2>
-        <p className="pitch-lead">
-          The grid → chore plan → map flow is tested on the iPhone 17 Pro simulator.
-          Physical iPhone testing is next. TestFlight is pending Apple Developer Program enrollment.
-        </p>
-      </Card>
-
       <Card id="meet-team-rosa" label="Meet Team Rosa">
         <div className="pitch-team-head">
           <div>
@@ -793,6 +784,15 @@ export default function HackathonPitch() {
             </div>
           </article>
         </div>
+      </Card>
+
+      <Card id="app-status" label="App status">
+        <Eyebrow>SwiftUI iPhone app</Eyebrow>
+        <h2 className="display-font text-3xl sm:text-4xl font-semibold">App status</h2>
+        <p className="pitch-lead">
+          The grid → chore plan → map flow is tested on the iPhone 17 Pro simulator.
+          Physical iPhone testing is next. TestFlight is pending Apple Developer Program enrollment.
+        </p>
       </Card>
 
       <Card id="first-pilot" label="The first pilot">

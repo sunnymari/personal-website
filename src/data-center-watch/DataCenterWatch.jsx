@@ -282,7 +282,7 @@ export default function DataCenterWatch() {
   function openPitch() {
     setTab("research");
     setSub("why");
-    setPendingScroll("app-status");
+    setPendingScroll("meet-team-rosa");
   }
 
   useEffect(() => {
