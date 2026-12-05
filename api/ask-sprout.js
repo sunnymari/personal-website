@@ -4,12 +4,32 @@
  * advice two ways (AI-demand framing vs generic "peak hours" framing).
  *
  * POST /api/ask-sprout
- * Env: GEMINI_API_KEY, GEMINI_MODEL (optional), RUNWARE_API_KEY (optional)
+ * Env: GEMINI_API_KEY, GEMINI_MODEL (optional), RUNWARE_API_KEY,
+ * OPENAI_API_KEY, TRUSTEDROUTER_API_KEY
  */
 
 const MODELS = [...new Set([process.env.GEMINI_MODEL, "gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest", "gemini-3.1-flash-lite", "gemini-3.5-flash-lite"].filter(Boolean))];
-const RUNWARE_MODEL = "openai:gpt@6-luna";
-const PROVIDERS = new Set(["auto", "gemini", "runware"]);
+const RESPONSES_PROVIDERS = {
+  runware: {
+    name: "Runware",
+    apiKey: "RUNWARE_API_KEY",
+    endpoint: "https://api.runware.ai/v1/responses",
+    model: "openai:gpt@6-luna",
+  },
+  openai: {
+    name: "OpenAI",
+    apiKey: "OPENAI_API_KEY",
+    endpoint: "https://api.openai.com/v1/responses",
+    model: "gpt-6-luna",
+  },
+  trustedrouter: {
+    name: "NYTE TrustedRouter",
+    apiKey: "TRUSTEDROUTER_API_KEY",
+    endpoint: "https://api.trustedrouter.com/v1/responses",
+    model: "openai/gpt-6-luna",
+  },
+};
+const PROVIDERS = new Set(["auto", "gemini", ...Object.keys(RESPONSES_PROVIDERS)]);
 
 const GRID_STATES = {
   low: {
@@ -222,7 +242,7 @@ function strictSchema({ type, properties, items, ...rules }) {
   };
 }
 
-const RUNWARE_SCHEMA = strictSchema(RESPONSE_SCHEMA);
+const PLAN_JSON_SCHEMA = strictSchema(RESPONSE_SCHEMA);
 
 function validatePlan(plan) {
   if (!plan.steps.length || !plan.framing_ai || !plan.framing_generic) {
@@ -231,18 +251,19 @@ function validatePlan(plan) {
   return plan;
 }
 
-async function askRunware(input, prompt, apiKey, timeoutMs) {
-  const response = await fetch("https://api.runware.ai/v1/responses", {
+async function askResponses(provider, input, prompt, timeoutMs) {
+  const { apiKey, endpoint, model } = RESPONSES_PROVIDERS[provider];
+  const response = await fetch(endpoint, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env[apiKey]}` },
     body: JSON.stringify({
-      model: RUNWARE_MODEL,
+      model,
       instructions: SYSTEM_PROMPT,
       input: prompt,
       store: false,
       reasoning: { effort: "none" },
       max_output_tokens: 900,
-      text: { format: { type: "json_schema", name: "sprout_plan", strict: true, schema: RUNWARE_SCHEMA } },
+      text: { format: { type: "json_schema", name: "sprout_plan", strict: true, schema: PLAN_JSON_SCHEMA } },
     }),
     signal: AbortSignal.timeout(timeoutMs),
   });
@@ -257,7 +278,7 @@ async function askRunware(input, prompt, apiKey, timeoutMs) {
   if (!plan.summary || plan.steps.length !== input.appliances.length) {
     throw new Error("Unexpected appliance plan shape.");
   }
-  return { provider: "runware", model: RUNWARE_MODEL, plan };
+  return { provider, model: data.model || model, plan };
 }
 
 export default async function handler(req, res) {
@@ -286,30 +307,37 @@ export default async function handler(req, res) {
   }
 
   const apiKey = process.env.GEMINI_API_KEY;
-  const runwareKey = process.env.RUNWARE_API_KEY;
   const prompt = buildUserPrompt(input);
-  if (input.provider === "runware" && !runwareKey) {
-    json(res, 503, { error: "Runware isn’t configured for Sprout yet. Choose Gemini or Auto." });
-    return;
-  }
+  const automatic = input.provider === "auto";
+  const configured = Object.keys(RESPONSES_PROVIDERS)
+    .filter((provider) => process.env[RESPONSES_PROVIDERS[provider].apiKey]);
 
-  if (runwareKey && input.provider !== "gemini") {
+  const routes = automatic ? configured : input.provider === "gemini" ? [] : [input.provider];
+  for (const provider of routes) {
+    const { name } = RESPONSES_PROVIDERS[provider];
+    if (!configured.includes(provider)) {
+      json(res, 503, { error: `${name} needs a server key. Choose another model or Auto.` });
+      return;
+    }
     try {
-      const timeoutMs = input.provider === "auto" && apiKey ? 7_000 : 18_000;
-      const result = await askRunware(input, prompt, runwareKey, timeoutMs);
+      const result = await askResponses(provider, input, prompt, automatic ? 6_000 : 18_000);
       json(res, 200, { ok: true, ...result });
       return;
     } catch (error) {
-      console.error("ask-sprout Runware request failed", error?.name);
-      if (input.provider === "runware" || !apiKey) {
-        json(res, 502, { error: "Runware couldn’t return a plan. Try again or choose Gemini." });
+      console.error("ask-sprout provider request failed", provider, error?.name);
+      if (!automatic) {
+        json(res, 502, { error: `${name} couldn’t return a plan. Try again or choose another model.` });
         return;
       }
     }
   }
 
   if (!apiKey) {
-    json(res, 503, { error: "Ask Sprout isn’t configured yet. Check back soon." });
+    if (routes.length) {
+      json(res, 502, { error: "The configured models couldn’t return a plan. Try again in a moment." });
+    } else {
+      json(res, 503, { error: "Ask Sprout needs a planner API key. Try another model or check back soon." });
+    }
     return;
   }
 
@@ -342,7 +370,7 @@ export default async function handler(req, res) {
     return { provider: "gemini", model, plan: validatePlan(parseModelJson(text)) };
   }
 
-  const maxRounds = input.provider === "auto" && runwareKey ? 1 : 2;
+  const maxRounds = automatic && routes.length ? 1 : 2;
   for (let round = 0; round < maxRounds; round++) {
     const controller = new AbortController();
     const timeout = AbortSignal.timeout(maxRounds === 1 ? 14_000 : 20_000);
