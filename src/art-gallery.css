@@ -100,6 +100,24 @@
   font-size: clamp(.9rem, 1.5vw, 1.05rem);
 }
 
+.gallery-exhibit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 2.75rem;
+  margin-top: .85rem;
+  padding: .35rem .95rem;
+  border: 1px solid #b6878f;
+  border-radius: 3px;
+  color: var(--gallery-wine);
+  font-size: .88rem;
+  font-weight: 800;
+}
+
+.gallery-exhibit-link:hover {
+  background: #f0d6d8;
+}
+
 .gallery-feature {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);

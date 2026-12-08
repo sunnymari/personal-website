@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161012">
+  <title>Dante’s Inferno — Marissa Curry</title>
+  <meta name="description" content="Inferno by the Bay is Marissa Curry’s location-based art project in development, from the Golden Gate Bridge to UC Berkeley and Stanford.">
+  <link rel="canonical" href="https://marissacodes.com/dantes-inferno">
+  <meta property="og:title" content="Dante’s Inferno — Marissa Curry">
+  <meta property="og:description" content="Inferno by the Bay. An art trail through the Golden Gate Bridge, UC Berkeley, and Stanford.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://marissacodes.com/dantes-inferno">
+  <meta property="og:image" content="https://marissacodes.com/art/lamb-link-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1112">
+  <meta property="og:image:height" content="1600">
+  <meta property="og:image:alt" content="Lamb, Marissa Curry’s collage of a winged self-portrait with a white lamb framed by pink curtains.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://marissacodes.com/art/lamb-link-preview.jpg">
+  <meta name="twitter:image:alt" content="Lamb, Marissa Curry’s collage of a winged self-portrait with a white lamb framed by pink curtains.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="/src/inferno-gallery.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="exhibit-nav" aria-label="Main navigation">
+    <a class="exhibit-brand" href="/">Marissa Curry</a>
+    <a href="/art"><span aria-hidden="true">←</span> Art Gallery</a>
+  </nav>
+
+  <main>
+    <section class="inferno-hero" aria-labelledby="inferno-title">
+      <img class="hero-image" src="/art/inferno/golden-gate.webp" width="1536" height="1024" alt="" fetchpriority="high">
+      <div class="exhibit-shell hero-copy">
+        <p class="exhibit-kicker">Inferno by the Bay</p>
+        <h1 id="inferno-title">Dante’s <em>Inferno</em></h1>
+        <p class="hero-description">A descent through three real places, from the Golden Gate Bridge to Rodin’s <i>Gates of Hell</i>.</p>
+        <a class="exhibit-button" href="#route">Explore the gallery <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <div class="route-bar">
+      <nav class="exhibit-shell route-links" aria-label="Gallery stops">
+        <a href="#golden-gate"><span aria-hidden="true">I</span> Golden Gate Bridge</a>
+        <a href="#berkeley"><span aria-hidden="true">II</span> UC Berkeley</a>
+        <a href="#stanford"><span aria-hidden="true">III</span> Stanford</a>
+      </nav>
+    </div>
+
+    <section class="exhibit-shell exhibit-route" id="route" aria-labelledby="route-title">
+      <div class="route-heading">
+        <h2 id="route-title">The route</h2>
+        <p>Concept studies for a location-based AR project in development. Each stop is designed around a real Bay Area landmark.</p>
+      </div>
+
+      <div class="exhibit-grid">
+        <figure class="exhibit-study" id="golden-gate" aria-labelledby="crossing-title">
+          <img src="/art/inferno/golden-gate.webp" width="1536" height="1024" loading="lazy" alt="Concept study of the Golden Gate Bridge in red fog above dark water.">
+          <figcaption>
+            <p class="exhibit-kicker">I · Golden Gate Bridge</p>
+            <h3 id="crossing-title">The Crossing</h3>
+            <p>Charon waits at a toll booth overlooking the bridge, where the descent begins.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-study" id="berkeley" aria-labelledby="limbo-title">
+          <img src="/art/inferno/sather-gate.webp" width="1536" height="1024" loading="lazy" alt="Concept study of Sather Gate with indistinct figures on the tree-lined path.">
+          <figcaption>
+            <p class="exhibit-kicker">II · UC Berkeley</p>
+            <h3 id="limbo-title">Limbo</h3>
+            <p>At Sather Gate, figures approach the arch and return to where they started, caught in the same walk.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-study exhibit-finale" id="stanford" aria-labelledby="finale-title">
+          <img src="/art/inferno/salt-pillar.webp" width="1536" height="1024" loading="lazy" alt="Concept study of a pale salt figure seen from behind beside a shadowed bronze doorway.">
+          <figcaption>
+            <p class="exhibit-kicker">III · Stanford</p>
+            <h3 id="finale-title">Don’t Look Back</h3>
+            <p>At Rodin’s <i>Gates of Hell</i>, a self-portrait walks out of the scene without turning. A figure made of salt takes shape where she stood.</p>
+            <p class="finale-line">The pillar holds the image of the self she leaves behind.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="exhibit-shell exhibit-footer">
+    <a href="/art"><span aria-hidden="true">←</span> Back to the Art Gallery</a>
+    <p>Project by Marissa Curry · AI-generated concept studies</p>
+  </footer>
+</body>
+</html>
