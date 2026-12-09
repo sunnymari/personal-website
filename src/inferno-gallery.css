@@ -332,10 +332,27 @@ h1, h2, h3 {
   text-underline-offset: .2em;
 }
 
+.exhibit-finale {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+}
+
+.exhibit-finale .finale-portrait {
+  aspect-ratio: auto;
+}
+
 .exhibit-finale .finale-line {
   margin-top: 1em;
   color: var(--paper);
   font: italic clamp(1.35rem, 2.3vw, 2rem)/1.2 var(--serif);
+}
+
+.finale-concept {
+  max-width: 29rem;
+  margin-top: 1.75rem;
+}
+
+.finale-concept figcaption {
+  padding-top: .65rem;
 }
 
 .exhibit-footer {
