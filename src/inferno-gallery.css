@@ -144,6 +144,10 @@ h1, h2, h3 {
   line-height: 1.45;
 }
 
+.hero-status a {
+  text-underline-offset: .2em;
+}
+
 .exhibit-button {
   display: inline-flex;
   align-items: center;
@@ -271,13 +275,22 @@ h1, h2, h3 {
   min-width: 0;
 }
 
-.exhibit-study img {
+.exhibit-study :is(img, video) {
+  display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
   border: 1px solid var(--line);
   background: #201416;
+}
+
+.exhibit-study img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.exhibit-study video {
+  aspect-ratio: 1;
+  object-fit: contain;
 }
 
 .exhibit-study figcaption {
