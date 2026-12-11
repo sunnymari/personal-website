@@ -60,6 +60,24 @@
     .col li{padding:12px 14px;border:1px solid rgba(255,120,60,.2);border-radius:5px;font-size:15px;color:var(--dim)}
     .col li b{display:block;color:var(--ink);font-weight:400}
     .col li time{font:500 11px/1 'Cinzel',serif;letter-spacing:.1em;color:var(--ember)}
+    .drop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:0 0 22px;padding:18px 22px;border-radius:6px;
+      background:linear-gradient(90deg,rgba(255,90,20,.22),rgba(255,90,20,.05));border:1px solid rgba(255,120,60,.55)}
+    .drop b{display:block;font:700 20px/1.2 'Cinzel',serif}
+    .drop .when{font-size:14px;color:var(--dim)}
+    .clock{display:flex;gap:10px}
+    .clock span{min-width:58px;text-align:center;padding:8px 6px;border-radius:5px;background:rgba(18,4,3,.7);border:1px solid rgba(255,120,60,.3);
+      font:700 24px/1 'Cinzel',serif}
+    .clock small{display:block;margin-top:4px;font:500 10px/1 'Cinzel',serif;letter-spacing:.12em;color:var(--dim)}
+    .challenge{margin-top:20px}
+    .signup{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+    .signup form{display:flex;flex-direction:column;gap:12px}
+    .signup label{font:500 12px/1.2 'Cinzel',serif;letter-spacing:.12em;color:var(--dim);display:flex;flex-direction:column;gap:6px}
+    .signup input,.signup select{font:16px 'Spectral',serif;color:var(--ink);background:rgba(18,4,3,.8);border:1px solid rgba(255,120,60,.4);border-radius:5px;padding:12px;min-height:46px}
+    .signup input:focus-visible,.signup select:focus-visible{outline:2px solid var(--ember);outline-offset:1px}
+    .hp{position:absolute;left:-9999px}
+    #msg{min-height:1.4em;font-size:15px;margin:0}
+    footer small{display:block;margin-top:6px;opacity:.75}
+    @media (max-width:720px){.signup{grid-template-columns:1fr}}
     @keyframes pulse{50%{opacity:.35}}
     @media (max-width:720px){.card.feature{grid-template-columns:1fr}.qr{align-items:flex-start}}
     @media (prefers-reduced-motion:reduce){.live::before{animation:none}}
@@ -76,6 +94,18 @@
   </header>
 
   <main>
+    <section class="drop" aria-labelledby="drop-h">
+      <div>
+        <span class="k">Next drop</span>
+        <b id="drop-h"></b>
+        <span class="when" id="drop-when"></span>
+      </div>
+      <div class="clock" id="clock"></div>
+      <div class="btns" style="margin:0">
+        <a class="btn primary" href="#signup">Get the drop alert</a>
+        <button class="btn" id="share" type="button">Share</button>
+      </div>
+    </section>
     <div class="grid">
       <section class="card feature" aria-labelledby="ar-h">
         <div style="display:flex;flex-direction:column;gap:12px">
@@ -111,6 +141,13 @@
         <div class="btns"><a class="btn" id="play" href="/inferno/play" aria-disabled="true">Coming soon</a></div>
       </section>
     </div>
+
+    <section class="card challenge" aria-labelledby="ch-h">
+      <span class="k">This week's challenge</span>
+      <h2 id="ch-h">Find a circle in the wild</h2>
+      <p>Go to any real stop on the walkthrough, open it in AR on Scenery, and post a screenshot of hell where you're standing. Tag <b>#InfernoByTheBay</b>. My favorite each week gets featured on this page.</p>
+    </section>
+
     <section class="log" aria-labelledby="log-h">
       <span class="k">Building in public</span>
       <h2 id="log-h">What's live, what's next</h2>
@@ -131,9 +168,32 @@
         </ul></div>
       </div>
     </section>
+
+    <section class="signup" id="signup" aria-labelledby="su-h">
+      <div>
+        <span class="k">Drop alerts</span>
+        <h2 id="su-h">Hear when the next circle opens</h2>
+        <p style="color:var(--dim)">One email when a new circle, bird or challenge drops. That's it. Vote for the next bird to add to the flock while you're here.</p>
+      </div>
+      <form id="su" novalidate>
+        <label>Email<input type="email" name="email" autocomplete="email" required placeholder="you@school.edu"></label>
+        <label>School or company (optional)<input type="text" name="school" autocomplete="organization" placeholder="Where are you suffering from?"></label>
+        <label>Next bird to add to the flock
+          <select name="bird">
+            <option value="pm-parrot">The PM Parrot: repeats the roadmap back to you</option>
+            <option value="vc-vulture">The VC Vulture: circles until your runway runs out</option>
+            <option value="recruiter-pigeon">The Recruiter Pigeon: "quick chat?"</option>
+            <option value="crypto-cockatoo">The Crypto Cockatoo: shrieks about the next cycle</option>
+          </select>
+        </label>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn primary" type="submit" style="align-self:flex-start">Sign me up</button>
+        <p id="msg" role="status"></p>
+      </form>
+    </section>
   </main>
 
-  <footer>An art project by Marissa Curry · 2026</footer>
+  <footer>An art project by Marissa Curry · 2026<small>An independent art project. It isn’t affiliated with any company, school or landmark shown, and every bird is fictional.</small></footer>
 
   <script>
     // Copy the Scenery link to the clipboard.
@@ -146,6 +206,45 @@
     // When the game ships, set GAME_READY to true and the button goes live.
     const GAME_READY = false;
     if (GAME_READY) { const p = document.getElementById('play'); p.removeAttribute('aria-disabled'); p.textContent = 'Play the game'; }
+    // ---- Next drop: edit these lines for each drop ----
+    const NEXT_DROP = { name: 'First playable level: the Golden Gate tutorial', at: '2026-12-18T20:00:00Z' };
+    const NEXT_DROP_AFTER = 'Live now. The next drop date is coming soon.';
+    const dropH = document.getElementById('drop-h'), dropWhen = document.getElementById('drop-when'), clock = document.getElementById('clock');
+    dropH.textContent = NEXT_DROP.name;
+    const dropAt = new Date(NEXT_DROP.at);
+    dropWhen.textContent = dropAt.toLocaleString(undefined, { weekday: 'long', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    function tick() {
+      const ms = dropAt - Date.now();
+      if (ms <= 0) { clock.innerHTML = ''; dropWhen.textContent = NEXT_DROP_AFTER; return; }
+      const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1e3) % 60;
+      clock.innerHTML = [[d, 'days'], [h, 'hrs'], [m, 'min'], [sec, 'sec']].map(([v, l]) => `<span>${String(v).padStart(2, '0')}<small>${l}</small></span>`).join('');
+      setTimeout(tick, 1000);
+    }
+    tick();
+
+    // ---- Share ----
+    const share = document.getElementById('share');
+    share.addEventListener('click', async () => {
+      const data = { title: 'Inferno by the Bay', text: "San Francisco as Dante's Inferno, live in AR.", url: location.origin + '/inferno/live' };
+      if (navigator.share) { try { await navigator.share(data); } catch {} return; }
+      try { await navigator.clipboard.writeText(data.url); share.textContent = 'Link copied'; } catch { share.textContent = data.url; }
+      setTimeout(() => (share.textContent = 'Share'), 2200);
+    });
+
+    // ---- Drop alert signup ----
+    const form = document.getElementById('su'), msg = document.getElementById('msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const body = Object.fromEntries(new FormData(form));
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email || '')) { msg.textContent = "That email doesn't look quite right."; return; }
+      msg.textContent = 'Saving…';
+      try {
+        const r = await fetch('/api/inferno-signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(d.error || 'Something went wrong.');
+        form.reset(); msg.textContent = "You're in. Abandon all hope until the next drop.";
+      } catch (err) { msg.textContent = err.message || 'Something went wrong. Try again in a minute.'; }
+    });
   </script>
 </body>
 </html>
