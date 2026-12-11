@@ -43,6 +43,10 @@
       "destination": "/art.html"
     },
     {
+      "source": "/dantes-inferno",
+      "destination": "/dantes-inferno.html"
+    },
+    {
       "source": "/sprout",
       "destination": "/data-center-watch.html"
     }

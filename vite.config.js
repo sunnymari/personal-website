@@ -27,6 +27,7 @@ export default defineConfig({
         dreamCompanies: resolve(__dirname, 'dream-companies.html'),
         dataCenterWatch: resolve(__dirname, 'data-center-watch.html'),
         art: resolve(__dirname, 'art.html'),
+        dantesInferno: resolve(__dirname, 'dantes-inferno.html'),
         shop: resolve(__dirname, 'shop.html'),
       },
     },
