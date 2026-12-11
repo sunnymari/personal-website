@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inferno by the Bay — Marissa Curry</title>
+  <meta name="description" content="An immersive descent through San Francisco reimagined as Dante's Inferno: nine circles, nine landmarks, one very long way down." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Spectral:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* VOICE: a solemn, darkly funny descent; a poem you scroll through.
+       IDEA: the city folded into Dante's funnel, one landmark per circle.
+       PICTURE: the full-screen WebGL scene; the text is an inscription over it.
+       COLOUR and TYPE: ember black, lava orange, ice blue at the bottom; Cinzel inscriptions, Spectral verse.
+       LAYOUT: fixed canvas, chapter card bottom left, circle rail right, tall scroll track drives the camera. */
+    :root{--ink:#f6e6d8;--ember:#ff6a1f;--dim:rgba(246,230,216,.62)}
+    *{box-sizing:border-box;min-width:0}
+    html,body{margin:0;background:#120403;color:var(--ink);font:17px/1.55 'Spectral',Georgia,serif}
+    body{overflow-x:clip}
+    #scene{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+    #track{height:1100vh}
+    .hud{position:fixed;pointer-events:none;z-index:2}
+    .hud a,.hud button{pointer-events:auto}
+    #top{top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px max(3vw,16px)}
+    #top h1{margin:0;font:700 15px/1.2 'Cinzel',serif;letter-spacing:.12em;color:var(--ink);text-shadow:0 0 18px rgba(255,90,20,.6)}
+    #top .acts{display:flex;gap:8px}
+    .btn{font:500 13px/1 'Cinzel',serif;letter-spacing:.06em;color:var(--ink);background:rgba(20,4,2,.55);border:1px solid rgba(255,120,60,.45);border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;backdrop-filter:blur(6px)}
+    .btn:hover{border-color:var(--ember);box-shadow:0 0 18px rgba(255,90,20,.45)}
+    .btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+    #card{left:max(3vw,16px);bottom:max(5vh,20px);max-width:min(520px,calc(100vw - 32px));padding:22px 24px 20px;background:linear-gradient(180deg,rgba(18,3,1,.25),rgba(18,3,1,.72));border-left:2px solid var(--ember);backdrop-filter:blur(3px);transition:opacity .5s,transform .5s}
+    #card.swap{opacity:0;transform:translateY(10px)}
+    #card .n{font:500 13px/1.2 'Cinzel',serif;letter-spacing:.14em;color:var(--ember)}
+    #card h2{margin:6px 0 8px;font:700 clamp(28px,4.4vw,46px)/1.05 'Cinzel',serif;text-wrap:balance;text-shadow:0 0 30px rgba(255,80,20,.45)}
+    #card p{margin:0;font-style:italic;color:var(--dim);max-width:44ch}
+    #rail{right:max(2vw,12px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px}
+    #rail button{all:unset;pointer-events:auto;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:30px;font:500 12px/1 'Cinzel',serif;letter-spacing:.08em;color:transparent}
+    #rail button::after{content:"";width:9px;height:9px;border-radius:50%;border:1px solid rgba(255,140,80,.7);transition:all .3s}
+    #rail button:hover,#rail button:focus-visible{color:var(--dim)}
+    #rail button.on{color:var(--ink)}
+    #rail button.on::after{background:var(--ember);box-shadow:0 0 12px var(--ember);transform:scale(1.25)}
+    #hint{left:50%;bottom:18px;transform:translateX(-50%);font:500 12px/1 'Cinzel',serif;letter-spacing:.2em;color:var(--dim);transition:opacity .6s;animation:bob 2.4s ease-in-out infinite}
+    #bar{top:0;left:0;height:2px;background:var(--ember);box-shadow:0 0 10px var(--ember);width:0}
+    #load{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#120403;font:500 14px 'Cinzel',serif;letter-spacing:.2em;color:var(--dim);transition:opacity 1s}
+    #load.done{opacity:0;pointer-events:none}
+    #nogl{display:none;position:fixed;inset:0;z-index:6;place-items:center;text-align:center;padding:24px;background:#120403}
+    @keyframes bob{50%{transform:translate(-50%,-6px)}}
+    @media (max-width:640px){
+      #rail{display:none}
+      #card{left:12px;right:12px;bottom:56px;padding:16px 18px}
+      #top h1{font-size:13px}
+    }
+    @media (prefers-reduced-motion:reduce){#hint{animation:none}#card{transition:none}}
+  </style>
+</head>
+<body>
+  <canvas id="scene" aria-label="Animated 3D scene of San Francisco reimagined as Dante's Inferno"></canvas>
+  <div id="track"></div>
+
+  <div class="hud" id="bar"></div>
+  <header class="hud" id="top">
+    <h1>Inferno by the Bay</h1>
+    <div class="acts">
+      <button class="btn" id="sound" aria-pressed="false">Sound off</button>
+      <a class="btn" href="https://scnry.app/0lZVackOM8b" target="_blank" rel="noopener">Walk it in AR</a>
+      <a class="btn" href="/inferno/live">All of Inferno</a>
+    </div>
+  </header>
+  <section class="hud" id="card" aria-live="polite">
+    <div class="n" id="cn">Vestibule</div>
+    <h2 id="ct">The Golden Gate</h2>
+    <p id="cq">Abandon all hope, ye who cross. The toll is collected by license plate, for eternity.</p>
+  </section>
+  <nav class="hud" id="rail" aria-label="Circles"></nav>
+  <div class="hud" id="hint">Scroll to descend</div>
+  <div id="load">Descending…</div>
+  <div id="nogl"><p>This piece needs WebGL, which this browser has turned off.<br><a class="btn" href="/art" style="margin-top:16px">Back to art</a></p></div>
+
+  <script type="module" src="/src/inferno-main.js"></script>
+</body>
+</html>
