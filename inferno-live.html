@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inferno by the Bay · Live experience — Marissa Curry</title>
+  <meta name="description" content="San Francisco as Dante's Inferno: a location-based AR experience on Scenery, a web descent, and a game in development." />
+  <meta property="og:title" content="Inferno by the Bay · Live experience" />
+  <meta property="og:description" content="San Francisco as Dante's Inferno, in location-based AR and on the web." />
+  <meta property="og:image" content="/art/inferno.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Spectral:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* Hub page that connects the three parts of Inferno by the Bay:
+       1. the location-based AR experience on Scenery (live link + QR)
+       2. the scroll-driven web descent at /inferno
+       3. the bird game (in development) */
+    :root{--ink:#f6e6d8;--ember:#ff6a1f;--dim:rgba(246,230,216,.68);--bg:#120403}
+    *{box-sizing:border-box;min-width:0}
+    html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Spectral',Georgia,serif}
+    a{color:inherit}
+    .hero{position:relative;min-height:62vh;display:grid;align-items:end;padding:28px max(5vw,20px) 44px;
+      background:linear-gradient(180deg,rgba(18,4,3,.15),rgba(18,4,3,.55) 55%,var(--bg)),url('/art/inferno.webp') center/cover no-repeat}
+    .top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px max(5vw,20px)}
+    .top a{font:500 13px/1 'Cinzel',serif;letter-spacing:.08em;text-decoration:none;color:var(--dim)}
+    .top a:hover{color:var(--ink)}
+    .live{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 'Cinzel',serif;letter-spacing:.16em;color:var(--ink);
+      background:rgba(20,4,2,.6);border:1px solid rgba(255,120,60,.5);border-radius:999px;padding:8px 14px;margin-bottom:16px}
+    .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff3b1f;box-shadow:0 0 10px #ff3b1f;animation:pulse 1.6s ease-in-out infinite}
+    h1{margin:0;font:700 clamp(38px,7vw,78px)/1 'Cinzel',serif;text-shadow:0 0 40px rgba(255,80,20,.5);text-wrap:balance}
+    .lede{margin:14px 0 0;max-width:56ch;font-style:italic;color:var(--dim);font-size:19px}
+    main{max-width:1120px;margin:0 auto;padding:12px max(5vw,20px) 72px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    @media (max-width:720px){.grid{grid-template-columns:1fr}}
+    .card{background:linear-gradient(180deg,rgba(255,90,20,.07),rgba(255,90,20,.02));border:1px solid rgba(255,120,60,.25);
+      border-radius:6px;padding:26px 24px;display:flex;flex-direction:column;gap:12px}
+    .card.feature{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;border-color:rgba(255,120,60,.55);
+      box-shadow:0 30px 80px -40px rgba(255,80,20,.6)}
+    .k{font:500 12px/1.2 'Cinzel',serif;letter-spacing:.16em;color:var(--ember)}
+    h2{margin:0;font:700 clamp(24px,3vw,32px)/1.1 'Cinzel',serif}
+    .card p{margin:0;color:var(--dim)}
+    .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+    .btn{font:500 14px/1 'Cinzel',serif;letter-spacing:.06em;color:var(--ink);background:rgba(20,4,2,.6);border:1px solid rgba(255,120,60,.5);
+      border-radius:999px;padding:0 20px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+    .btn.primary{background:var(--ember);border-color:var(--ember);color:#1a0502;font-weight:700}
+    .btn:hover{box-shadow:0 0 20px rgba(255,90,20,.5)}
+    .btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+    .btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
+    .qr{display:flex;flex-direction:column;align-items:center;gap:8px;font:500 12px/1.3 'Cinzel',serif;letter-spacing:.1em;color:var(--dim);text-align:center}
+    .qr img{width:190px;height:190px;border-radius:6px;display:block}
+    .note{font-size:14px;color:var(--dim);border-left:2px solid rgba(255,120,60,.5);padding-left:12px}
+    ul.devices{margin:0;padding-left:1.1em;color:var(--dim);font-size:15px}
+    footer{text-align:center;padding:0 20px 40px;font-size:14px;color:var(--dim)}
+    .log{margin-top:44px}
+    .log h2{margin-bottom:6px}
+    .log>p{margin:0 0 18px;color:var(--dim);max-width:60ch}
+    .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+    .col h3{margin:0 0 10px;font:700 14px/1.2 'Cinzel',serif;letter-spacing:.14em;color:var(--ember)}
+    .col ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+    .col li{padding:12px 14px;border:1px solid rgba(255,120,60,.2);border-radius:5px;font-size:15px;color:var(--dim)}
+    .col li b{display:block;color:var(--ink);font-weight:400}
+    .col li time{font:500 11px/1 'Cinzel',serif;letter-spacing:.1em;color:var(--ember)}
+    .drop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:0 0 22px;padding:18px 22px;border-radius:6px;
+      background:linear-gradient(90deg,rgba(255,90,20,.22),rgba(255,90,20,.05));border:1px solid rgba(255,120,60,.55)}
+    .drop b{display:block;font:700 20px/1.2 'Cinzel',serif}
+    .drop .when{font-size:14px;color:var(--dim)}
+    .clock{display:flex;gap:10px}
+    .clock span{min-width:58px;text-align:center;padding:8px 6px;border-radius:5px;background:rgba(18,4,3,.7);border:1px solid rgba(255,120,60,.3);
+      font:700 24px/1 'Cinzel',serif}
+    .clock small{display:block;margin-top:4px;font:500 10px/1 'Cinzel',serif;letter-spacing:.12em;color:var(--dim)}
+    .challenge{margin-top:20px}
+    .signup{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+    .signup form{display:flex;flex-direction:column;gap:12px}
+    .signup label{font:500 12px/1.2 'Cinzel',serif;letter-spacing:.12em;color:var(--dim);display:flex;flex-direction:column;gap:6px}
+    .signup input,.signup select{font:16px 'Spectral',serif;color:var(--ink);background:rgba(18,4,3,.8);border:1px solid rgba(255,120,60,.4);border-radius:5px;padding:12px;min-height:46px}
+    .signup input:focus-visible,.signup select:focus-visible{outline:2px solid var(--ember);outline-offset:1px}
+    .hp{position:absolute;left:-9999px}
+    #msg{min-height:1.4em;font-size:15px;margin:0}
+    footer small{display:block;margin-top:6px;opacity:.75}
+    @media (max-width:720px){.signup{grid-template-columns:1fr}}
+    @keyframes pulse{50%{opacity:.35}}
+    @media (max-width:720px){.card.feature{grid-template-columns:1fr}.qr{align-items:flex-start}}
+    @media (prefers-reduced-motion:reduce){.live::before{animation:none}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <nav class="top"><a href="/art">← Art</a><a href="/">Marissa Curry</a></nav>
+    <div>
+      <span class="live">Live now</span>
+      <h1>Inferno by the Bay</h1>
+      <p class="lede">San Francisco folded into Dante's nine circles, from a red-hot Golden Gate down to Sutro Tower frozen in the ice. Walk it in augmented reality, descend it on the web, and soon, fight your way down.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="drop" aria-labelledby="drop-h">
+      <div>
+        <span class="k">Next drop</span>
+        <b id="drop-h"></b>
+        <span class="when" id="drop-when"></span>
+      </div>
+      <div class="clock" id="clock"></div>
+      <div class="btns" style="margin:0">
+        <a class="btn primary" href="#signup">Get the drop alert</a>
+        <button class="btn" id="share" type="button">Share</button>
+      </div>
+    </section>
+    <div class="grid">
+      <section class="card feature" aria-labelledby="ar-h">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span class="k">Location-based AR · on Scenery</span>
+          <h2 id="ar-h">The walkthrough</h2>
+          <p>Walk through Dante's Inferno of the Bay, with each circle anchored to a real place in San Francisco. Open the experience on your phone at the sites, or explore it in 3D from a desktop browser.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://scnry.app/0lZVackOM8b" target="_blank" rel="noopener">Open in AR on Scenery</a>
+            <button class="btn" id="copy" type="button">Copy link</button>
+          </div>
+          <ul class="devices">
+            <li>AR: Android phone with Chrome, or the Scenery app</li>
+            <li>3D preview: desktop Chrome</li>
+          </ul>
+        </div>
+        <div class="qr">
+          <img src="/art/inferno-scenery-qr.svg" alt="QR code that opens the Inferno by the Bay experience on Scenery" width="190" height="190">
+          Scan to open on your phone
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="web-h">
+        <span class="k">Web · any browser</span>
+        <h2 id="web-h">The descent</h2>
+        <p>Scroll down nine terraced circles in an animated 3D scene. Every circle has its own landmark, and it ends in the frozen lake.</p>
+        <div class="btns"><a class="btn" href="/inferno">Enter the Inferno</a></div>
+      </section>
+
+      <section class="card" aria-labelledby="game-h">
+        <span class="k">Game · in development</span>
+        <h2 id="game-h">Birds of the Inferno</h2>
+        <p>A WebXR game for flat screens, VR headsets and AR. Fight down the circles past the Growth Bird, the Content Bird and a flock of engineering birds to the three-headed Org Chart in the ice.</p>
+        <div class="btns"><a class="btn" id="play" href="/inferno/play" aria-disabled="true">Coming soon</a></div>
+      </section>
+    </div>
+
+    <section class="card challenge" aria-labelledby="ch-h">
+      <span class="k">This week's challenge</span>
+      <h2 id="ch-h">Find a circle in the wild</h2>
+      <p>Go to any real stop on the walkthrough, open it in AR on Scenery, and post a screenshot of hell where you're standing. Tag <b>#InfernoByTheBay</b>. My favorite each week gets featured on this page.</p>
+    </section>
+
+    <section class="log" aria-labelledby="log-h">
+      <span class="k">Building in public</span>
+      <h2 id="log-h">What's live, what's next</h2>
+      <p>I'm building this in the open. Here's where every piece stands, and this page updates as new circles and birds come online.</p>
+      <div class="cols">
+        <div class="col"><h3>Live</h3><ul>
+          <li><time>Dec 2026</time><b>The walkthrough in AR</b>Location-based experience on Scenery, anchored around SF</li>
+          <li><time>Dec 2026</time><b>The web descent</b>Nine circles in three.js, scroll to descend</li>
+        </ul></div>
+        <div class="col"><h3>Building now</h3><ul>
+          <li><time>Dec 2026</time><b>Game design</b>Nine circles as levels, a satirical tech bird boss in each</li>
+          <li><b>First playable level</b>The tutorial at the Golden Gate, the Content Bird and the Growth Bird</li>
+        </ul></div>
+        <div class="col"><h3>Next</h3><ul>
+          <li><b>VR and AR modes</b>Play in a Quest or Vision Pro headset, or with birds flying around your room</li>
+          <li><b>All nine circles</b>Hand-drawn birds, and the three-headed Org Chart frozen in the ice</li>
+          <li><b>AR to game</b>Each real-world stop unlocks its circle in the game</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="signup" id="signup" aria-labelledby="su-h">
+      <div>
+        <span class="k">Drop alerts</span>
+        <h2 id="su-h">Hear when the next circle opens</h2>
+        <p style="color:var(--dim)">One email when a new circle, bird or challenge drops. That's it. Vote for the next bird to add to the flock while you're here.</p>
+      </div>
+      <form id="su" novalidate>
+        <label>Email<input type="email" name="email" autocomplete="email" required placeholder="you@school.edu"></label>
+        <label>School or company (optional)<input type="text" name="school" autocomplete="organization" placeholder="Where are you suffering from?"></label>
+        <label>Next bird to add to the flock
+          <select name="bird">
+            <option value="pm-parrot">The PM Parrot: repeats the roadmap back to you</option>
+            <option value="vc-vulture">The VC Vulture: circles until your runway runs out</option>
+            <option value="recruiter-pigeon">The Recruiter Pigeon: "quick chat?"</option>
+            <option value="crypto-cockatoo">The Crypto Cockatoo: shrieks about the next cycle</option>
+          </select>
+        </label>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn primary" type="submit" style="align-self:flex-start">Sign me up</button>
+        <p id="msg" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>An art project by Marissa Curry · 2026<small>An independent art project. It isn’t affiliated with any company, school or landmark shown, and every bird is fictional.</small></footer>
+
+  <script>
+    // Copy the Scenery link to the clipboard.
+    const copy = document.getElementById('copy');
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText('https://scnry.app/0lZVackOM8b'); copy.textContent = 'Copied'; }
+      catch { copy.textContent = 'scnry.app/0lZVackOM8b'; }
+      setTimeout(() => (copy.textContent = 'Copy link'), 2200);
+    });
+    // When the game ships, set GAME_READY to true and the button goes live.
+    const GAME_READY = false;
+    if (GAME_READY) { const p = document.getElementById('play'); p.removeAttribute('aria-disabled'); p.textContent = 'Play the game'; }
+    // ---- Next drop: edit these lines for each drop ----
+    const NEXT_DROP = { name: 'First playable level: the Golden Gate tutorial', at: '2026-12-18T20:00:00Z' };
+    const NEXT_DROP_AFTER = 'Live now. The next drop date is coming soon.';
+    const dropH = document.getElementById('drop-h'), dropWhen = document.getElementById('drop-when'), clock = document.getElementById('clock');
+    dropH.textContent = NEXT_DROP.name;
+    const dropAt = new Date(NEXT_DROP.at);
+    dropWhen.textContent = dropAt.toLocaleString(undefined, { weekday: 'long', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    function tick() {
+      const ms = dropAt - Date.now();
+      if (ms <= 0) { clock.innerHTML = ''; dropWhen.textContent = NEXT_DROP_AFTER; return; }
+      const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1e3) % 60;
+      clock.innerHTML = [[d, 'days'], [h, 'hrs'], [m, 'min'], [sec, 'sec']].map(([v, l]) => `<span>${String(v).padStart(2, '0')}<small>${l}</small></span>`).join('');
+      setTimeout(tick, 1000);
+    }
+    tick();
+
+    // ---- Share ----
+    const share = document.getElementById('share');
+    share.addEventListener('click', async () => {
+      const data = { title: 'Inferno by the Bay', text: "San Francisco as Dante's Inferno, live in AR.", url: location.origin + '/inferno/live' };
+      if (navigator.share) { try { await navigator.share(data); } catch {} return; }
+      try { await navigator.clipboard.writeText(data.url); share.textContent = 'Link copied'; } catch { share.textContent = data.url; }
+      setTimeout(() => (share.textContent = 'Share'), 2200);
+    });
+
+    // ---- Drop alert signup ----
+    const form = document.getElementById('su'), msg = document.getElementById('msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const body = Object.fromEntries(new FormData(form));
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email || '')) { msg.textContent = "That email doesn't look quite right."; return; }
+      msg.textContent = 'Saving…';
+      try {
+        const r = await fetch('/api/inferno-signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(d.error || 'Something went wrong.');
+        form.reset(); msg.textContent = "You're in. Abandon all hope until the next drop.";
+      } catch (err) { msg.textContent = err.message || 'Something went wrong. Try again in a minute.'; }
+    });
+  </script>
+</body>
+</html>
