@@ -660,6 +660,8 @@ footer {
 .site-page .blog-intro {
   text-align: center;
   margin: 0 0 0.5rem;
+  white-space: normal;
+  overflow: visible;
 }
 
 .site-page .blog-intro h1 {
@@ -1265,6 +1267,8 @@ footer {
 
 .site-page .blog-essay p:first-of-type,
 .site-page .blog-essay h3 + p,
+.site-page .blog-essay h3 + img + p,
+.site-page .blog-essay h4 + p,
 .site-page .blog-essay .blog-essay-lede,
 .site-page .blog-essay blockquote {
   text-indent: 0;
@@ -1295,6 +1299,97 @@ footer {
 
 .site-page .blog-essay li {
   margin-bottom: 0.35rem;
+}
+
+.site-page .blog-essay h4 {
+  color: var(--island-berry);
+  font-family: 'Nunito', sans-serif;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 1.12rem;
+  letter-spacing: -0.01em;
+  margin: 1.45rem 0 0.5rem;
+  text-shadow: none;
+}
+
+.site-page .blog-essay img {
+  max-width: 100%;
+  height: auto;
+}
+
+.site-page .blog-essay .blog-essay-figure {
+  width: 100%;
+  margin: 0.15rem auto 1.05rem;
+  border-radius: 18px;
+}
+
+.site-page .blog-essay .blog-essay-scroll {
+  margin: 0.15rem 0 1.05rem;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 18px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.site-page .blog-essay .blog-essay-scroll .blog-essay-figure {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0;
+}
+
+.site-page .blog-essay ul.blog-points {
+  list-style: disc;
+  margin: 0.2rem 0 1.1rem 0.2rem;
+  padding-left: 1.2rem;
+}
+
+.site-page .blog-essay ul.blog-points li::marker {
+  color: var(--island-pink);
+}
+
+.site-page .blog-essay .blog-essay-portrait {
+  width: auto;
+  height: auto;
+  max-width: min(100%, 20rem);
+  max-height: min(56vh, 26rem);
+  margin: 0.2rem auto 1.15rem;
+  border-radius: 18px;
+  object-fit: contain;
+}
+
+.site-page .blog-essay .blog-sources {
+  margin: 0.35rem 0 0.2rem 1.15rem;
+  padding: 0;
+}
+
+.site-page .blog-essay .blog-sources li {
+  margin-bottom: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.site-page .blog-essay .blog-sources a {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .site-page .blog-essay h2 {
+    font-size: 1.65rem;
+  }
+
+  .site-page .blog-essay h3 {
+    font-size: 1.2rem;
+    margin-top: 1.7rem;
+  }
+
+  .site-page .blog-essay h4 {
+    font-size: 1.05rem;
+  }
+
+  .site-page .blog-essay .blog-essay-scroll .blog-essay-figure {
+    width: 34rem;
+  }
 }
 
 .site-page video,
