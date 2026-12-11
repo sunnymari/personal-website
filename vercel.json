@@ -47,6 +47,10 @@
       "destination": "/dantes-inferno.html"
     },
     {
+      "source": "/dantes-inferno/scenery",
+      "destination": "/dantes-inferno/scenery.html"
+    },
+    {
       "source": "/sprout",
       "destination": "/data-center-watch.html"
     }
