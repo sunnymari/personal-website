@@ -1359,6 +1359,33 @@ footer {
   object-fit: contain;
 }
 
+.site-page .blog-essay .blog-essay-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  align-items: start;
+  width: min(100%, 36rem);
+  margin: 0.4rem auto 1.25rem;
+}
+
+.site-page .blog-essay .blog-essay-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 18px;
+}
+
+.site-page .blog-essay .blog-essay-divider {
+  margin: 1.6rem 0 0.35rem;
+  text-align: center;
+  text-indent: 0;
+  color: var(--island-pink);
+  font-size: clamp(0.92rem, 2.6vw, 1.15rem);
+  letter-spacing: 0.06em;
+  line-height: 1.7;
+}
+
 .site-page .blog-essay .blog-sources {
   margin: 0.35rem 0 0.2rem 1.15rem;
   padding: 0;
@@ -1389,6 +1416,16 @@ footer {
 
   .site-page .blog-essay .blog-essay-scroll .blog-essay-figure {
     width: 34rem;
+  }
+
+  .site-page .blog-essay .blog-essay-pair {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 18.5rem);
+  }
+
+  .site-page .blog-essay .blog-essay-divider {
+    letter-spacing: 0.02em;
+    font-size: 0.95rem;
   }
 }
 
