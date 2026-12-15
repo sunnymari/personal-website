@@ -43,6 +43,16 @@
       object-fit: cover;
       border-radius: 10px;
     }
+    #resumes { scroll-margin-top: 2rem; }
+    .resume-list {
+      display: grid;
+      gap: 0.3rem;
+      margin: 0.5rem 0 0;
+    }
+    .resume-list a {
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
   </style>
 </head>
 <body class="site-page">
@@ -80,15 +90,14 @@
 
     <p>Currently, I'm focused on improving my full-stack and design skills. My career goal is to become a full-stack software engineer, and I'm also working on my personal goal of reading 50 books.</p>
 
-    <h2 style="font-family: 'Fredoka', 'Nunito', sans-serif;">Go more in depth</h2>
-    <p>Want the full work story — roles, projects, and skills in one place?</p>
-    <p>
-      <a
-        href="/Marissa-Curry-Resume-Fall-2026.pdf"
-        target="_blank"
-        rel="noopener noreferrer"
-      >Open my resume (PDF)</a>
-    </p>
+    <section id="resumes" aria-labelledby="resumes-heading">
+      <h2 id="resumes-heading" style="font-family: 'Fredoka', 'Nunito', sans-serif;">Résumés</h2>
+      <ul class="resume-list">
+        <li><a href="/Marissa-Curry-Resume-Winter-2026.pdf" target="_blank" rel="noopener noreferrer">Software Engineering Résumé (PDF)</a></li>
+        <li><a href="/Marissa-Curry-Product-Engineering-Resume-2026.pdf" target="_blank" rel="noopener noreferrer">Product Engineering Résumé (PDF)</a></li>
+        <li><a href="/Marissa-Curry-Academic-Resume-Winter-2026.pdf" target="_blank" rel="noopener noreferrer">Academic Résumé (PDF)</a></li>
+      </ul>
+    </section>
 
     <section class="wishlist-section" id="engineering-wishlist">
       <h2 style="font-family: 'Fredoka', 'Nunito', sans-serif;">Help me buy engineering stuff</h2>
