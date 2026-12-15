@@ -99,7 +99,7 @@ export default function DailyEnergyFact({ InfoIcon, LightbulbIcon, ZapIcon }) {
             style={{ background: "var(--sprout-ink)", color: "#FAF6F0" }}
           >
             <ZapIcon size={16} color="var(--sprout-accent)" />
-            <span className="text-xs font-bold" style={{ color: "#b7cec4" }}>
+            <span className="text-xs font-bold" style={{ color: "#edc8db" }}>
               {fact.metric.label}
             </span>
             <span className="display-font text-lg font-bold" style={{ color: "var(--sprout-pale)" }}>

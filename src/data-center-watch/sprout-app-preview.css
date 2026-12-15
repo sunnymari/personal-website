@@ -13,7 +13,7 @@
 }
 
 .sprout-preview-button:hover {
-  background: #164c39;
+  background: #76163c;
 }
 
 .sprout-preview-button--secondary {
@@ -33,7 +33,7 @@
 
 .sprout-app-preview {
   min-height: 100vh;
-  background: radial-gradient(ellipse at 85% 0%, #dff2e9, transparent 36%), var(--sprout-bg);
+  background: radial-gradient(ellipse at 85% 0%, #ffd7f1, transparent 36%), var(--sprout-bg);
   color: var(--sprout-ink);
   font: 600 1rem/1.55 "DM Sans", system-ui, sans-serif;
   text-align: left;
@@ -109,11 +109,11 @@
 
 .sprout-app-preview__screen {
   display: block;
-  border: 3px solid #173e36;
+  border: 3px solid #713253;
   border-radius: clamp(0.9rem, 2.5vw, 1.6rem);
   overflow: hidden;
   background: var(--sprout-pale);
-  box-shadow: 0 9px 22px #173e3620;
+  box-shadow: 0 9px 22px #71325320;
 }
 
 .sprout-app-preview__screen img {

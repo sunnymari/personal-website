@@ -23,7 +23,7 @@ const RESEARCH = [
 
 function SocialRow({ dark = false }) {
   return (
-    <p className="text-sm font-semibold mt-3" style={{ color: dark ? "#d8e9e2" : "var(--sprout-muted)" }}>
+    <p className="text-sm font-semibold mt-3" style={{ color: dark ? "#f4dce8" : "var(--sprout-muted)" }}>
       {SOCIAL_LINKS.map((link, i) => (
         <span key={link.href}>
           {i > 0 ? " · " : null}

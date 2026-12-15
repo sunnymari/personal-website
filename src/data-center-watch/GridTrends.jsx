@@ -144,7 +144,7 @@ export default function GridTrends({ InfoIcon }) {
                 style={{
                   background: region === r ? "var(--sprout-accent)" : "#FFF8F4",
                   color: region === r ? "#FFF8F4" : "var(--sprout-muted)",
-                  border: `1.5px solid ${region === r ? "var(--sprout-accent)" : "#d8e9e2"}`,
+                  border: `1.5px solid ${region === r ? "var(--sprout-accent)" : "#f4dce8"}`,
                 }}
               >
                 {r}
@@ -163,7 +163,7 @@ export default function GridTrends({ InfoIcon }) {
                 style={{
                   background: timeRange === val ? "#8FA876" : "#FFF8F4",
                   color: timeRange === val ? "#FFF" : "var(--sprout-muted)",
-                  border: `1.5px solid ${timeRange === val ? "#8FA876" : "#d8e9e2"}`,
+                  border: `1.5px solid ${timeRange === val ? "#8FA876" : "#f4dce8"}`,
                 }}
               >
                 {label}
@@ -216,7 +216,7 @@ export default function GridTrends({ InfoIcon }) {
               <div className="rounded-xl p-4" style={{ background: "rgba(250,246,240,0.9)", border: "1px solid var(--sprout-line)" }}>
                 <ResponsiveContainer width="100%" height={300}>
                   <ComposedChart data={trendsFormatted}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#d8e9e2" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#f4dce8" />
                     <XAxis dataKey="time" tick={{ fontSize: 11, fill: "var(--sprout-muted)" }} />
                     <YAxis yAxisId="left" tick={{ fontSize: 11, fill: "var(--sprout-muted)" }} label={{ value: "$/MWh & MW/100", angle: -90, position: "insideLeft", style: { fontSize: 11, fill: "var(--sprout-muted)" } }} />
                     <YAxis yAxisId="right" orientation="right" domain={[0, 1]} tick={{ fontSize: 11, fill: "var(--sprout-muted)" }} label={{ value: "Stress", angle: 90, position: "insideRight", style: { fontSize: 11, fill: "var(--sprout-muted)" } }} />
@@ -238,7 +238,7 @@ export default function GridTrends({ InfoIcon }) {
               <div className="rounded-xl p-4" style={{ background: "rgba(250,246,240,0.9)", border: "1px solid var(--sprout-line)" }}>
                 <ResponsiveContainer width="100%" height={250}>
                   <LineChart data={profileFormatted}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#d8e9e2" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#f4dce8" />
                     <XAxis dataKey="hourLabel" tick={{ fontSize: 10, fill: "var(--sprout-muted)" }} interval={2} />
                     <YAxis tick={{ fontSize: 11, fill: "var(--sprout-muted)" }} />
                     <Tooltip content={<CustomTooltip />} />
@@ -260,7 +260,7 @@ export default function GridTrends({ InfoIcon }) {
               <div className="rounded-xl p-4" style={{ background: "rgba(250,246,240,0.9)", border: "1px solid var(--sprout-line)" }}>
                 <ResponsiveContainer width="100%" height={220}>
                   <BarChart data={stressDistribution}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#d8e9e2" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#f4dce8" />
                     <XAxis dataKey="bin" tick={{ fontSize: 10, fill: "var(--sprout-muted)" }} />
                     <YAxis tick={{ fontSize: 11, fill: "var(--sprout-muted)" }} label={{ value: "Count", angle: -90, position: "insideLeft", style: { fontSize: 11, fill: "var(--sprout-muted)" } }} />
                     <Tooltip content={<CustomTooltip />} />
@@ -297,7 +297,7 @@ export default function GridTrends({ InfoIcon }) {
                         <tr><td colSpan="5" className="px-3 py-4 text-center text-stone-500 font-semibold">No spike data available</td></tr>
                       ) : (
                         topSpikes.map((spike, i) => (
-                          <tr key={i} className="border-t" style={{ borderColor: "#d8e9e2" }}>
+                          <tr key={i} className="border-t" style={{ borderColor: "#f4dce8" }}>
                             <td className="px-3 py-2 font-semibold text-stone-800">
                               {new Date(spike.timestamp).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                             </td>
@@ -339,7 +339,7 @@ export default function GridTrends({ InfoIcon }) {
                       style={{
                         background: heatmapMode === mode ? "var(--sprout-accent)" : "#FFF8F4",
                         color: heatmapMode === mode ? "#FFF" : "var(--sprout-muted)",
-                        border: `1.5px solid ${heatmapMode === mode ? "var(--sprout-accent)" : "#d8e9e2"}`,
+                        border: `1.5px solid ${heatmapMode === mode ? "var(--sprout-accent)" : "#f4dce8"}`,
                       }}
                     >
                       {label}

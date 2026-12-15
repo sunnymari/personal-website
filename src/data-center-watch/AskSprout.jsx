@@ -196,7 +196,7 @@ export default function AskSprout({ InfoIcon, SproutIcon, gridKey, live, onOpenT
                         fontSize: "0.85rem",
                         background: on ? "var(--sprout-pale)" : "var(--sprout-subtle)",
                         color: on ? "var(--sprout-accent)" : "var(--sprout-muted)",
-                        border: `2px solid ${on ? "#a1d7bd" : "var(--sprout-line)"}`,
+                        border: `2px solid ${on ? "#dfa8c7" : "var(--sprout-line)"}`,
                       }}
                     >
                       {o.label}
@@ -276,7 +276,7 @@ export default function AskSprout({ InfoIcon, SproutIcon, gridKey, live, onOpenT
               style={{
                 background: "var(--sprout-pale)",
                 color: "var(--sprout-accent)",
-                border: "1px solid #a1d7bd",
+                border: "1px solid #dfa8c7",
                 boxShadow: "none",
                 opacity: loading ? 0.7 : 1,
               }}
@@ -372,7 +372,7 @@ export default function AskSprout({ InfoIcon, SproutIcon, gridKey, live, onOpenT
                           AI demand framing
                         </button>
                         <button type="button" className="dcw-tab" onClick={() => castVote("generic")}
-                          style={{ padding: "0.45rem 0.9rem", fontSize: "0.85rem", background: "rgba(242,198,194,0.4)", color: "var(--sprout-accent)", border: "1px solid #a1d7bd" }}>
+                          style={{ padding: "0.45rem 0.9rem", fontSize: "0.85rem", background: "rgba(242,198,194,0.4)", color: "var(--sprout-accent)", border: "1px solid #dfa8c7" }}>
                           Peak hours framing
                         </button>
                       </div>
@@ -395,7 +395,7 @@ export default function AskSprout({ InfoIcon, SproutIcon, gridKey, live, onOpenT
                   type="button"
                   className="dcw-tab"
                   onClick={() => onOpenTab("hardware")}
-                  style={{ padding: "0.5rem 1rem", background: "var(--sprout-pale)", color: "var(--sprout-accent)", border: "1px solid #a1d7bd" }}
+                  style={{ padding: "0.5rem 1rem", background: "var(--sprout-pale)", color: "var(--sprout-accent)", border: "1px solid #dfa8c7" }}
                 >
                   Join the waitlist →
                 </button>

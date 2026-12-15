@@ -131,7 +131,7 @@ function ShareButton() {
       style={{
         background: "var(--sprout-pale)",
         color: "var(--sprout-accent)",
-        border: "1px solid #a1d7bd",
+        border: "1px solid #dfa8c7",
         boxShadow: "none",
       }}
     >
@@ -280,7 +280,7 @@ export default function JudgingCriteria({ InfoIcon, onOpenTab }) {
             background: "var(--sprout-pale)",
             color: "var(--sprout-accent)",
             boxShadow: "none",
-            border: "1px solid #a1d7bd",
+            border: "1px solid #dfa8c7",
           }}
         >
           See it working →

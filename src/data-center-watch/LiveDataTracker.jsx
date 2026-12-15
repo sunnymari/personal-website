@@ -162,7 +162,7 @@ export default function LiveDataTracker({ InfoIcon }) {
               style={{
                 background: kindFilter === "all" ? "var(--sprout-ink)" : "#FFF8F4",
                 color: kindFilter === "all" ? "#FFF8F4" : "var(--sprout-muted)",
-                border: `1.5px solid ${kindFilter === "all" ? "var(--sprout-ink)" : "#d8e9e2"}`,
+                border: `1.5px solid ${kindFilter === "all" ? "var(--sprout-ink)" : "#f4dce8"}`,
               }}
             >
               All ({logs.length})

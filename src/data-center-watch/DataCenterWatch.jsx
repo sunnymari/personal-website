@@ -409,7 +409,7 @@ export default function DataCenterWatch() {
                   background: "var(--sprout-pale)",
                   color: "var(--sprout-accent)",
                   boxShadow: "none",
-                  border: "1px solid #a1d7bd",
+                  border: "1px solid #dfa8c7",
                 }}
               >
                 Back to Now →
@@ -447,7 +447,7 @@ export default function DataCenterWatch() {
                         fontSize: "0.8rem",
                         background: showPlants ? "var(--sprout-pale)" : "var(--sprout-subtle)",
                         color: showPlants ? "var(--sprout-accent)" : "var(--sprout-muted)",
-                        border: `2px solid ${showPlants ? "#a1d7bd" : "var(--sprout-line)"}`,
+                        border: `2px solid ${showPlants ? "#dfa8c7" : "var(--sprout-line)"}`,
                       }}
                     >
                       {showPlants ? "Hide power plants" : "Show power plants"}
@@ -512,7 +512,7 @@ export default function DataCenterWatch() {
                       <span
                         key={s.key}
                         className={`state-dot${i === idx ? " active" : ""}`}
-                        style={{ background: i === idx ? state.color : "#4a655d" }}
+                        style={{ background: i === idx ? state.color : "#875874" }}
                       />
                     ))}
                   </div>
@@ -521,7 +521,7 @@ export default function DataCenterWatch() {
                 <div className="sprout-summary-value display-font font-bold" style={{ color: state.color }}>
                   {live ? `${(live.currentMW / 1000).toFixed(1)} GW` : gridStatus === "loading" ? "—" : state.price}
                 </div>
-                <div className="text-xs font-bold mt-0.5" style={{ color: "#b7cec4" }}>
+                <div className="text-xs font-bold mt-0.5" style={{ color: "#edc8db" }}>
                   {live
                     ? `${gridStatus === "cached" ? "Last CAISO reading" : "CAISO demand"} · ${live.pctOfPeak}% of forecast peak · ${live.asOf}`
                     : gridStatus === "loading" ? "Checking the CAISO feed…" : "Illustrative wholesale price · Demo mode"}
@@ -529,7 +529,7 @@ export default function DataCenterWatch() {
                 {live?.price ? (
                   <div className="mt-2 text-sm font-bold" style={{ color: "var(--sprout-pale)" }}>
                     {gridStatus === "cached" ? "Last wholesale price" : "Wholesale price"} · ${live.price.usdPerMWh.toFixed(2)}/MWh
-                    <span className="block text-xs font-semibold mt-0.5" style={{ color: "#b7cec4" }}>
+                    <span className="block text-xs font-semibold mt-0.5" style={{ color: "#edc8db" }}>
                       CAISO {live.price.hub} hub. Your utility rate determines what you pay.
                     </span>
                   </div>
@@ -540,14 +540,14 @@ export default function DataCenterWatch() {
                     <LightbulbIcon size={15} color="var(--sprout-pale)" />
                     What this means for your bill
                   </div>
-                  <p className="text-sm font-semibold leading-relaxed fade" style={{ color: "#d8e9e2" }}>
+                  <p className="text-sm font-semibold leading-relaxed fade" style={{ color: "#f4dce8" }}>
                     {gridStatus === "loading" ? "Check the time-of-use rates on your utility bill before scheduling an appliance or EV charge." : state.tip}
                   </p>
                 </div>
 
                 <div
                   className="mt-5 rounded-2xl px-3.5 py-3 text-xs font-semibold leading-relaxed"
-                  style={{ background: "rgba(170,244,203,0.10)", color: "#d8e9e2" }}
+                  style={{ background: "rgba(255,196,229,0.15)", color: "#f4dce8" }}
                 >
                   {gridStatus === "live"
                     ? "California ISO demand updates every five minutes."
@@ -565,7 +565,7 @@ export default function DataCenterWatch() {
                   style={{
                     background: "var(--sprout-pale)",
                     color: "var(--sprout-accent)",
-                    border: "1px solid #a1d7bd",
+                    border: "1px solid #dfa8c7",
                   }}
                 >
                   Get tonight&apos;s plan →

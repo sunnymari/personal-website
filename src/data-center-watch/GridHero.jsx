@@ -15,9 +15,9 @@ class SceneBoundary extends Component {
 }
 
 const tones = {
-  low: "#6de5a7",
-  rising: "#f7cc79",
-  peak: "#ff9f84",
+  low: "#b7f2c6",
+  rising: "#ffe3a4",
+  peak: "#ffc3dd",
 };
 
 export default function GridHero({ live, status, state, onPlan }) {
@@ -51,11 +51,16 @@ export default function GridHero({ live, status, state, onPlan }) {
   return (
     <section className="sprout-hero" aria-labelledby="sprout-headline">
       <div className="sprout-hero-copy">
-        <p className="sprout-hero-kicker">California grid outlook</p>
+        <div className="sprout-hero-intro">
+          <span className="sprout-mascot">
+            <img src={animate && visible ? "/pixel_sprout_dancing.gif" : "/images/sprout-app/sprout-mascot.png"} alt="" width="64" height="64" />
+          </span>
+          <p className="sprout-hero-kicker">California grid outlook</p>
+        </div>
         <h1 id="sprout-headline">Find a better time to use power.</h1>
         <p>See grid demand, explore data center hubs, and plan when to charge or run an appliance.</p>
         <div className="sprout-hero-actions">
-          <button type="button" className="sprout-action sprout-action--mint" onClick={onPlan}>Plan my energy use <span aria-hidden="true">↗</span></button>
+          <button type="button" className="sprout-action" onClick={onPlan}>Plan my energy use <span aria-hidden="true">↗</span></button>
           <a className="sprout-hero-link" href="#sprout-map">Explore the grid <span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -78,7 +83,7 @@ export default function GridHero({ live, status, state, onPlan }) {
           <button
             type="button"
             className="sprout-motion"
-            aria-label={paused ? "Play grid animation" : "Pause grid animation"}
+            aria-label={paused ? "Play animations" : "Pause animations"}
             onClick={() => setPaused(value => !value)}
           >
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">

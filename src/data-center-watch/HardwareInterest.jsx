@@ -217,7 +217,7 @@ export default function HardwareInterest({ SproutIcon }) {
                 background: "var(--sprout-pale)",
                 color: "var(--sprout-accent)",
                 boxShadow: "none",
-                border: "1px solid #a1d7bd",
+                border: "1px solid #dfa8c7",
                 opacity: sending ? 0.7 : 1,
               }}
             >
@@ -234,7 +234,7 @@ export default function HardwareInterest({ SproutIcon }) {
           }}
         >
           <div className="display-font text-xl font-bold">Emails are collected</div>
-          <p className="text-xs font-semibold mt-1" style={{ color: "#b7cec4" }}>
+          <p className="text-xs font-semibold mt-1" style={{ color: "#edc8db" }}>
             Each signup is emailed to marissacurry@berkeley.edu. A local copy stays on this browser
             as backup ({count} here). First FormSubmit delivery may ask you to confirm the inbox once.
           </p>
@@ -246,8 +246,8 @@ export default function HardwareInterest({ SproutIcon }) {
               disabled={!count}
               onClick={() => downloadHardwareSignups(signups)}
               style={{
-                background: count ? "var(--sprout-pale)" : "#4a655d",
-                color: count ? "var(--sprout-accent)" : "#b7cec4",
+                background: count ? "var(--sprout-pale)" : "#875874",
+                color: count ? "var(--sprout-accent)" : "#edc8db",
                 opacity: count ? 1 : 0.7,
               }}
             >
@@ -265,7 +265,7 @@ export default function HardwareInterest({ SproutIcon }) {
               }}
               style={{
                 background: "transparent",
-                color: "#d8e9e2",
+                color: "#f4dce8",
                 border: "1.5px solid #55554A",
               }}
             >
@@ -275,7 +275,7 @@ export default function HardwareInterest({ SproutIcon }) {
 
           <ul className="mt-5 space-y-3 max-h-72 overflow-auto p-0 m-0 list-none">
             {signups.length === 0 ? (
-              <li className="text-sm font-semibold" style={{ color: "#b7cec4" }}>
+              <li className="text-sm font-semibold" style={{ color: "#edc8db" }}>
                 No local backups yet — be the first signup.
               </li>
             ) : (
@@ -288,11 +288,11 @@ export default function HardwareInterest({ SproutIcon }) {
                   <div className="text-sm font-bold" style={{ color: "var(--sprout-pale)" }}>
                     {s.name}
                   </div>
-                  <div className="text-xs font-semibold" style={{ color: "#d8e9e2" }}>
+                  <div className="text-xs font-semibold" style={{ color: "#f4dce8" }}>
                     {s.email}
                     {s.city ? ` · ${s.city}` : ""}
                   </div>
-                  <div className="text-xs font-semibold mt-1" style={{ color: "#b7cec4" }}>
+                  <div className="text-xs font-semibold mt-1" style={{ color: "#edc8db" }}>
                     {hardwareLabel(s.hardware)}
                     {s.utility ? ` · ${s.utility}` : ""}
                     {s.deliveredVia ? ` · via ${s.deliveredVia}` : ""}
