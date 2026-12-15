@@ -23,6 +23,10 @@
       "destination": "/growth.html"
     },
     {
+      "source": "/robotics",
+      "destination": "/robotics.html"
+    },
+    {
       "source": "/shop",
       "destination": "/shop.html"
     },

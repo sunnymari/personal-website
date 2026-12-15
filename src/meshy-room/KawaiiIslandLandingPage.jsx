@@ -4,6 +4,7 @@ import IslandHomepageScene from './IslandHomepageScene.jsx';
 const MENU_ITEMS = [
   { emoji: '🌸', label: 'About', href: '/about.html' },
   { emoji: '🎀', label: 'Projects', href: '/projects.html' },
+  { emoji: '🤖', label: 'Robotics', href: '/robotics' },
   { emoji: '📈', label: 'Growth', href: '/growth' },
   { emoji: '⭐', label: 'Company', href: '/dream-companies' },
   { emoji: '🎨', label: 'Art', href: '/art' },
@@ -503,7 +504,7 @@ export function runSmokeTests() {
     results.push(`✓ ${message}`);
   }
 
-  assert(MENU_ITEMS.length === 9, 'renders 9 menu items');
+  assert(MENU_ITEMS.length === 10, 'renders 10 menu items');
   assert(PATH_STONES.length === 6, 'renders 6 path stones');
   assert(FLOWER_PATCHES.length === 6, 'renders 6 flower patches');
   assert(MENU_ITEMS.some((item) => item.label === 'Projects'), 'includes a "Projects" menu item');

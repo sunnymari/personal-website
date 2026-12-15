@@ -1,0 +1,47 @@
+.robotics-page .nav-buttons {
+  margin-top: 1.5rem;
+}
+
+.robotics-hub {
+  max-width: min(1240px, calc(100vw - 2rem));
+}
+
+.robotics-intro {
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.robotics-hub .robotics-intro h1 {
+  font-family: "Fredoka", "Nunito", sans-serif;
+}
+
+.robotics-intro p {
+  margin: .5rem auto .8rem;
+  max-width: 37rem;
+  text-indent: 0;
+  line-height: 1.55;
+}
+
+.robotics-hub .robotics-intro a {
+  display: inline-block;
+  padding: .35rem .9rem;
+  border: 1px solid var(--island-pink-border);
+  border-radius: 999px;
+  background: #fff8fb;
+  color: var(--island-berry) !important;
+}
+
+.robotics-frame {
+  display: block;
+  width: 100%;
+  height: clamp(36rem, 82dvh, 62rem);
+  border: 1px solid var(--island-pink-border);
+  border-radius: 18px;
+  background: #fff8fb;
+}
+
+@media (max-width: 640px) {
+  .robotics-hub {
+    padding: 1rem .75rem;
+  }
+}
