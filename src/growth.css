@@ -192,3 +192,113 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.growth-page .growth-account,
+.growth-page .growth-period {
+  color: var(--growth-ink);
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+.growth-page .growth-account a,
+.growth-breakdown a {
+  color: var(--growth-accent) !important;
+}
+
+.growth-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .75rem;
+  margin: 1rem 0;
+}
+
+.growth-stats div {
+  padding: .85rem 1rem;
+  border: 1px solid var(--growth-border);
+  border-radius: 14px;
+  background: #fff8fb;
+}
+
+.growth-stats dt {
+  color: var(--growth-ink);
+  font-size: .91rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.growth-stats dd {
+  margin: .2rem 0 0;
+  color: var(--growth-accent);
+  font-family: "Fredoka", "Nunito", sans-serif;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.growth-stats small {
+  display: block;
+  margin-top: .35rem;
+  color: var(--growth-ink);
+  font: 700 .84rem/1.4 "Nunito", sans-serif;
+}
+
+.growth-breakdown {
+  margin-top: .8rem;
+  color: var(--growth-ink);
+}
+
+.growth-breakdown summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.growth-breakdown p {
+  margin: .35rem 0;
+}
+
+.growth-feature {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem 1.25rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--growth-border);
+  border-radius: 14px;
+  background: #fff8fb;
+}
+
+.growth-feature h3,
+.growth-feature p {
+  margin: 0;
+}
+
+.growth-feature h3 {
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.growth-feature p {
+  margin-top: .4rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.growth-page .growth-feature-link {
+  color: var(--growth-accent) !important;
+}
+
+@media (max-width: 500px) {
+  .growth-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+  }
+
+  .growth-stats div {
+    padding: .65rem;
+  }
+
+  .growth-stats small {
+    overflow-wrap: anywhere;
+  }
+}
