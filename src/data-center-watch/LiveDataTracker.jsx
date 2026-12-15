@@ -10,7 +10,7 @@ const KIND_LABEL = {
 };
 
 const KIND_COLOR = {
-  milestone: "#7A3B36",
+  milestone: "var(--sprout-accent)",
   daily_fact: "#8FA876",
   grid_snapshot: "#D9A441",
   waitlist_signal: "#6B7FA8",
@@ -67,21 +67,21 @@ export default function LiveDataTracker({ InfoIcon }) {
   });
 
   return (
-    <section className="max-w-5xl mx-auto px-6 pb-16" role="tabpanel" aria-label="Live data tracker">
+    <section className="max-w-5xl mx-auto px-6 pb-16" aria-label="Live data tracker">
       <div
-        className="rounded-[2rem] p-6 sm:p-8"
+        className="rounded-2xl p-6 sm:p-8"
         style={{
-          background: "linear-gradient(160deg, #FFF9F5 0%, #F1EDE4 55%, #EDE6DA 100%)",
-          border: "2px solid rgba(242,198,194,0.45)",
-          boxShadow: "0 18px 40px rgba(58,58,50,0.06)",
+          background: "var(--sprout-surface)",
+          border: "1px solid var(--sprout-line)",
+          boxShadow: "var(--sprout-shadow)",
         }}
       >
-        <div className="flex flex-wrap items-center gap-2 text-sm font-extrabold mb-2" style={{ color: "#8FA876" }}>
-          {InfoIcon ? <InfoIcon size={16} color="#8FA876" /> : null}
+        <div className="flex flex-wrap items-center gap-2 text-sm font-extrabold mb-2" style={{ color: "var(--sprout-accent)" }}>
+          {InfoIcon ? <InfoIcon size={16} color="var(--sprout-accent)" /> : null}
           Live data tracker
         </div>
 
-        <h2 className="display-font text-3xl sm:text-4xl font-semibold" style={{ color: "#3A3A32" }}>
+        <h2 className="display-font text-3xl sm:text-4xl font-semibold" style={{ color: "var(--sprout-ink)" }}>
           Dated research log
         </h2>
         <p className="text-base font-semibold text-stone-600 mt-3 leading-relaxed max-w-3xl">
@@ -100,7 +100,7 @@ export default function LiveDataTracker({ InfoIcon }) {
             }}
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-extrabold uppercase tracking-wide" style={{ color: "#6b6358" }}>
+              <span className="text-xs font-extrabold uppercase tracking-wide" style={{ color: "var(--sprout-muted)" }}>
                 System status
               </span>
               <span
@@ -124,7 +124,7 @@ export default function LiveDataTracker({ InfoIcon }) {
             className="rounded-2xl p-4"
             style={{ background: "rgba(242,198,194,0.18)", border: "1.5px solid rgba(232,168,163,0.35)" }}
           >
-            <span className="text-xs font-extrabold uppercase tracking-wide" style={{ color: "#6b6358" }}>
+            <span className="text-xs font-extrabold uppercase tracking-wide" style={{ color: "var(--sprout-muted)" }}>
               Diagnostic stats
             </span>
             <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm font-bold text-stone-700">
@@ -139,7 +139,7 @@ export default function LiveDataTracker({ InfoIcon }) {
           className="mt-6 rounded-2xl p-4 sm:p-5"
           style={{ background: "rgba(242,198,194,0.28)", border: "1.5px solid rgba(232,168,163,0.55)" }}
         >
-          <h3 className="display-font text-xl font-semibold" style={{ color: "#7A3B36" }}>
+          <h3 className="display-font text-xl font-semibold" style={{ color: "var(--sprout-accent)" }}>
             {WHY_TRACKER_MATTERS.headline}
           </h3>
           <p className="text-sm font-semibold text-stone-700 mt-2 leading-relaxed">
@@ -149,7 +149,7 @@ export default function LiveDataTracker({ InfoIcon }) {
 
         <div className="mt-6">
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-xs font-extrabold uppercase tracking-wide" style={{ color: "#6b6358" }}>
+            <span className="text-xs font-extrabold uppercase tracking-wide" style={{ color: "var(--sprout-muted)" }}>
               Filter by kind
             </span>
             <span className="text-xs font-bold text-stone-500">({filteredLogs.length} shown)</span>
@@ -160,16 +160,16 @@ export default function LiveDataTracker({ InfoIcon }) {
               onClick={() => setKindFilter("all")}
               className="rounded-full px-3.5 py-1.5 text-xs font-bold transition-all"
               style={{
-                background: kindFilter === "all" ? "#3A3A32" : "#FFF8F4",
-                color: kindFilter === "all" ? "#FFF8F4" : "#6b6358",
-                border: `1.5px solid ${kindFilter === "all" ? "#3A3A32" : "#E8DFD2"}`,
+                background: kindFilter === "all" ? "var(--sprout-ink)" : "#FFF8F4",
+                color: kindFilter === "all" ? "#FFF8F4" : "var(--sprout-muted)",
+                border: `1.5px solid ${kindFilter === "all" ? "var(--sprout-ink)" : "#d8e9e2"}`,
               }}
             >
               All ({logs.length})
             </button>
             {ALL_KINDS.map((k) => {
               const count = kindCounts[k] || 0;
-              const color = KIND_COLOR[k] || "#6b6358";
+              const color = KIND_COLOR[k] || "var(--sprout-muted)";
               const active = kindFilter === k;
               return (
                 <button
@@ -214,21 +214,21 @@ export default function LiveDataTracker({ InfoIcon }) {
           <ol className="mt-8 space-y-4 list-none p-0 m-0">
             {filteredLogs.map((log) => {
               const kind = log.kind || "session";
-              const color = KIND_COLOR[kind] || "#6b6358";
+              const color = KIND_COLOR[kind] || "var(--sprout-muted)";
               return (
                 <li
                   key={log.id || `${log.log_date}-${log.title}`}
                   className="rounded-2xl p-4 sm:p-5"
                   style={{
                     background: "rgba(250,246,240,0.9)",
-                    border: "1.5px solid rgba(143,168,118,0.22)",
+                    border: "1px solid var(--sprout-line)",
                   }}
                 >
                   <div className="flex flex-wrap items-center gap-2 mb-2">
                     <time
                       dateTime={log.log_date}
                       className="rounded-full px-3 py-1 text-xs font-extrabold"
-                      style={{ background: "#3A3A32", color: "#FFF8F4" }}
+                      style={{ background: "var(--sprout-ink)", color: "#FFF8F4" }}
                     >
                       {formatDate(log.log_date)}
                     </time>
@@ -239,7 +239,7 @@ export default function LiveDataTracker({ InfoIcon }) {
                       {KIND_LABEL[kind] || kind}
                     </span>
                   </div>
-                  <h3 className="display-font text-xl font-semibold" style={{ color: "#3A3A32" }}>
+                  <h3 className="display-font text-xl font-semibold" style={{ color: "var(--sprout-ink)" }}>
                     {log.title}
                   </h3>
                   <p className="text-sm font-semibold text-stone-600 mt-2 leading-relaxed">{log.summary}</p>

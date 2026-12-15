@@ -85,21 +85,21 @@ export default function HardwareInterest({ SproutIcon }) {
   }
 
   return (
-    <section className="max-w-5xl mx-auto px-6 pb-16" role="tabpanel" aria-label="Sprout hardware interest">
+    <section className="max-w-5xl mx-auto px-6 pb-16" aria-label="Sprout hardware interest">
       <div className="grid md:grid-cols-5 gap-8">
         <div
-          className="md:col-span-3 rounded-[2rem] p-6 sm:p-8"
+          className="md:col-span-3 rounded-2xl p-6 sm:p-8"
           style={{
-            background: "linear-gradient(160deg, #FFF9F5 0%, #F1EDE4 55%, #EDE6DA 100%)",
-            border: "2px solid rgba(242,198,194,0.45)",
-            boxShadow: "0 18px 40px rgba(58,58,50,0.06)",
+            background: "var(--sprout-surface)",
+            border: "1px solid var(--sprout-line)",
+            boxShadow: "var(--sprout-shadow)",
           }}
         >
-          <div className="flex items-center gap-2 text-sm font-extrabold mb-2" style={{ color: "#8FA876" }}>
+          <div className="flex items-center gap-2 text-sm font-extrabold mb-2" style={{ color: "var(--sprout-accent)" }}>
             <SproutIcon size={18} />
             Sprout hardware waitlist
           </div>
-          <h2 className="display-font text-3xl font-semibold" style={{ color: "#3A3A32" }}>
+          <h2 className="display-font text-3xl font-semibold" style={{ color: "var(--sprout-ink)" }}>
             Help us build the companion device
           </h2>
           <p className="text-sm font-semibold text-stone-600 mt-2 max-w-xl leading-relaxed">
@@ -112,7 +112,7 @@ export default function HardwareInterest({ SproutIcon }) {
 
           <form className="mt-6 grid gap-4" onSubmit={onSubmit}>
             <div className="grid sm:grid-cols-2 gap-4">
-              <label className="block text-sm font-bold" style={{ color: "#3A3A32" }}>
+              <label className="block text-sm font-bold" style={{ color: "var(--sprout-ink)" }}>
                 Name
                 <input
                   className="dcw-input mt-1.5"
@@ -123,7 +123,7 @@ export default function HardwareInterest({ SproutIcon }) {
                   required
                 />
               </label>
-              <label className="block text-sm font-bold" style={{ color: "#3A3A32" }}>
+              <label className="block text-sm font-bold" style={{ color: "var(--sprout-ink)" }}>
                 Email
                 <input
                   className="dcw-input mt-1.5"
@@ -138,7 +138,7 @@ export default function HardwareInterest({ SproutIcon }) {
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4">
-              <label className="block text-sm font-bold" style={{ color: "#3A3A32" }}>
+              <label className="block text-sm font-bold" style={{ color: "var(--sprout-ink)" }}>
                 City / region
                 <input
                   className="dcw-input mt-1.5"
@@ -148,7 +148,7 @@ export default function HardwareInterest({ SproutIcon }) {
                   autoComplete="address-level2"
                 />
               </label>
-              <label className="block text-sm font-bold" style={{ color: "#3A3A32" }}>
+              <label className="block text-sm font-bold" style={{ color: "var(--sprout-ink)" }}>
                 Utility (optional)
                 <input
                   className="dcw-input mt-1.5"
@@ -160,7 +160,7 @@ export default function HardwareInterest({ SproutIcon }) {
             </div>
 
             <fieldset>
-              <legend className="text-sm font-bold" style={{ color: "#3A3A32" }}>
+              <legend className="text-sm font-bold" style={{ color: "var(--sprout-ink)" }}>
                 Hardware interest
               </legend>
               <div className="mt-2 grid sm:grid-cols-2 gap-2">
@@ -169,9 +169,9 @@ export default function HardwareInterest({ SproutIcon }) {
                     key={opt.id}
                     className="flex items-center gap-2 rounded-2xl px-3 py-2.5 text-sm font-semibold cursor-pointer"
                     style={{
-                      background: form.hardware === opt.id ? "#F2C6C2" : "rgba(250,246,240,0.9)",
-                      color: form.hardware === opt.id ? "#7A3B36" : "#3A3A32",
-                      border: "1.5px solid rgba(143,168,118,0.25)",
+                      background: form.hardware === opt.id ? "var(--sprout-pale)" : "rgba(250,246,240,0.9)",
+                      color: form.hardware === opt.id ? "var(--sprout-accent)" : "var(--sprout-ink)",
+                      border: "1px solid var(--sprout-line)",
                     }}
                   >
                     <input
@@ -187,7 +187,7 @@ export default function HardwareInterest({ SproutIcon }) {
               </div>
             </fieldset>
 
-            <label className="block text-sm font-bold" style={{ color: "#3A3A32" }}>
+            <label className="block text-sm font-bold" style={{ color: "var(--sprout-ink)" }}>
               Notes for the Sprout build
               <textarea
                 className="dcw-input mt-1.5"
@@ -214,10 +214,10 @@ export default function HardwareInterest({ SproutIcon }) {
               className="dcw-tab justify-self-start"
               disabled={sending}
               style={{
-                background: "linear-gradient(180deg, #FFF8F4 0%, #F2C6C2 100%)",
-                color: "#7A3B36",
-                boxShadow: "0 8px 18px rgba(242,198,194,0.4)",
-                border: "2px solid #E8A8A3",
+                background: "var(--sprout-pale)",
+                color: "var(--sprout-accent)",
+                boxShadow: "none",
+                border: "1px solid #a1d7bd",
                 opacity: sending ? 0.7 : 1,
               }}
             >
@@ -227,14 +227,14 @@ export default function HardwareInterest({ SproutIcon }) {
         </div>
 
         <div
-          className="md:col-span-2 rounded-[2rem] p-6"
+          className="md:col-span-2 rounded-2xl p-6"
           style={{
-            background: "linear-gradient(165deg, #45453C 0%, #3A3A32 55%, #2F2F28 100%)",
+            background: "var(--sprout-dark)",
             color: "#FAF6F0",
           }}
         >
           <div className="display-font text-xl font-bold">Emails are collected</div>
-          <p className="text-xs font-semibold mt-1" style={{ color: "#B9B4A6" }}>
+          <p className="text-xs font-semibold mt-1" style={{ color: "#b7cec4" }}>
             Each signup is emailed to marissacurry@berkeley.edu. A local copy stays on this browser
             as backup ({count} here). First FormSubmit delivery may ask you to confirm the inbox once.
           </p>
@@ -246,8 +246,8 @@ export default function HardwareInterest({ SproutIcon }) {
               disabled={!count}
               onClick={() => downloadHardwareSignups(signups)}
               style={{
-                background: count ? "#F2C6C2" : "#55554A",
-                color: count ? "#7A3B36" : "#B9B4A6",
+                background: count ? "var(--sprout-pale)" : "#4a655d",
+                color: count ? "var(--sprout-accent)" : "#b7cec4",
                 opacity: count ? 1 : 0.7,
               }}
             >
@@ -265,7 +265,7 @@ export default function HardwareInterest({ SproutIcon }) {
               }}
               style={{
                 background: "transparent",
-                color: "#D8D4C8",
+                color: "#d8e9e2",
                 border: "1.5px solid #55554A",
               }}
             >
@@ -275,7 +275,7 @@ export default function HardwareInterest({ SproutIcon }) {
 
           <ul className="mt-5 space-y-3 max-h-72 overflow-auto p-0 m-0 list-none">
             {signups.length === 0 ? (
-              <li className="text-sm font-semibold" style={{ color: "#B9B4A6" }}>
+              <li className="text-sm font-semibold" style={{ color: "#b7cec4" }}>
                 No local backups yet — be the first signup.
               </li>
             ) : (
@@ -285,14 +285,14 @@ export default function HardwareInterest({ SproutIcon }) {
                   className="rounded-2xl px-3.5 py-3"
                   style={{ background: "rgba(242,198,194,0.1)" }}
                 >
-                  <div className="text-sm font-bold" style={{ color: "#F2C6C2" }}>
+                  <div className="text-sm font-bold" style={{ color: "var(--sprout-pale)" }}>
                     {s.name}
                   </div>
-                  <div className="text-xs font-semibold" style={{ color: "#D8D4C8" }}>
+                  <div className="text-xs font-semibold" style={{ color: "#d8e9e2" }}>
                     {s.email}
                     {s.city ? ` · ${s.city}` : ""}
                   </div>
-                  <div className="text-xs font-semibold mt-1" style={{ color: "#B9B4A6" }}>
+                  <div className="text-xs font-semibold mt-1" style={{ color: "#b7cec4" }}>
                     {hardwareLabel(s.hardware)}
                     {s.utility ? ` · ${s.utility}` : ""}
                     {s.deliveredVia ? ` · via ${s.deliveredVia}` : ""}

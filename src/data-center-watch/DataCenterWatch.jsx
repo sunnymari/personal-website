@@ -1,13 +1,17 @@
-import { useState, useEffect, useCallback } from "react";
-import UsClusterMap, { FUEL_COLORS } from "./UsClusterMap.jsx";
+import { lazy, Suspense, useState, useEffect, useCallback } from "react";
+import { FUEL_COLORS } from "./fuelColors.js";
 import DailyEnergyFact from "./DailyEnergyFact.jsx";
 import HardwareInterest from "./HardwareInterest.jsx";
 import AboutProject, { AboutFooterBlurb } from "./AboutProject.jsx";
 import LiveDataTracker from "./LiveDataTracker.jsx";
-import GridTrends from "./GridTrends.jsx";
 import JudgingCriteria from "./JudgingCriteria.jsx";
 import AskSprout from "./AskSprout.jsx";
+import EVPilot from "./EVPilot.jsx";
+import GridHero from "./GridHero.jsx";
 import { logGridSnapshotEvent } from "./researchLog.js";
+
+const UsClusterMap = lazy(() => import("./UsClusterMap.jsx"));
+const GridTrends = lazy(() => import("./GridTrends.jsx"));
 
 const CLUSTERS = [
   { name: "Northern Virginia", lat: 38.95, lng: -77.45, size: "largest", note: "Largest data center market in the world · Ashburn", utility: "Dominion Energy (Virginia Electric & Power)", grid: "PJM" },
@@ -24,24 +28,24 @@ const GRID_STATES = [
     key: "low",
     label: "Grid relaxed",
     color: "#8FA876",
-    glow: "rgba(143,168,118,0.35)",
     price: "$28/MWh",
+    demoLoad: 62,
     tip: "Good time to run high-draw appliances — dishwasher, laundry, EV charging. Demand is low across the board.",
   },
   {
     key: "rising",
     label: "Demand climbing",
     color: "#D9A441",
-    glow: "rgba(217,164,65,0.35)",
     price: "$74/MWh",
+    demoLoad: 82,
     tip: "Afternoon compute + cooling load is ramping up. Consider delaying non-urgent appliance use by a couple hours.",
   },
   {
     key: "peak",
     label: "Peak overlap",
     color: "#C9634B",
-    glow: "rgba(201,99,75,0.4)",
     price: "$156/MWh",
+    demoLoad: 96,
     tip: "This is likely peak data-center + human demand overlap (late afternoon/evening). If you're on a time-of-use plan, this is the most expensive window — shift what you can to after 9pm.",
   },
 ];
@@ -49,6 +53,7 @@ const GRID_STATES = [
 const TABS = [
   { id: "watch", label: "Now" },
   { id: "ask", label: "Ask Sprout" },
+  { id: "ev", label: "EV planner" },
   { id: "hardware", label: "Hardware" },
   { id: "research", label: "Research" },
 ];
@@ -69,7 +74,7 @@ const HOW_TO_STEPS = [
   },
   {
     title: "Watch the grid stress panel",
-    body: "The dark panel cycles through relaxed, climbing, and peak states. Marker colors match that stress level. The reading comes from CAISO’s public real-time demand feed (California ISO only). If it is unavailable, Sprout falls back to a labelled demo cycle.",
+    body: "The grid panel shows demand relative to the forecast peak using CAISO’s public feed. If the feed is unavailable, Sprout shows the last successful reading or a labeled demo.",
   },
   {
     title: "Check the Daily fact tab",
@@ -97,12 +102,13 @@ const HOW_TO_STEPS = [
   },
 ];
 
-function useTicker(len, ms = 5000) {
+function useTicker(len, enabled) {
   const [i, setI] = useState(0);
   useEffect(() => {
-    const id = setInterval(() => setI((n) => (n + 1) % len), ms);
+    if (!enabled) return;
+    const id = setInterval(() => setI((n) => (n + 1) % len), 5000);
     return () => clearInterval(id);
-  }, [len, ms]);
+  }, [len, enabled]);
   return i;
 }
 
@@ -116,14 +122,14 @@ function useLiveGrid() {
         const res = await fetch("/api/grid");
         const data = res.ok ? await res.json() : null;
         if (cancelled) return;
-        if (data?.ok) {
+        if (data?.ok && Number.isFinite(data.pctOfPeak) && Number.isFinite(data.currentMW)) {
           setLive(data);
           setStatus("live");
         } else {
-          setStatus((prev) => (prev === "live" ? prev : "demo"));
+          setStatus((prev) => (prev === "live" || prev === "cached" ? "cached" : "demo"));
         }
       } catch {
-        if (!cancelled) setStatus((prev) => (prev === "live" ? prev : "demo"));
+        if (!cancelled) setStatus((prev) => (prev === "live" || prev === "cached" ? "cached" : "demo"));
       }
     }
     load();
@@ -232,17 +238,17 @@ function LightbulbIcon({ size, color }) {
 function SproutIcon({ size = 22 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M12 22v-8" stroke="#8FA876" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M12 22v-8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
       <path
         d="M12 14c-4-1-7-4-7-8 4 0 7 3 7 8z"
-        fill="#F2C6C2"
-        stroke="#E8A8A3"
+        fill="#9be7bf"
+        stroke="currentColor"
         strokeWidth="1.2"
       />
       <path
         d="M12 12c4-1 7-3.5 7-7.5-4 0-7 2.5-7 7.5z"
-        fill="#8FA876"
-        stroke="#7A9464"
+        fill="#63c99a"
+        stroke="currentColor"
         strokeWidth="1.2"
       />
     </svg>
@@ -250,13 +256,18 @@ function SproutIcon({ size = 22 }) {
 }
 
 export default function DataCenterWatch() {
-  const idx = useTicker(GRID_STATES.length);
   const { live, status: gridStatus } = useLiveGrid();
+  const idx = useTicker(GRID_STATES.length, gridStatus === "demo");
   const providers = useProviders();
   const [showPlants, setShowPlants] = useState(false);
   const state = live ? GRID_STATES.find((g) => g.key === live.stateKey) || GRID_STATES[idx] : GRID_STATES[idx];
   const [hovered, setHovered] = useState(null);
-  const [tab, setTab] = useState("watch");
+  const [tab, setTab] = useState(() => window.location.hash === "#ev-pilot" ? "ev" : "watch");
+  const [mapOpened, setMapOpened] = useState(tab === "watch");
+
+  useEffect(() => {
+    if (tab === "watch") setMapOpened(true);
+  }, [tab]);
   const [sub, setSub] = useState("why");
   const onHoverChange = useCallback((name) => setHovered(name), []);
 
@@ -268,546 +279,367 @@ export default function DataCenterWatch() {
   }, [gridStatus]);
 
   return (
-    <div
-      className="dcw-root min-h-screen w-full text-stone-800"
-      style={{
-        fontFamily: "'Nunito', sans-serif",
-        background:
-          "radial-gradient(ellipse at 12% 8%, rgba(242,198,194,0.55) 0%, transparent 42%), radial-gradient(ellipse at 88% 12%, rgba(143,168,118,0.28) 0%, transparent 40%), radial-gradient(ellipse at 50% 100%, rgba(242,198,194,0.22) 0%, transparent 45%), #FAF6F0",
-      }}
-    >
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
-        .dcw-root .display-font { font-family: 'Fredoka', sans-serif; }
-        .dcw-root .pulse { animation: dcw-pulse 2.6s ease-in-out infinite; }
-        @keyframes dcw-pulse {
-          0%, 100% { transform: scale(1); opacity: 1; }
-          50% { transform: scale(1.35); opacity: 0.55; }
-        }
-        .dcw-root .fade { transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
-        .dcw-root .float-soft { animation: dcw-float 5.5s ease-in-out infinite; }
-        @keyframes dcw-float {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-6px); }
-        }
-        .dcw-root .state-dot {
-          width: 8px;
-          height: 8px;
-          border-radius: 999px;
-          transition: transform 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
-        }
-        .dcw-root .state-dot.active {
-          transform: scale(1.35);
-          box-shadow: 0 0 0 4px rgba(242, 198, 194, 0.35);
-        }
-        .dcw-root a.home-pill:hover {
-          transform: translateY(-1px);
-          box-shadow: 0 10px 22px rgba(143, 168, 118, 0.22);
-        }
-        .dcw-root .dcw-map-shell {
-          position: relative;
-          width: 100%;
-          min-height: 320px;
-          height: clamp(320px, 42vw, 440px);
-          border-radius: 1.25rem;
-          overflow: hidden;
-        }
-        .dcw-root .maplibregl-ctrl-attrib {
-          font-size: 10px;
-          background: rgba(250, 246, 240, 0.85) !important;
-        }
-        .dcw-root .maplibregl-ctrl-group {
-          border: 2px solid #F2C6C2 !important;
-          border-radius: 12px !important;
-          overflow: hidden;
-          box-shadow: 0 8px 18px rgba(58, 58, 50, 0.12);
-        }
-        .dcw-root .dcw-tab {
-          border: none;
-          cursor: pointer;
-          font-family: 'Fredoka', sans-serif;
-          font-weight: 600;
-          font-size: 0.95rem;
-          padding: 0.7rem 1.25rem;
-          border-radius: 999px;
-          transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
-        }
-        .dcw-root .dcw-tab:focus-visible {
-          outline: 2px solid #8FA876;
-          outline-offset: 3px;
-        }
-        .dcw-root .dcw-input {
-          display: block;
-          width: 100%;
-          box-sizing: border-box;
-          border-radius: 1rem;
-          border: 1.5px solid rgba(143, 168, 118, 0.35);
-          background: rgba(250, 246, 240, 0.95);
-          padding: 0.7rem 0.9rem;
-          font-family: 'Nunito', sans-serif;
-          font-size: 0.95rem;
-          font-weight: 600;
-          color: #3A3A32;
-        }
-        .dcw-root .dcw-input:focus {
-          outline: 2px solid #8FA876;
-          outline-offset: 2px;
-        }
-        .dcw-root .dcw-tablist {
-          flex-wrap: wrap;
-        }
-        .dcw-root .dcw-about-link {
-          text-decoration: underline;
-          text-underline-offset: 3px;
-          font-weight: 800;
-        }
-        .dcw-root .dcw-about-link:hover {
-          opacity: 0.85;
-        }
-        .dcw-root .dcw-sprout-dance {
-          width: clamp(96px, 18vw, 140px);
-          height: auto;
-          image-rendering: pixelated;
-          image-rendering: crisp-edges;
-          mix-blend-mode: multiply;
-          filter: drop-shadow(0 10px 18px rgba(143, 168, 118, 0.28));
-          animation: dcw-sprout-bob 1.1s ease-in-out infinite;
-        }
-        @keyframes dcw-sprout-bob {
-          0%, 100% { transform: translateY(0) rotate(-2deg); }
-          50% { transform: translateY(-8px) rotate(2deg); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .dcw-root .dcw-sprout-dance { animation: none; }
-        }
-      `}</style>
-
-      {/* HERO */}
-      <section className="max-w-5xl mx-auto px-6 pt-8 pb-5">
-        <a
-          href="/"
-          className="text-sm font-extrabold"
-          style={{ color: "#7A9464", textDecoration: "none" }}
-        >
-          ← Home
-        </a>
-
-        <div className="flex items-center gap-4 mt-3">
-          <img
-            src="/pixel_sprout_dancing.gif"
-            alt="Sprout dancing"
-            className="dcw-sprout-dance"
-            width={72}
-            height={72}
-            style={{ width: 72, height: 72 }}
-          />
-          <div>
-            <h1
-              className="display-font text-4xl sm:text-5xl font-semibold leading-tight"
-              style={{ color: "#3A3A32" }}
-            >
-              Sprout
-            </h1>
-            <p className="text-base font-semibold text-stone-600 mt-1">
-              Where data centers sit on the grid, and when to run your appliances.
-            </p>
-          </div>
+    <div className="dcw-root sprout-app">
+      <header className="sprout-topbar">
+        <div className="sprout-topbar-inner">
+          <a className="sprout-wordmark" href="/sprout" aria-label="Sprout dashboard">
+            <span className="sprout-wordmark-icon"><SproutIcon size={22} /></span>
+            Sprout
+          </a>
+          <nav className="sprout-top-links" aria-label="Related pages">
+            <a href="/">MarisCodes</a>
+            <a className="sprout-preview-link" href="/sprout?view=app">App preview <span aria-hidden="true">↗</span></a>
+          </nav>
         </div>
+      </header>
 
-        <div
-          className="mt-4 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-extrabold"
-          style={{
-            background: "rgba(255,255,255,0.7)",
-            border: "1.5px solid rgba(143,168,118,0.35)",
-            color: live ? "#4F6B3A" : "#8A5F12",
-          }}
-          role="status"
-        >
-          <span
-            className={live ? "pulse" : ""}
-            style={{
-              width: 8,
-              height: 8,
-              borderRadius: 999,
-              background: live ? "#8FA876" : "#D9A441",
-              display: "inline-block",
-            }}
-          />
-          {live
-            ? `Live · CAISO ${(live.currentMW / 1000).toFixed(1)} GW · ${live.pctOfPeak}% of forecast peak · ${live.asOf}`
-            : gridStatus === "loading"
-              ? "Checking the grid…"
-              : "Demo mode · live grid feed unavailable"}
-        </div>
-
-        <div
-          className="dcw-tablist mt-4 flex gap-1 p-1.5 rounded-full w-fit max-w-full"
-          style={{ background: "rgba(241,237,228,0.9)", border: "1.5px solid rgba(242,198,194,0.55)" }}
-          role="tablist"
-          aria-label="Sprout sections"
-        >
-          {TABS.map((t) => {
-            const active = tab === t.id;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                className="dcw-tab"
-                onClick={() => setTab(t.id)}
-                style={{
-                  background: active
-                    ? "linear-gradient(180deg, #FFF8F4 0%, #F2C6C2 100%)"
-                    : "transparent",
-                  color: active ? "#7A3B36" : "#6b6358",
-                  boxShadow: active ? "0 6px 14px rgba(242,198,194,0.45)" : "none",
-                }}
-              >
-                {t.label}
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      {tab === "ask" ? (
-        <AskSprout InfoIcon={InfoIcon} SproutIcon={SproutIcon} gridKey={state.key} live={live} onOpenTab={setTab} />
-      ) : null}
-
-      {tab === "research" ? (
-        <div className="max-w-5xl mx-auto px-6 pb-5">
-          <div
-            role="tablist"
-            aria-label="Research sections"
-            className="flex flex-wrap gap-x-6 gap-y-1"
-            style={{ borderBottom: "1.5px solid rgba(143,168,118,0.3)" }}
-          >
-            {RESEARCH_TABS.map((t) => {
-              const active = sub === t.id;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setSub(t.id)}
-                  style={{
-                    background: "none",
-                    border: "none",
-                    cursor: "pointer",
-                    padding: "0.55rem 0",
-                    marginBottom: -1.5,
-                    fontFamily: "'Fredoka', sans-serif",
-                    fontWeight: 600,
-                    fontSize: "0.95rem",
-                    color: active ? "#7A3B36" : "#8a8478",
-                    borderBottom: active ? "3px solid #E8A8A3" : "3px solid transparent",
-                  }}
-                >
-                  {t.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      ) : null}
-
-      {tab === "research" && sub === "fact" ? (
-        <DailyEnergyFact
-          InfoIcon={InfoIcon}
-          LightbulbIcon={LightbulbIcon}
-          ZapIcon={ZapIcon}
-        />
-      ) : null}
-
-      {tab === "research" && sub === "tracker" ? <LiveDataTracker InfoIcon={InfoIcon} /> : null}
-      {tab === "research" && sub === "trends" ? <GridTrends InfoIcon={InfoIcon} /> : null}
-
-      {tab === "hardware" ? <HardwareInterest SproutIcon={SproutIcon} /> : null}
-
-      {tab === "research" && sub === "why" ? <JudgingCriteria InfoIcon={InfoIcon} onOpenTab={setTab} /> : null}
-
-      {tab === "research" && sub === "about" ? <AboutProject InfoIcon={InfoIcon} /> : null}
-
-      {tab === "research" && sub === "howto" ? (
-        <section className="max-w-5xl mx-auto px-6 pb-16" role="tabpanel" aria-label="How to use this page">
-          <div
-            className="rounded-[2rem] p-6 sm:p-8"
-            style={{
-              background: "linear-gradient(160deg, #FFF9F5 0%, #F1EDE4 55%, #EDE6DA 100%)",
-              border: "2px solid rgba(242,198,194,0.45)",
-              boxShadow: "0 18px 40px rgba(58,58,50,0.06)",
-            }}
-          >
-            <div className="flex items-center gap-2 text-sm font-extrabold mb-2" style={{ color: "#8FA876" }}>
-              <InfoIcon size={16} color="#8FA876" />
-              How to use this page
-            </div>
-            <h2 className="display-font text-3xl font-semibold" style={{ color: "#3A3A32" }}>
-              A quick walkthrough
-            </h2>
-            <p className="text-sm font-semibold text-stone-600 mt-2 max-w-2xl">
-              Use Sprout to decide when to run high-draw appliances based on
-              regional grid stress near major data center hubs, and help ship hardware.
-            </p>
-
-            <ol className="mt-8 space-y-4 list-none p-0 m-0">
-              {HOW_TO_STEPS.map((step, i) => (
-                <li
-                  key={step.title}
-                  className="flex gap-4 rounded-2xl p-4 sm:p-5"
-                  style={{
-                    background: "rgba(250,246,240,0.85)",
-                    border: "1.5px solid rgba(143,168,118,0.22)",
-                  }}
-                >
-                  <span
-                    className="display-font shrink-0 flex items-center justify-center w-9 h-9 rounded-full text-sm font-bold"
-                    style={{ background: "#F2C6C2", color: "#7A3B36" }}
-                  >
-                    {i + 1}
-                  </span>
-                  <div>
-                    <h3 className="display-font text-lg font-bold" style={{ color: "#3A3A32" }}>
-                      {step.title}
-                    </h3>
-                    <p className="text-sm font-semibold text-stone-600 mt-1 leading-relaxed">
-                      {step.body}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-
+      <main className="sprout-content">
+        <nav className="sprout-primary-nav" aria-label="Sprout sections">
+          {TABS.map((item) => (
             <button
+              key={item.id}
               type="button"
-              className="dcw-tab mt-8"
-              onClick={() => setTab("watch")}
-              style={{
-                background: "linear-gradient(180deg, #FFF8F4 0%, #F2C6C2 100%)",
-                color: "#7A3B36",
-                boxShadow: "0 8px 18px rgba(242,198,194,0.4)",
-                border: "2px solid #E8A8A3",
-              }}
+              aria-current={tab === item.id ? "page" : undefined}
+              onClick={() => setTab(item.id)}
             >
-              Back to Now →
+              {item.label}
             </button>
-          </div>
-        </section>
-      ) : null}
+          ))}
+        </nav>
 
-      {/* Keep map mounted so tab switches don't reload MapLibre */}
-      <div style={{ display: tab === "watch" ? "block" : "none" }} role="tabpanel" aria-hidden={tab !== "watch"}>
-          {/* MAP + STATE PANEL */}
-          <section className="max-w-5xl mx-auto px-6 pb-14 grid md:grid-cols-5 gap-8">
+        {tab === "ask" ? (
+          <AskSprout InfoIcon={InfoIcon} SproutIcon={SproutIcon} gridKey={state.key} live={gridStatus === "live" ? live : null} onOpenTab={setTab} />
+        ) : null}
+
+        <div id="ev-pilot" hidden={tab !== "ev"}><EVPilot /></div>
+
+        {tab === "research" ? (
+          <div className="max-w-5xl mx-auto px-6 pb-5">
+            <nav className="sprout-research-nav" aria-label="Research sections">
+              {RESEARCH_TABS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-current={sub === item.id ? "page" : undefined}
+                  onClick={() => setSub(item.id)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+          </div>
+        ) : null}
+
+        {tab === "research" && sub === "fact" ? (
+          <DailyEnergyFact
+            InfoIcon={InfoIcon}
+            LightbulbIcon={LightbulbIcon}
+            ZapIcon={ZapIcon}
+          />
+        ) : null}
+
+        {tab === "research" && sub === "tracker" ? <LiveDataTracker InfoIcon={InfoIcon} /> : null}
+        {tab === "research" && sub === "trends" ? (
+          <Suspense fallback={<p className="sprout-page-loading" role="status">Loading grid trends…</p>}>
+            <GridTrends InfoIcon={InfoIcon} />
+          </Suspense>
+        ) : null}
+
+        {tab === "hardware" ? <HardwareInterest SproutIcon={SproutIcon} /> : null}
+
+        {tab === "research" && sub === "why" ? <JudgingCriteria InfoIcon={InfoIcon} onOpenTab={setTab} /> : null}
+
+        {tab === "research" && sub === "about" ? <AboutProject InfoIcon={InfoIcon} /> : null}
+
+        {tab === "research" && sub === "howto" ? (
+          <section className="max-w-5xl mx-auto px-6 pb-16" aria-label="How to use this page">
             <div
-              className="md:col-span-3 rounded-[2rem] p-6 relative"
+              className="rounded-2xl p-6 sm:p-8"
               style={{
-                background: "linear-gradient(160deg, #F7F2E8 0%, #F1EDE4 55%, #EDE6DA 100%)",
-                border: "2px solid rgba(242,198,194,0.45)",
-                boxShadow: "0 18px 40px rgba(58,58,50,0.06)",
+                background: "var(--sprout-surface)",
+                border: "1px solid var(--sprout-line)",
+                boxShadow: "var(--sprout-shadow)",
               }}
             >
-              <div className="flex items-center justify-between gap-3 mb-3">
-                <div className="flex items-center gap-2 text-sm font-extrabold" style={{ color: "#8FA876" }}>
-                  <MapPinIcon size={16} color="#8FA876" />
-                  Known U.S. clusters
-                </div>
-                {providers ? (
-                  <button
-                    type="button"
-                    aria-pressed={showPlants}
-                    onClick={() => setShowPlants((v) => !v)}
-                    className="dcw-tab"
+              <div className="flex items-center gap-2 text-sm font-extrabold mb-2" style={{ color: "var(--sprout-accent)" }}>
+                <InfoIcon size={16} color="var(--sprout-accent)" />
+                How to use this page
+              </div>
+              <h2 className="display-font text-3xl font-semibold" style={{ color: "var(--sprout-ink)" }}>
+                A quick walkthrough
+              </h2>
+              <p className="text-sm font-semibold text-stone-600 mt-2 max-w-2xl">
+                Use Sprout to decide when to run high-draw appliances based on
+                regional grid stress near major data center hubs, and help ship hardware.
+              </p>
+
+              <ol className="mt-8 space-y-4 list-none p-0 m-0">
+                {HOW_TO_STEPS.map((step, i) => (
+                  <li
+                    key={step.title}
+                    className="flex gap-4 rounded-2xl p-4 sm:p-5"
                     style={{
-                      padding: "0.35rem 0.85rem",
-                      fontSize: "0.8rem",
-                      background: showPlants ? "linear-gradient(180deg, #FFF8F4 0%, #F2C6C2 100%)" : "rgba(241,237,228,0.9)",
-                      color: showPlants ? "#7A3B36" : "#6b6358",
-                      border: `2px solid ${showPlants ? "#E8A8A3" : "rgba(143,168,118,0.3)"}`,
+                      background: "var(--sprout-subtle)",
+                      border: "1px solid var(--sprout-line)",
                     }}
                   >
-                    {showPlants ? "Hide power plants" : "Show power plants"}
-                  </button>
-                ) : (
-                  <div className="text-xs font-bold text-stone-400">{CLUSTERS.length} hubs</div>
-                )}
-              </div>
-
-              <div className="dcw-map-shell">
-                <UsClusterMap
-                  clusters={CLUSTERS}
-                  markerColor={live ? "#8FA876" : state.color}
-                  hovered={hovered}
-                  onHoverChange={onHoverChange}
-                  visible={tab === "watch"}
-                  plants={providers?.plants || []}
-                  showPlants={showPlants}
-                />
-              </div>
-              <div className="mt-2 text-sm font-semibold text-stone-500 min-h-[20px]">
-                {hovered
-                  ? (() => {
-                      const c = CLUSTERS.find((x) => x.name === hovered);
-                      const liveBit = live && c?.grid === "CAISO" ? ` · live demand ${(live.currentMW / 1000).toFixed(1)} GW` : "";
-                      return `${hovered} — ${c?.note} · Served by ${c?.utility} · Grid: ${c?.grid}${liveBit}`;
-                    })()
-                  : "Known cluster locations and regional demand, not live per-facility tracking. Hover or tap a marker."}
-              </div>
-              {providers && showPlants ? (
-                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold text-stone-500" aria-label="Power plant legend">
-                  {[["nuclear", "Nuclear"], ["gas", "Gas"], ["coal", "Coal"], ["hydro", "Hydro"], ["solar", "Solar"], ["wind", "Wind"]].map(([k, label]) => (
-                    <span key={k} className="inline-flex items-center gap-1.5">
-                      <span style={{ width: 10, height: 10, borderRadius: 999, background: FUEL_COLORS[k], border: "1px solid rgba(20,20,20,0.5)", display: "inline-block" }} />
-                      {label}
-                    </span>
-                  ))}
-                  <span>· dot size = capacity, plants of 1 GW or more</span>
-                </div>
-              ) : null}
-            </div>
-
-            <div
-              className="md:col-span-2 rounded-[2rem] p-6 fade"
-              style={{
-                background: "linear-gradient(165deg, #45453C 0%, #3A3A32 55%, #2F2F28 100%)",
-                color: "#FAF6F0",
-                boxShadow: `0 18px 40px rgba(58,58,50,0.18), 0 0 0 1px ${state.glow}`,
-              }}
-            >
-              <div className="flex items-center justify-between gap-2 mb-1">
-                <div className="flex items-center gap-2">
-                  <ZapIcon size={18} color={state.color} />
-                  <span className="display-font text-xl font-bold">{state.label}</span>
-                </div>
-                <div className="flex items-center gap-1.5" aria-label="Grid stress cycle" style={{ display: live ? "none" : "flex" }}>
-                  {GRID_STATES.map((s, i) => (
                     <span
-                      key={s.key}
-                      className={`state-dot${i === idx ? " active" : ""}`}
-                      style={{ background: i === idx ? state.color : "#55554A" }}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              <div className="text-3xl display-font font-bold fade" style={{ color: state.color }}>
-                {live ? `${(live.currentMW / 1000).toFixed(1)} GW` : state.price}
-              </div>
-              <div className="text-xs font-bold mt-0.5" style={{ color: "#B9B4A6" }}>
-                {live
-                  ? `CAISO demand now · ${live.pctOfPeak}% of today's forecast peak · ${live.asOf}`
-                  : "est. regional marginal price · demo cycle"}
-              </div>
-              {live?.price ? (
-                <div className="mt-2 text-sm font-bold" style={{ color: "#F2C6C2" }}>
-                  Wholesale price now: ${live.price.usdPerMWh.toFixed(2)}/MWh
-                  <span className="block text-xs font-semibold mt-0.5" style={{ color: "#B9B4A6" }}>
-                    CAISO {live.price.hub} hub, 5-minute real-time. Wholesale, not your retail rate.
-                  </span>
-                </div>
-              ) : null}
-
-              <div className="mt-5 pt-5" style={{ borderTop: "1px solid #55554A" }}>
-                <div className="flex items-center gap-1.5 text-sm font-bold mb-1.5" style={{ color: "#F2C6C2" }}>
-                  <LightbulbIcon size={15} color="#F2C6C2" />
-                  What this means for your bill
-                </div>
-                <p className="text-sm font-semibold leading-relaxed fade" style={{ color: "#D8D4C8" }}>
-                  {state.tip}
-                </p>
-              </div>
-
-              <div
-                className="mt-5 rounded-2xl px-3.5 py-3 text-xs font-semibold leading-relaxed"
-                style={{ background: "rgba(242,198,194,0.12)", color: "#E8DFD2" }}
-              >
-                {live
-                  ? "Live from CAISO's public demand feed, updated every 5 minutes. It covers the California ISO region only; other regions are not connected yet."
-                  : "Live grid feed unavailable right now. These states auto-cycle as a labelled demo so you can preview the experience."}
-              </div>
+                      className="display-font shrink-0 flex items-center justify-center w-9 h-9 rounded-full text-sm font-bold"
+                      style={{ background: "var(--sprout-pale)", color: "var(--sprout-accent)" }}
+                    >
+                      {i + 1}
+                    </span>
+                    <div>
+                      <h3 className="display-font text-lg font-bold" style={{ color: "var(--sprout-ink)" }}>
+                        {step.title}
+                      </h3>
+                      <p className="text-sm font-semibold text-stone-600 mt-1 leading-relaxed">
+                        {step.body}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
 
               <button
                 type="button"
-                className="dcw-tab mt-5 w-full"
-                onClick={() => setTab("ask")}
+                className="dcw-tab mt-8"
+                onClick={() => setTab("watch")}
                 style={{
-                  background: "linear-gradient(180deg, #FFF8F4 0%, #F2C6C2 100%)",
-                  color: "#7A3B36",
-                  border: "2px solid #E8A8A3",
+                  background: "var(--sprout-pale)",
+                  color: "var(--sprout-accent)",
+                  boxShadow: "none",
+                  border: "1px solid #a1d7bd",
                 }}
               >
-                Get tonight&apos;s plan →
+                Back to Now →
               </button>
             </div>
           </section>
+        ) : null}
 
-          {/* PROVIDERS */}
-          {providers ? (
-            <section className="max-w-5xl mx-auto px-6 pb-8">
+        {/* Keep map mounted so tab switches don't reload MapLibre */}
+        <div hidden={tab !== "watch"}>
+            {tab === "watch" && <GridHero live={live} status={gridStatus} state={state} onPlan={() => setTab("ask")} />}
+            {/* MAP + STATE PANEL */}
+            <section id="sprout-map" className="sprout-overview max-w-5xl mx-auto px-6 pb-8 grid lg:grid-cols-5 gap-5">
               <div
-                className="rounded-2xl p-5"
-                style={{ background: "linear-gradient(180deg, #FFF9F5 0%, #F1EDE4 100%)", border: "1.5px solid rgba(143,168,118,0.25)" }}
+                className="lg:col-span-3 min-w-0 rounded-2xl p-4 sm:p-6 relative"
+                style={{
+                  background: "var(--sprout-surface)",
+                  border: "1px solid var(--sprout-line)",
+                  boxShadow: "var(--sprout-shadow)",
+                }}
               >
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="display-font text-lg font-bold" style={{ color: "#3A3A32" }}>
-                    Largest U.S. energy providers
-                  </h3>
-                  <span className="text-xs font-bold text-stone-500">by generating capacity</span>
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <h2 className="sprout-map-title flex items-center gap-2">
+                    <MapPinIcon size={17} color="var(--sprout-accent)" />
+                    U.S. data center hubs
+                  </h2>
+                  {providers ? (
+                    <button
+                      type="button"
+                      aria-pressed={showPlants}
+                      onClick={() => setShowPlants((v) => !v)}
+                      className="dcw-tab"
+                      style={{
+                        padding: "0.35rem 0.85rem",
+                        fontSize: "0.8rem",
+                        background: showPlants ? "var(--sprout-pale)" : "var(--sprout-subtle)",
+                        color: showPlants ? "var(--sprout-accent)" : "var(--sprout-muted)",
+                        border: `2px solid ${showPlants ? "#a1d7bd" : "var(--sprout-line)"}`,
+                      }}
+                    >
+                      {showPlants ? "Hide power plants" : "Show power plants"}
+                    </button>
+                  ) : (
+                    <div className="text-xs font-bold text-stone-400">{CLUSTERS.length} hubs</div>
+                  )}
                 </div>
-                <ul className="mt-3 grid sm:grid-cols-2 gap-x-8 gap-y-2 list-none p-0 m-0">
-                  {providers.providers.slice(0, 8).map((p) => (
-                    <li key={p.name}>
-                      <div className="flex justify-between gap-3 text-sm font-bold" style={{ color: "#3A3A32" }}>
-                        <span className="truncate">{p.name}</span>
-                        <span className="shrink-0">{(p.mw / 1000).toFixed(1)} GW</span>
-                      </div>
-                      <div className="mt-1 h-1.5 rounded-full" style={{ background: "rgba(143,168,118,0.2)" }}>
-                        <div
-                          className="h-1.5 rounded-full"
-                          style={{ width: `${Math.round((p.mw / providers.providers[0].mw) * 100)}%`, background: "#8FA876" }}
-                        />
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-                <p className="text-xs font-semibold text-stone-500 mt-3 leading-relaxed">
-                  Nameplate capacity from EIA&apos;s U.S. Energy Atlas, not real-time output. Live demand is
-                  currently connected for California (CAISO) only.
-                </p>
+
+                <div className="dcw-map-shell">
+                  {mapOpened && (
+                    <Suspense fallback={<p className="sprout-page-loading" role="status">Loading the map…</p>}>
+                      <UsClusterMap
+                        clusters={CLUSTERS}
+                        markerColor={live ? "#8FA876" : state.color}
+                        hovered={hovered}
+                        onHoverChange={onHoverChange}
+                        visible={tab === "watch"}
+                        plants={providers?.plants || []}
+                        showPlants={showPlants}
+                      />
+                    </Suspense>
+                  )}
+                </div>
+                <div className="mt-2 text-sm font-semibold text-stone-500 min-h-[20px]">
+                  {hovered
+                    ? (() => {
+                        const c = CLUSTERS.find((x) => x.name === hovered);
+                        const liveBit = live && c?.grid === "CAISO" ? ` · CAISO demand ${(live.currentMW / 1000).toFixed(1)} GW` : "";
+                        return `${hovered} — ${c?.note} · Served by ${c?.utility} · Grid: ${c?.grid}${liveBit}`;
+                      })()
+                    : "Hover or tap a hub to see its utility and regional grid."}
+                </div>
+                {providers && showPlants ? (
+                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold text-stone-500" aria-label="Power plant legend">
+                    {[["nuclear", "Nuclear"], ["gas", "Gas"], ["coal", "Coal"], ["hydro", "Hydro"], ["solar", "Solar"], ["wind", "Wind"]].map(([k, label]) => (
+                      <span key={k} className="inline-flex items-center gap-1.5">
+                        <span style={{ width: 10, height: 10, borderRadius: 999, background: FUEL_COLORS[k], border: "1px solid rgba(20,20,20,0.5)", display: "inline-block" }} />
+                        {label}
+                      </span>
+                    ))}
+                    <span>· dot size = capacity, plants of 1 GW or more</span>
+                  </div>
+                ) : null}
+              </div>
+
+              <div
+                className="lg:col-span-2 rounded-2xl p-5 sm:p-6 sprout-grid-summary"
+                style={{
+                  background: "var(--sprout-dark)",
+                  color: "#FAF6F0",
+                  boxShadow: "var(--sprout-shadow)",
+                }}
+              >
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <div className="flex items-center gap-2">
+                    <ZapIcon size={18} color={state.color} />
+                    <h2 className="display-font text-xl font-bold">{gridStatus === "loading" ? "California demand" : state.label}</h2>
+                  </div>
+                  <div className="flex items-center gap-1.5" aria-label="Grid stress cycle" style={{ display: gridStatus === "demo" ? "flex" : "none" }}>
+                    {GRID_STATES.map((s, i) => (
+                      <span
+                        key={s.key}
+                        className={`state-dot${i === idx ? " active" : ""}`}
+                        style={{ background: i === idx ? state.color : "#4a655d" }}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                <div className="sprout-summary-value display-font font-bold" style={{ color: state.color }}>
+                  {live ? `${(live.currentMW / 1000).toFixed(1)} GW` : gridStatus === "loading" ? "—" : state.price}
+                </div>
+                <div className="text-xs font-bold mt-0.5" style={{ color: "#b7cec4" }}>
+                  {live
+                    ? `${gridStatus === "cached" ? "Last CAISO reading" : "CAISO demand"} · ${live.pctOfPeak}% of forecast peak · ${live.asOf}`
+                    : gridStatus === "loading" ? "Checking the CAISO feed…" : "Illustrative wholesale price · Demo mode"}
+                </div>
+                {live?.price ? (
+                  <div className="mt-2 text-sm font-bold" style={{ color: "var(--sprout-pale)" }}>
+                    {gridStatus === "cached" ? "Last wholesale price" : "Wholesale price"} · ${live.price.usdPerMWh.toFixed(2)}/MWh
+                    <span className="block text-xs font-semibold mt-0.5" style={{ color: "#b7cec4" }}>
+                      CAISO {live.price.hub} hub. Your utility rate determines what you pay.
+                    </span>
+                  </div>
+                ) : null}
+
+                <div className="mt-5 pt-5" style={{ borderTop: "1px solid #55554A" }}>
+                  <div className="flex items-center gap-1.5 text-sm font-bold mb-1.5" style={{ color: "var(--sprout-pale)" }}>
+                    <LightbulbIcon size={15} color="var(--sprout-pale)" />
+                    What this means for your bill
+                  </div>
+                  <p className="text-sm font-semibold leading-relaxed fade" style={{ color: "#d8e9e2" }}>
+                    {gridStatus === "loading" ? "Check the time-of-use rates on your utility bill before scheduling an appliance or EV charge." : state.tip}
+                  </p>
+                </div>
+
+                <div
+                  className="mt-5 rounded-2xl px-3.5 py-3 text-xs font-semibold leading-relaxed"
+                  style={{ background: "rgba(170,244,203,0.10)", color: "#d8e9e2" }}
+                >
+                  {gridStatus === "live"
+                    ? "California ISO demand updates every five minutes."
+                    : gridStatus === "cached"
+                      ? "The CAISO feed is unavailable. You’re viewing the last successful reading."
+                      : gridStatus === "loading"
+                        ? "The dashboard is connecting to California ISO."
+                        : "The CAISO feed is unavailable. The dashboard is showing example conditions."}
+                </div>
+
+                <button
+                  type="button"
+                  className="dcw-tab mt-5 w-full"
+                  onClick={() => setTab("ask")}
+                  style={{
+                    background: "var(--sprout-pale)",
+                    color: "var(--sprout-accent)",
+                    border: "1px solid #a1d7bd",
+                  }}
+                >
+                  Get tonight&apos;s plan →
+                </button>
               </div>
             </section>
-          ) : null}
 
-          {/* QUICK TIPS */}
-          <section className="max-w-5xl mx-auto px-6 pb-14">
-            <div
-              className="rounded-2xl p-5 grid sm:grid-cols-2 gap-5"
-              style={{
-                background: "linear-gradient(180deg, #FFF9F5 0%, #F1EDE4 100%)",
-                border: "1.5px solid rgba(143,168,118,0.25)",
-              }}
-            >
-              <div className="flex gap-3">
-                <span className="shrink-0 mt-0.5"><ClockIcon size={20} color="#8FA876" /></span>
-                <p className="text-sm font-semibold text-stone-600">
-                  <strong style={{ color: "#3A3A32" }}>Check before big loads.</strong>{" "}
-                  Dishwasher, laundry, and EV charging cost less when the grid isn&apos;t stretched thin.
-                </p>
-              </div>
-              <div className="flex gap-3">
-                <span className="shrink-0 mt-0.5"><TrendingDownIcon size={20} color="#D9A441" /></span>
-                <p className="text-sm font-semibold text-stone-600">
-                  <strong style={{ color: "#3A3A32" }}>Match your plan.</strong>{" "}
-                  On time-of-use billing, peak windows here usually line up with your utility&apos;s priciest hours.
-                </p>
-              </div>
-            </div>
-          </section>
-      </div>
+            {/* PROVIDERS */}
+            {providers ? (
+              <section className="max-w-5xl mx-auto px-6 pb-8">
+                <div
+                  className="rounded-2xl p-5"
+                  style={{ background: "var(--sprout-surface)", border: "1px solid var(--sprout-line)" }}
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="display-font text-lg font-bold" style={{ color: "var(--sprout-ink)" }}>
+                      Largest U.S. energy providers
+                    </h3>
+                    <span className="text-xs font-bold text-stone-500">by generating capacity</span>
+                  </div>
+                  <ul className="mt-3 grid sm:grid-cols-2 gap-x-8 gap-y-2 list-none p-0 m-0">
+                    {providers.providers.slice(0, 8).map((p) => (
+                      <li key={p.name}>
+                        <div className="flex justify-between gap-3 text-sm font-bold" style={{ color: "var(--sprout-ink)" }}>
+                          <span className="truncate">{p.name}</span>
+                          <span className="shrink-0">{(p.mw / 1000).toFixed(1)} GW</span>
+                        </div>
+                        <div className="mt-1 h-1.5 rounded-full" style={{ background: "rgba(143,168,118,0.2)" }}>
+                          <div
+                            className="h-1.5 rounded-full"
+                            style={{ width: `${Math.round((p.mw / providers.providers[0].mw) * 100)}%`, background: "#8FA876" }}
+                          />
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="text-xs font-semibold text-stone-500 mt-3 leading-relaxed">
+                    Nameplate capacity from EIA&apos;s U.S. Energy Atlas, not real-time output. Live demand is
+                    currently connected for California (CAISO) only.
+                  </p>
+                </div>
+              </section>
+            ) : null}
 
-      <AboutFooterBlurb />
+            {/* QUICK TIPS */}
+            <section className="max-w-5xl mx-auto px-6 pb-14">
+              <div
+                className="rounded-2xl p-5 grid sm:grid-cols-2 gap-5"
+                style={{
+                  background: "var(--sprout-surface)",
+                  border: "1px solid var(--sprout-line)",
+                }}
+              >
+                <div className="flex gap-3">
+                  <span className="shrink-0 mt-0.5"><ClockIcon size={20} color="var(--sprout-accent)" /></span>
+                  <p className="text-sm font-semibold text-stone-600">
+                    <strong style={{ color: "var(--sprout-ink)" }}>Check before big loads.</strong>{" "}
+                    Use the grid reading to see when regional demand is lower.
+                  </p>
+                </div>
+                <div className="flex gap-3">
+                  <span className="shrink-0 mt-0.5"><TrendingDownIcon size={20} color="#D9A441" /></span>
+                  <p className="text-sm font-semibold text-stone-600">
+                    <strong style={{ color: "var(--sprout-ink)" }}>Match your plan.</strong>{" "}
+                    If you have time-of-use billing, your utility’s schedule tells you when electricity costs less.
+                  </p>
+                </div>
+              </div>
+            </section>
+        </div>
+
+      </main>
+
+      <footer className="sprout-footer"><AboutFooterBlurb /></footer>
     </div>
   );
 }

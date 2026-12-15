@@ -23,7 +23,7 @@ const RESEARCH = [
 
 function SocialRow({ dark = false }) {
   return (
-    <p className="text-sm font-semibold mt-3" style={{ color: dark ? "#D8D4C8" : "#6b6358" }}>
+    <p className="text-sm font-semibold mt-3" style={{ color: dark ? "#d8e9e2" : "var(--sprout-muted)" }}>
       {SOCIAL_LINKS.map((link, i) => (
         <span key={link.href}>
           {i > 0 ? " · " : null}
@@ -32,7 +32,7 @@ function SocialRow({ dark = false }) {
             target="_blank"
             rel="noopener noreferrer"
             className="dcw-about-link"
-            style={{ color: dark ? "#F2C6C2" : "#7A9464" }}
+            style={{ color: dark ? "var(--sprout-pale)" : "#7A9464" }}
           >
             {link.label}
           </a>
@@ -44,30 +44,30 @@ function SocialRow({ dark = false }) {
 
 export default function AboutProject({ InfoIcon }) {
   return (
-    <section className="max-w-5xl mx-auto px-6 pb-16" role="tabpanel" aria-label="About this project">
+    <section className="max-w-5xl mx-auto px-6 pb-16" aria-label="About this project">
       <div
-        className="rounded-[2rem] p-6 sm:p-8"
+        className="rounded-2xl p-6 sm:p-8"
         style={{
-          background: "linear-gradient(160deg, #FFF9F5 0%, #F1EDE4 55%, #EDE6DA 100%)",
-          border: "2px solid rgba(242,198,194,0.45)",
-          boxShadow: "0 18px 40px rgba(58,58,50,0.06)",
+          background: "var(--sprout-surface)",
+          border: "1px solid var(--sprout-line)",
+          boxShadow: "var(--sprout-shadow)",
         }}
       >
-        <div className="flex items-center gap-2 text-sm font-extrabold mb-2" style={{ color: "#8FA876" }}>
-          <InfoIcon size={16} color="#8FA876" />
+        <div className="flex items-center gap-2 text-sm font-extrabold mb-2" style={{ color: "var(--sprout-accent)" }}>
+          <InfoIcon size={16} color="var(--sprout-accent)" />
           About this project
         </div>
-        <h2 className="display-font text-3xl sm:text-4xl font-semibold" style={{ color: "#3A3A32" }}>
+        <h2 className="display-font text-3xl sm:text-4xl font-semibold" style={{ color: "var(--sprout-ink)" }}>
           About This Project
         </h2>
         <p className="text-base font-semibold text-stone-600 mt-3 leading-relaxed max-w-3xl">
-          <strong style={{ color: "#3A3A32" }}>Sprout</strong> (and its companion
+          <strong style={{ color: "var(--sprout-ink)" }}>Sprout</strong> (and its companion
           hardware) started as a simple question: as AI reshapes electricity demand, can
           making that demand visible actually change how people use energy at home? This site is both
           a working tool and an open research question.
         </p>
 
-        <h3 className="display-font text-2xl font-semibold mt-10" style={{ color: "#3A3A32" }}>
+        <h3 className="display-font text-2xl font-semibold mt-10" style={{ color: "var(--sprout-ink)" }}>
           What I&apos;m researching
         </h3>
         <ol className="mt-5 space-y-4 list-none p-0 m-0">
@@ -76,18 +76,18 @@ export default function AboutProject({ InfoIcon }) {
               key={item.title}
               className="flex gap-4 rounded-2xl p-4 sm:p-5"
               style={{
-                background: "rgba(250,246,240,0.85)",
-                border: "1.5px solid rgba(143,168,118,0.22)",
+                background: "var(--sprout-subtle)",
+                border: "1px solid var(--sprout-line)",
               }}
             >
               <span
                 className="display-font shrink-0 flex items-center justify-center w-9 h-9 rounded-full text-sm font-bold"
-                style={{ background: "#F2C6C2", color: "#7A3B36" }}
+                style={{ background: "var(--sprout-pale)", color: "var(--sprout-accent)" }}
               >
                 {i + 1}
               </span>
               <div>
-                <h4 className="display-font text-lg font-bold" style={{ color: "#3A3A32" }}>
+                <h4 className="display-font text-lg font-bold" style={{ color: "var(--sprout-ink)" }}>
                   {item.title}
                 </h4>
                 <p className="text-sm font-semibold text-stone-600 mt-1 leading-relaxed">{item.body}</p>
@@ -96,7 +96,7 @@ export default function AboutProject({ InfoIcon }) {
           ))}
         </ol>
 
-        <h3 className="display-font text-2xl font-semibold mt-10" style={{ color: "#3A3A32" }}>
+        <h3 className="display-font text-2xl font-semibold mt-10" style={{ color: "var(--sprout-ink)" }}>
           The gap this fills
         </h3>
         <p className="text-sm font-semibold text-stone-600 mt-2 leading-relaxed max-w-3xl">
@@ -108,7 +108,7 @@ export default function AboutProject({ InfoIcon }) {
           Sprout is testing.
         </p>
 
-        <h3 className="display-font text-2xl font-semibold mt-10" style={{ color: "#3A3A32" }}>
+        <h3 className="display-font text-2xl font-semibold mt-10" style={{ color: "var(--sprout-ink)" }}>
           Where this is headed
         </h3>
         <p className="text-sm font-semibold text-stone-600 mt-2 leading-relaxed max-w-3xl">
@@ -117,7 +117,7 @@ export default function AboutProject({ InfoIcon }) {
           this website will eventually pull the same live CAISO / EIA data feed as the device itself.
         </p>
 
-        <h3 className="display-font text-2xl font-semibold mt-10" style={{ color: "#3A3A32" }}>
+        <h3 className="display-font text-2xl font-semibold mt-10" style={{ color: "var(--sprout-ink)" }}>
           Get in touch
         </h3>
         <p className="text-sm font-semibold text-stone-600 mt-2 leading-relaxed max-w-3xl">
@@ -129,7 +129,7 @@ export default function AboutProject({ InfoIcon }) {
           <a
             href="mailto:marissacurry@berkeley.edu"
             className="dcw-about-link display-font text-lg font-bold"
-            style={{ color: "#7A3B36" }}
+            style={{ color: "var(--sprout-accent)" }}
           >
             marissacurry@berkeley.edu
           </a>
@@ -144,7 +144,7 @@ export function AboutFooterBlurb() {
   return (
     <div className="max-w-3xl mx-auto px-6 pb-10 text-center">
       <p className="text-xs font-semibold leading-relaxed text-stone-500">
-        <strong style={{ color: "#6b6358" }}>Sprout</strong> is a research
+        <strong style={{ color: "var(--sprout-muted)" }}>Sprout</strong> is a research
         prototype exploring whether visualizing AI-driven grid demand changes how people use energy
         at home. Part of ongoing PhD-track research in AI-energy market design. Questions or ideas?{" "}
         <a

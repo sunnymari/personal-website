@@ -1,21 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import { FUEL_COLORS } from "./fuelColors.js";
 
 const SIZE_RADIUS = {
   largest: 11,
   large: 9,
   medium: 7,
-};
-
-export const FUEL_COLORS = {
-  nuclear: "#C9A0FF",
-  coal: "#F5F5F5",
-  gas: "#FFB454",
-  hydro: "#4FC3F7",
-  solar: "#FFE44D",
-  wind: "#FF8FB1",
-  other: "#BDBDBD",
 };
 
 function plantsToGeoJSON(plants) {
@@ -200,7 +191,7 @@ export default function UsClusterMap({
     const showPlantPopup = (f) => {
       const { name, utility, source, mw, state } = f.properties;
       const box = document.createElement("div");
-      box.style.cssText = "font:600 12px Nunito,sans-serif;color:#3A3A32;line-height:1.35";
+      box.style.cssText = "font:600 12px 'DM Sans',sans-serif;color:#142826;line-height:1.35";
       const title = document.createElement("div");
       title.style.cssText = "font-weight:800";
       title.textContent = name;
@@ -381,64 +372,21 @@ export default function UsClusterMap({
           align-items: center;
           justify-content: center;
           pointer-events: none;
-          background:
-            radial-gradient(circle at 30% 25%, rgba(242,198,194,0.55) 0%, transparent 45%),
-            radial-gradient(circle at 75% 70%, rgba(143,168,118,0.35) 0%, transparent 42%),
-            rgba(250, 246, 240, 0.82);
-          transition: opacity 0.45s ease, visibility 0.45s ease;
-          opacity: 1;
-          visibility: visible;
+          background: rgba(238, 245, 242, .78);
+          transition: opacity .25s ease, visibility .25s ease;
         }
         .dcw-map-loader.is-done {
           opacity: 0;
           visibility: hidden;
         }
         .dcw-map-loader-pop {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 0.35rem;
-          padding: 1.1rem 1.45rem;
-          border-radius: 1.5rem;
-          background: linear-gradient(180deg, #FFF8F4 0%, #F2C6C2 100%);
-          border: 2px solid #E8A8A3;
-          box-shadow: 0 14px 28px rgba(242, 198, 194, 0.45);
-          animation: dcw-loader-pop 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) both,
-            dcw-loader-bob 1.4s ease-in-out 0.7s infinite;
-          font-family: 'Fredoka', 'Nunito', sans-serif;
-          color: #7A3B36;
-          text-align: center;
-        }
-        .dcw-map-loader-emoji {
-          font-size: 1.85rem;
-          line-height: 1;
-          letter-spacing: 0.15em;
-        }
-        .dcw-map-loader-text {
-          font-size: 0.95rem;
-          font-weight: 700;
-        }
-        .dcw-map-loader-dots span {
-          animation: dcw-loader-dot 1.2s ease-in-out infinite;
-          opacity: 0.35;
-        }
-        .dcw-map-loader-dots span:nth-child(2) { animation-delay: 0.2s; }
-        .dcw-map-loader-dots span:nth-child(3) { animation-delay: 0.4s; }
-        @keyframes dcw-loader-pop {
-          0% { transform: scale(0.6); opacity: 0; }
-          100% { transform: scale(1); opacity: 1; }
-        }
-        @keyframes dcw-loader-bob {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-6px); }
-        }
-        @keyframes dcw-loader-dot {
-          0%, 100% { opacity: 0.35; }
-          50% { opacity: 1; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .dcw-map-loader-pop,
-          .dcw-map-loader-dots span { animation: none; }
+          padding: .65rem .9rem;
+          border-radius: .7rem;
+          background: var(--sprout-surface);
+          border: 1px solid var(--sprout-line);
+          box-shadow: var(--sprout-shadow);
+          color: var(--sprout-accent);
+          font: 700 .86rem var(--sprout-display);
         }
       `}</style>
 
@@ -448,19 +396,7 @@ export default function UsClusterMap({
         aria-live="polite"
         aria-busy={loading}
       >
-        <div className="dcw-map-loader-pop">
-          <div className="dcw-map-loader-emoji" aria-hidden="true">
-            🐻 💕
-          </div>
-          <div className="dcw-map-loader-text">
-            Loading the map
-            <span className="dcw-map-loader-dots">
-              <span>.</span>
-              <span>.</span>
-              <span>.</span>
-            </span>
-          </div>
-        </div>
+        <div className="dcw-map-loader-pop">Loading the map…</div>
       </div>
 
       <div

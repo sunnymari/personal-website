@@ -129,10 +129,10 @@ function ShareButton() {
       className="dcw-tab"
       onClick={share}
       style={{
-        background: "linear-gradient(180deg, #FFF8F4 0%, #F2C6C2 100%)",
-        color: "#7A3B36",
-        border: "2px solid #E8A8A3",
-        boxShadow: "0 8px 18px rgba(242,198,194,0.4)",
+        background: "var(--sprout-pale)",
+        color: "var(--sprout-accent)",
+        border: "1px solid #a1d7bd",
+        boxShadow: "none",
       }}
     >
       {copied ? "Link copied" : "Share Sprout"}
@@ -142,20 +142,20 @@ function ShareButton() {
 
 export default function JudgingCriteria({ InfoIcon, onOpenTab }) {
   return (
-    <section className="max-w-5xl mx-auto px-6 pb-16" role="tabpanel" aria-label="Why Sprout">
+    <section className="max-w-5xl mx-auto px-6 pb-16" aria-label="Why Sprout">
       <div
-        className="rounded-[2rem] p-6 sm:p-8"
+        className="rounded-2xl p-6 sm:p-8"
         style={{
-          background: "linear-gradient(160deg, #FFF9F5 0%, #F1EDE4 55%, #EDE6DA 100%)",
-          border: "2px solid rgba(242,198,194,0.45)",
-          boxShadow: "0 18px 40px rgba(58,58,50,0.06)",
+          background: "var(--sprout-surface)",
+          border: "1px solid var(--sprout-line)",
+          boxShadow: "var(--sprout-shadow)",
         }}
       >
-        <div className="flex items-center gap-2 text-sm font-extrabold mb-2" style={{ color: "#8FA876" }}>
-          <InfoIcon size={16} color="#8FA876" />
+        <div className="flex items-center gap-2 text-sm font-extrabold mb-2" style={{ color: "var(--sprout-accent)" }}>
+          <InfoIcon size={16} color="var(--sprout-accent)" />
           Why Sprout
         </div>
-        <h2 className="display-font text-3xl sm:text-4xl font-semibold" style={{ color: "#3A3A32" }}>
+        <h2 className="display-font text-3xl sm:text-4xl font-semibold" style={{ color: "var(--sprout-ink)" }}>
           Judged on five questions
         </h2>
         <p className="text-base font-semibold text-stone-600 mt-3 leading-relaxed max-w-3xl">
@@ -171,8 +171,8 @@ export default function JudgingCriteria({ InfoIcon, onOpenTab }) {
               className="rounded-full px-3 py-1.5 text-xs font-extrabold"
               style={{
                 background: "rgba(250,246,240,0.9)",
-                border: "1.5px solid rgba(143,168,118,0.3)",
-                color: "#6b6358",
+                border: "1.5px solid var(--sprout-line)",
+                color: "var(--sprout-muted)",
                 textDecoration: "none",
               }}
             >
@@ -188,23 +188,23 @@ export default function JudgingCriteria({ InfoIcon, onOpenTab }) {
               id={`judging-${c.id}`}
               className="rounded-2xl p-5 sm:p-6"
               style={{
-                background: "rgba(250,246,240,0.85)",
-                border: "1.5px solid rgba(143,168,118,0.22)",
+                background: "var(--sprout-subtle)",
+                border: "1px solid var(--sprout-line)",
                 scrollMarginTop: "1.5rem",
               }}
             >
               <div className="flex gap-4">
                 <span
                   className="display-font shrink-0 flex items-center justify-center w-9 h-9 rounded-full text-sm font-bold"
-                  style={{ background: "#F2C6C2", color: "#7A3B36" }}
+                  style={{ background: "var(--sprout-pale)", color: "var(--sprout-accent)" }}
                 >
                   {i + 1}
                 </span>
                 <div className="min-w-0">
-                  <h3 className="display-font text-xl font-bold" style={{ color: "#3A3A32" }}>
+                  <h3 className="display-font text-xl font-bold" style={{ color: "var(--sprout-ink)" }}>
                     {c.label}
                   </h3>
-                  <p className="text-sm font-extrabold" style={{ color: "#8FA876" }}>
+                  <p className="text-sm font-extrabold" style={{ color: "var(--sprout-accent)" }}>
                     {c.question}
                   </p>
                 </div>
@@ -214,7 +214,7 @@ export default function JudgingCriteria({ InfoIcon, onOpenTab }) {
 
               <ul className="mt-4 space-y-2.5 list-none p-0 m-0">
                 {c.working.map((line) => (
-                  <Bullet key={line} color="#8FA876">
+                  <Bullet key={line} color="var(--sprout-accent)">
                     {line}
                   </Bullet>
                 ))}
@@ -225,7 +225,7 @@ export default function JudgingCriteria({ InfoIcon, onOpenTab }) {
                   className="mt-4 rounded-xl p-4"
                   style={{ background: "rgba(242,198,194,0.22)" }}
                 >
-                  <div className="text-xs font-extrabold uppercase tracking-wide mb-2" style={{ color: "#7A3B36" }}>
+                  <div className="text-xs font-extrabold uppercase tracking-wide mb-2" style={{ color: "var(--sprout-accent)" }}>
                     Still ahead
                   </div>
                   <ul className="space-y-2.5 list-none p-0 m-0">
@@ -246,7 +246,7 @@ export default function JudgingCriteria({ InfoIcon, onOpenTab }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="dcw-about-link display-font text-lg font-bold"
-                      style={{ color: "#7A3B36" }}
+                      style={{ color: "var(--sprout-accent)" }}
                     >
                       Watch the Sprout demo video
                     </a>
@@ -258,8 +258,8 @@ export default function JudgingCriteria({ InfoIcon, onOpenTab }) {
                       className="dcw-tab"
                       onClick={() => onOpenTab("hardware")}
                       style={{
-                        background: "rgba(241,237,228,0.9)",
-                        color: "#6b6358",
+                        background: "var(--sprout-subtle)",
+                        color: "var(--sprout-muted)",
                         border: "2px solid rgba(143,168,118,0.35)",
                       }}
                     >
@@ -277,10 +277,10 @@ export default function JudgingCriteria({ InfoIcon, onOpenTab }) {
           className="dcw-tab mt-8"
           onClick={() => onOpenTab("watch")}
           style={{
-            background: "linear-gradient(180deg, #FFF8F4 0%, #F2C6C2 100%)",
-            color: "#7A3B36",
-            boxShadow: "0 8px 18px rgba(242,198,194,0.4)",
-            border: "2px solid #E8A8A3",
+            background: "var(--sprout-pale)",
+            color: "var(--sprout-accent)",
+            boxShadow: "none",
+            border: "1px solid #a1d7bd",
           }}
         >
           See it working →

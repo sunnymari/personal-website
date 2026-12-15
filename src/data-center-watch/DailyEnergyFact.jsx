@@ -23,18 +23,18 @@ export default function DailyEnergyFact({ InfoIcon, LightbulbIcon, ZapIcon }) {
   }, [load]);
 
   return (
-    <section className="max-w-5xl mx-auto px-6 pb-16" role="tabpanel" aria-label="Daily AI energy fact">
+    <section className="max-w-5xl mx-auto px-6 pb-16" aria-label="Daily AI energy fact">
       <div
-        className="rounded-[2rem] p-6 sm:p-8"
+        className="rounded-2xl p-6 sm:p-8"
         style={{
-          background: "linear-gradient(160deg, #FFF9F5 0%, #F1EDE4 55%, #EDE6DA 100%)",
-          border: "2px solid rgba(242,198,194,0.45)",
-          boxShadow: "0 18px 40px rgba(58,58,50,0.06)",
+          background: "var(--sprout-surface)",
+          border: "1px solid var(--sprout-line)",
+          boxShadow: "var(--sprout-shadow)",
         }}
       >
         <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
-          <div className="flex items-center gap-2 text-sm font-extrabold" style={{ color: "#8FA876" }}>
-            <LightbulbIcon size={16} color="#8FA876" />
+          <div className="flex items-center gap-2 text-sm font-extrabold" style={{ color: "var(--sprout-accent)" }}>
+            <LightbulbIcon size={16} color="var(--sprout-accent)" />
             Daily AI energy fact
           </div>
           <div className="flex items-center gap-2">
@@ -47,7 +47,7 @@ export default function DailyEnergyFact({ InfoIcon, LightbulbIcon, ZapIcon }) {
                     : status === "snapshot"
                       ? "rgba(143,168,118,0.18)"
                       : "rgba(242,198,194,0.45)",
-                color: status === "live" || status === "snapshot" ? "#4F6440" : "#7A3B36",
+                color: status === "live" || status === "snapshot" ? "#4F6440" : "var(--sprout-accent)",
               }}
             >
               {status === "loading"
@@ -70,8 +70,8 @@ export default function DailyEnergyFact({ InfoIcon, LightbulbIcon, ZapIcon }) {
               onClick={() => load(true)}
               disabled={status === "loading"}
               style={{
-                background: "linear-gradient(180deg, #FFF8F4 0%, #F2C6C2 100%)",
-                color: "#7A3B36",
+                background: "var(--sprout-pale)",
+                color: "var(--sprout-accent)",
                 border: "1.5px solid #E8A8A3",
                 padding: "0.4rem 0.85rem",
                 fontSize: "0.8rem",
@@ -83,7 +83,7 @@ export default function DailyEnergyFact({ InfoIcon, LightbulbIcon, ZapIcon }) {
           </div>
         </div>
 
-        <h2 className="display-font text-3xl font-semibold" style={{ color: "#3A3A32" }}>
+        <h2 className="display-font text-3xl font-semibold" style={{ color: "var(--sprout-ink)" }}>
           {status === "loading" ? "Loading today’s tip…" : fact?.headline || "Energy tip"}
         </h2>
 
@@ -96,20 +96,20 @@ export default function DailyEnergyFact({ InfoIcon, LightbulbIcon, ZapIcon }) {
         {fact?.metric ? (
           <div
             className="mt-6 inline-flex items-center gap-2 rounded-2xl px-4 py-3"
-            style={{ background: "#3A3A32", color: "#FAF6F0" }}
+            style={{ background: "var(--sprout-ink)", color: "#FAF6F0" }}
           >
-            <ZapIcon size={16} color="#8FA876" />
-            <span className="text-xs font-bold" style={{ color: "#B9B4A6" }}>
+            <ZapIcon size={16} color="var(--sprout-accent)" />
+            <span className="text-xs font-bold" style={{ color: "#b7cec4" }}>
               {fact.metric.label}
             </span>
-            <span className="display-font text-lg font-bold" style={{ color: "#F2C6C2" }}>
+            <span className="display-font text-lg font-bold" style={{ color: "var(--sprout-pale)" }}>
               {fact.metric.value}
             </span>
           </div>
         ) : null}
 
         <div className="mt-6 flex flex-wrap items-start gap-2 text-xs font-semibold text-stone-500">
-          <InfoIcon size={14} color="#8FA876" />
+          <InfoIcon size={14} color="var(--sprout-accent)" />
           <span>
             {fact?.source || "Carbonbench"} · rotates model family daily · pairs with Sprout’s upcoming
             CAISO / EIA live feed.{" "}

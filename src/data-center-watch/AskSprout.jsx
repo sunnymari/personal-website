@@ -17,13 +17,13 @@ const GRID_OPTIONS = [
 const ACTION_STYLE = {
   run_now: { label: "Run now", bg: "#E4EDD9", color: "#4F6B3A" },
   wait: { label: "Wait", bg: "#F6E3C0", color: "#8A5F12" },
-  either: { label: "Flexible", bg: "#ECE6DA", color: "#6b6358" },
+  either: { label: "Flexible", bg: "#ECE6DA", color: "var(--sprout-muted)" },
 };
 
 const cardStyle = {
-  background: "linear-gradient(160deg, #FFF9F5 0%, #F1EDE4 55%, #EDE6DA 100%)",
-  border: "2px solid rgba(242,198,194,0.45)",
-  boxShadow: "0 18px 40px rgba(58,58,50,0.06)",
+  background: "var(--sprout-surface)",
+  border: "1px solid var(--sprout-line)",
+  boxShadow: "var(--sprout-shadow)",
 };
 
 function VoteResult({ tally }) {
@@ -31,7 +31,7 @@ function VoteResult({ tally }) {
   const pct = (n) => (total ? Math.round((n / total) * 100) : 0);
   return (
     <div aria-live="polite">
-      <p className="text-sm font-extrabold" style={{ color: "#3A3A32" }}>
+      <p className="text-sm font-extrabold" style={{ color: "var(--sprout-ink)" }}>
         Thanks. Votes so far ({total} total)
       </p>
       <p className="text-sm font-semibold text-stone-600 mt-1">
@@ -136,14 +136,14 @@ export default function AskSprout({ InfoIcon, SproutIcon, gridKey, live, onOpenT
   }
 
   return (
-    <section className="max-w-5xl mx-auto px-6 pb-16" role="tabpanel" aria-label="Ask Sprout">
+    <section className="max-w-5xl mx-auto px-6 pb-16" aria-label="Ask Sprout">
       <div className="grid md:grid-cols-5 gap-8">
-        <div className="md:col-span-2 rounded-[2rem] p-6 sm:p-8" style={cardStyle}>
-          <div className="flex items-center gap-2 text-sm font-extrabold mb-2" style={{ color: "#8FA876" }}>
+        <div className="md:col-span-2 rounded-2xl p-6 sm:p-8" style={cardStyle}>
+          <div className="flex items-center gap-2 text-sm font-extrabold mb-2" style={{ color: "var(--sprout-accent)" }}>
             <SproutIcon size={18} />
             Ask Sprout · powered by Gemini
           </div>
-          <h2 className="display-font text-3xl font-semibold" style={{ color: "#3A3A32" }}>
+          <h2 className="display-font text-3xl font-semibold" style={{ color: "var(--sprout-ink)" }}>
             Get tonight’s plan
           </h2>
           <p className="text-sm font-semibold text-stone-600 mt-2 leading-relaxed">
@@ -152,7 +152,7 @@ export default function AskSprout({ InfoIcon, SproutIcon, gridKey, live, onOpenT
           </p>
 
           <form className="mt-6 grid gap-4" onSubmit={onSubmit}>
-            <label className="block text-sm font-bold" style={{ color: "#3A3A32" }}>
+            <label className="block text-sm font-bold" style={{ color: "var(--sprout-ink)" }}>
               Grid right now
               <select
                 className="dcw-input mt-1.5"
@@ -178,7 +178,7 @@ export default function AskSprout({ InfoIcon, SproutIcon, gridKey, live, onOpenT
             </label>
 
             <fieldset className="border-0 p-0 m-0">
-              <legend className="text-sm font-bold mb-1.5" style={{ color: "#3A3A32" }}>
+              <legend className="text-sm font-bold mb-1.5" style={{ color: "var(--sprout-ink)" }}>
                 Appliances
               </legend>
               <div className="flex flex-wrap gap-2">
@@ -194,9 +194,9 @@ export default function AskSprout({ InfoIcon, SproutIcon, gridKey, live, onOpenT
                       style={{
                         padding: "0.45rem 0.9rem",
                         fontSize: "0.85rem",
-                        background: on ? "linear-gradient(180deg, #FFF8F4 0%, #F2C6C2 100%)" : "rgba(241,237,228,0.9)",
-                        color: on ? "#7A3B36" : "#6b6358",
-                        border: `2px solid ${on ? "#E8A8A3" : "rgba(143,168,118,0.3)"}`,
+                        background: on ? "var(--sprout-pale)" : "var(--sprout-subtle)",
+                        color: on ? "var(--sprout-accent)" : "var(--sprout-muted)",
+                        border: `2px solid ${on ? "#a1d7bd" : "var(--sprout-line)"}`,
                       }}
                     >
                       {o.label}
@@ -206,8 +206,12 @@ export default function AskSprout({ InfoIcon, SproutIcon, gridKey, live, onOpenT
               </div>
             </fieldset>
 
+            <button type="button" className="dcw-about-link justify-self-start text-sm text-[var(--sprout-accent)]" onClick={() => onOpenTab("ev")}>
+              Open the EV charging pilot
+            </button>
+
             <div className="grid sm:grid-cols-2 gap-4">
-              <label className="block text-sm font-bold" style={{ color: "#3A3A32" }}>
+              <label className="block text-sm font-bold" style={{ color: "var(--sprout-ink)" }}>
                 City
                 <input
                   className="dcw-input mt-1.5"
@@ -217,7 +221,7 @@ export default function AskSprout({ InfoIcon, SproutIcon, gridKey, live, onOpenT
                   onChange={(e) => setCity(e.target.value)}
                 />
               </label>
-              <label className="block text-sm font-bold" style={{ color: "#3A3A32" }}>
+              <label className="block text-sm font-bold" style={{ color: "var(--sprout-ink)" }}>
                 Utility
                 <input
                   className="dcw-input mt-1.5"
@@ -229,7 +233,7 @@ export default function AskSprout({ InfoIcon, SproutIcon, gridKey, live, onOpenT
               </label>
             </div>
 
-            <label className="block text-sm font-bold" style={{ color: "#3A3A32" }}>
+            <label className="block text-sm font-bold" style={{ color: "var(--sprout-ink)" }}>
               Time-of-use plan (optional)
               <input
                 className="dcw-input mt-1.5"
@@ -248,7 +252,7 @@ export default function AskSprout({ InfoIcon, SproutIcon, gridKey, live, onOpenT
               </button>
             </label>
 
-            <label className="block text-sm font-bold" style={{ color: "#3A3A32" }}>
+            <label className="block text-sm font-bold" style={{ color: "var(--sprout-ink)" }}>
               Anything else? (optional)
               <input
                 className="dcw-input mt-1.5"
@@ -270,10 +274,10 @@ export default function AskSprout({ InfoIcon, SproutIcon, gridKey, live, onOpenT
               disabled={loading}
               className="dcw-tab"
               style={{
-                background: "linear-gradient(180deg, #FFF8F4 0%, #F2C6C2 100%)",
-                color: "#7A3B36",
-                border: "2px solid #E8A8A3",
-                boxShadow: "0 8px 18px rgba(242,198,194,0.4)",
+                background: "var(--sprout-pale)",
+                color: "var(--sprout-accent)",
+                border: "1px solid #a1d7bd",
+                boxShadow: "none",
                 opacity: loading ? 0.7 : 1,
               }}
             >
@@ -282,14 +286,14 @@ export default function AskSprout({ InfoIcon, SproutIcon, gridKey, live, onOpenT
           </form>
         </div>
 
-        <div className="md:col-span-3 rounded-[2rem] p-6 sm:p-8" style={cardStyle} aria-live="polite">
+        <div className="md:col-span-3 rounded-2xl p-6 sm:p-8" style={cardStyle} aria-live="polite">
           {plan ? (
             <>
-              <div className="flex items-center gap-2 text-sm font-extrabold mb-2" style={{ color: "#8FA876" }}>
-                <InfoIcon size={16} color="#8FA876" />
+              <div className="flex items-center gap-2 text-sm font-extrabold mb-2" style={{ color: "var(--sprout-accent)" }}>
+                <InfoIcon size={16} color="var(--sprout-accent)" />
                 Your plan
               </div>
-              <p className="display-font text-xl font-semibold leading-snug" style={{ color: "#3A3A32" }}>
+              <p className="display-font text-xl font-semibold leading-snug" style={{ color: "var(--sprout-ink)" }}>
                 {plan.summary}
               </p>
 
@@ -300,10 +304,10 @@ export default function AskSprout({ InfoIcon, SproutIcon, gridKey, live, onOpenT
                     <li
                       key={s.appliance}
                       className="rounded-2xl p-4"
-                      style={{ background: "rgba(250,246,240,0.85)", border: "1.5px solid rgba(143,168,118,0.22)" }}
+                      style={{ background: "var(--sprout-subtle)", border: "1px solid var(--sprout-line)" }}
                     >
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="display-font text-lg font-bold" style={{ color: "#3A3A32" }}>
+                        <span className="display-font text-lg font-bold" style={{ color: "var(--sprout-ink)" }}>
                           {s.appliance}
                         </span>
                         <span
@@ -324,8 +328,8 @@ export default function AskSprout({ InfoIcon, SproutIcon, gridKey, live, onOpenT
                 <p className="text-xs font-semibold text-stone-500 mt-3">Assumed: {plan.assumption}</p>
               ) : null}
 
-              <div className="mt-6 pt-5" style={{ borderTop: "1.5px solid rgba(143,168,118,0.25)" }}>
-                <h3 className="display-font text-lg font-bold" style={{ color: "#3A3A32" }}>
+              <div className="mt-6 pt-5" style={{ borderTop: "1px solid var(--sprout-line)" }}>
+                <h3 className="display-font text-lg font-bold" style={{ color: "var(--sprout-ink)" }}>
                   Same advice, two framings
                 </h3>
                 <p className="text-xs font-semibold text-stone-500 mt-1">
@@ -336,21 +340,21 @@ export default function AskSprout({ InfoIcon, SproutIcon, gridKey, live, onOpenT
                     <div className="text-xs font-extrabold uppercase tracking-wide" style={{ color: "#4F6B3A" }}>
                       Framed around AI demand
                     </div>
-                    <p className="text-sm font-semibold mt-1.5 leading-relaxed" style={{ color: "#3A3A32" }}>
+                    <p className="text-sm font-semibold mt-1.5 leading-relaxed" style={{ color: "var(--sprout-ink)" }}>
                       {plan.framing_ai}
                     </p>
                   </div>
                   <div className="rounded-2xl p-4" style={{ background: "rgba(242,198,194,0.3)" }}>
-                    <div className="text-xs font-extrabold uppercase tracking-wide" style={{ color: "#7A3B36" }}>
+                    <div className="text-xs font-extrabold uppercase tracking-wide" style={{ color: "var(--sprout-accent)" }}>
                       Framed as generic peak hours
                     </div>
-                    <p className="text-sm font-semibold mt-1.5 leading-relaxed" style={{ color: "#3A3A32" }}>
+                    <p className="text-sm font-semibold mt-1.5 leading-relaxed" style={{ color: "var(--sprout-ink)" }}>
                       {plan.framing_generic}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-4 rounded-2xl p-4" style={{ background: "rgba(250,246,240,0.85)", border: "1.5px solid rgba(143,168,118,0.22)" }}>
+                <div className="mt-4 rounded-2xl p-4" style={{ background: "var(--sprout-subtle)", border: "1px solid var(--sprout-line)" }}>
                   {tally ? (
                     <VoteResult tally={tally} />
                   ) : voted ? (
@@ -359,7 +363,7 @@ export default function AskSprout({ InfoIcon, SproutIcon, gridKey, live, onOpenT
                     </p>
                   ) : (
                     <>
-                      <p className="text-sm font-extrabold" style={{ color: "#3A3A32" }}>
+                      <p className="text-sm font-extrabold" style={{ color: "var(--sprout-ink)" }}>
                         Which would make you act sooner? (anonymous)
                       </p>
                       <div className="flex flex-wrap gap-2 mt-2">
@@ -368,7 +372,7 @@ export default function AskSprout({ InfoIcon, SproutIcon, gridKey, live, onOpenT
                           AI demand framing
                         </button>
                         <button type="button" className="dcw-tab" onClick={() => castVote("generic")}
-                          style={{ padding: "0.45rem 0.9rem", fontSize: "0.85rem", background: "rgba(242,198,194,0.4)", color: "#7A3B36", border: "2px solid #E8A8A3" }}>
+                          style={{ padding: "0.45rem 0.9rem", fontSize: "0.85rem", background: "rgba(242,198,194,0.4)", color: "var(--sprout-accent)", border: "1px solid #a1d7bd" }}>
                           Peak hours framing
                         </button>
                       </div>
@@ -384,14 +388,14 @@ export default function AskSprout({ InfoIcon, SproutIcon, gridKey, live, onOpenT
                 className="mt-6 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3"
                 style={{ background: "rgba(143,168,118,0.16)" }}
               >
-                <p className="text-sm font-bold" style={{ color: "#3A3A32" }}>
+                <p className="text-sm font-bold" style={{ color: "var(--sprout-ink)" }}>
                   Want this to happen automatically? Sprout&apos;s plug and display are on the way.
                 </p>
                 <button
                   type="button"
                   className="dcw-tab"
                   onClick={() => onOpenTab("hardware")}
-                  style={{ padding: "0.5rem 1rem", background: "linear-gradient(180deg, #FFF8F4 0%, #F2C6C2 100%)", color: "#7A3B36", border: "2px solid #E8A8A3" }}
+                  style={{ padding: "0.5rem 1rem", background: "var(--sprout-pale)", color: "var(--sprout-accent)", border: "1px solid #a1d7bd" }}
                 >
                   Join the waitlist →
                 </button>
@@ -399,12 +403,11 @@ export default function AskSprout({ InfoIcon, SproutIcon, gridKey, live, onOpenT
             </>
           ) : (
             <div className="h-full flex flex-col justify-center text-center py-10">
-              <p className="display-font text-2xl font-semibold" style={{ color: "#3A3A32" }}>
+              <p className="display-font text-2xl font-semibold" style={{ color: "var(--sprout-ink)" }}>
                 Your plan shows up here
               </p>
               <p className="text-sm font-semibold text-stone-500 mt-2 max-w-sm mx-auto leading-relaxed">
-                Pick your appliances and hit Ask Sprout. Grid states are an illustrative demo cycle, not
-                live metering, until the CAISO / EIA feed is wired in.
+                Select your appliances and choose Ask Sprout for a suggested schedule.
               </p>
             </div>
           )}

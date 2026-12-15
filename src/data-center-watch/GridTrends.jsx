@@ -109,22 +109,22 @@ export default function GridTrends({ InfoIcon }) {
   }));
 
   return (
-    <section className="max-w-7xl mx-auto px-6 pb-16" role="tabpanel" aria-label="Grid trends and analytics">
+    <section className="max-w-7xl mx-auto px-6 pb-16" aria-label="Grid trends and analytics">
       <div
-        className="rounded-[2rem] p-6 sm:p-8"
+        className="rounded-2xl p-6 sm:p-8"
         style={{
-          background: "linear-gradient(160deg, #FFF9F5 0%, #F1EDE4 55%, #EDE6DA 100%)",
-          border: "2px solid rgba(242,198,194,0.45)",
-          boxShadow: "0 18px 40px rgba(58,58,50,0.06)",
+          background: "var(--sprout-surface)",
+          border: "1px solid var(--sprout-line)",
+          boxShadow: "var(--sprout-shadow)",
         }}
       >
         {/* Header */}
-        <div className="flex flex-wrap items-center gap-2 text-sm font-extrabold mb-2" style={{ color: "#8FA876" }}>
-          {InfoIcon ? <InfoIcon size={16} color="#8FA876" /> : null}
+        <div className="flex flex-wrap items-center gap-2 text-sm font-extrabold mb-2" style={{ color: "var(--sprout-accent)" }}>
+          {InfoIcon ? <InfoIcon size={16} color="var(--sprout-accent)" /> : null}
           In-depth grid analytics
         </div>
 
-        <h2 className="display-font text-3xl sm:text-4xl font-semibold" style={{ color: "#3A3A32" }}>
+        <h2 className="display-font text-3xl sm:text-4xl font-semibold" style={{ color: "var(--sprout-ink)" }}>
           Regional demand deep dive
         </h2>
         <p className="text-base font-semibold text-stone-600 mt-3 leading-relaxed max-w-4xl">
@@ -134,7 +134,7 @@ export default function GridTrends({ InfoIcon }) {
         {/* Controls */}
         <div className="mt-6 flex flex-wrap gap-4 items-center">
           <div className="flex flex-wrap gap-2 items-center">
-            <span className="text-xs font-extrabold uppercase tracking-wide" style={{ color: "#6b6358" }}>Region</span>
+            <span className="text-xs font-extrabold uppercase tracking-wide" style={{ color: "var(--sprout-muted)" }}>Region</span>
             {REGIONS.map(r => (
               <button
                 key={r}
@@ -142,9 +142,9 @@ export default function GridTrends({ InfoIcon }) {
                 onClick={() => setRegion(r)}
                 className="rounded-full px-3.5 py-1.5 text-xs font-bold transition-all"
                 style={{
-                  background: region === r ? "#7A3B36" : "#FFF8F4",
-                  color: region === r ? "#FFF8F4" : "#6b6358",
-                  border: `1.5px solid ${region === r ? "#7A3B36" : "#E8DFD2"}`,
+                  background: region === r ? "var(--sprout-accent)" : "#FFF8F4",
+                  color: region === r ? "#FFF8F4" : "var(--sprout-muted)",
+                  border: `1.5px solid ${region === r ? "var(--sprout-accent)" : "#d8e9e2"}`,
                 }}
               >
                 {r}
@@ -153,7 +153,7 @@ export default function GridTrends({ InfoIcon }) {
           </div>
 
           <div className="flex flex-wrap gap-2 items-center">
-            <span className="text-xs font-extrabold uppercase tracking-wide" style={{ color: "#6b6358" }}>Range</span>
+            <span className="text-xs font-extrabold uppercase tracking-wide" style={{ color: "var(--sprout-muted)" }}>Range</span>
             {[["24", "24h"], ["168", "7d"], ["336", "14d"]].map(([val, label]) => (
               <button
                 key={val}
@@ -162,8 +162,8 @@ export default function GridTrends({ InfoIcon }) {
                 className="rounded-full px-3.5 py-1.5 text-xs font-bold transition-all"
                 style={{
                   background: timeRange === val ? "#8FA876" : "#FFF8F4",
-                  color: timeRange === val ? "#FFF" : "#6b6358",
-                  border: `1.5px solid ${timeRange === val ? "#8FA876" : "#E8DFD2"}`,
+                  color: timeRange === val ? "#FFF" : "var(--sprout-muted)",
+                  border: `1.5px solid ${timeRange === val ? "#8FA876" : "#d8e9e2"}`,
                 }}
               >
                 {label}
@@ -188,7 +188,7 @@ export default function GridTrends({ InfoIcon }) {
         {/* Honesty Label */}
         <div
           className="mt-4 rounded-2xl px-4 py-3 text-xs font-semibold leading-relaxed"
-          style={{ background: "rgba(242,198,194,0.18)", color: "#7A3B36", border: "1.5px solid rgba(232,168,163,0.35)" }}
+          style={{ background: "rgba(242,198,194,0.18)", color: "var(--sprout-accent)", border: "1.5px solid rgba(232,168,163,0.35)" }}
         >
           <span className="font-extrabold">Methodology:</span> Regional price + demand from {region} public feeds (source: {provenance.seed > 0 ? "SEED data" : "live"}).
           This is NOT per-facility data-center load. Individual facility energy isn&apos;t public; data centers contribute to regional demand patterns.
@@ -210,16 +210,16 @@ export default function GridTrends({ InfoIcon }) {
             
             {/* 1. MULTI-SERIES TIME SERIES */}
             <div>
-              <h3 className="display-font text-2xl font-semibold mb-4" style={{ color: "#3A3A32" }}>
+              <h3 className="display-font text-2xl font-semibold mb-4" style={{ color: "var(--sprout-ink)" }}>
                 Time Series: Price, Demand, Stress (6h buckets)
               </h3>
-              <div className="rounded-xl p-4" style={{ background: "rgba(250,246,240,0.9)", border: "1.5px solid rgba(143,168,118,0.22)" }}>
+              <div className="rounded-xl p-4" style={{ background: "rgba(250,246,240,0.9)", border: "1px solid var(--sprout-line)" }}>
                 <ResponsiveContainer width="100%" height={300}>
                   <ComposedChart data={trendsFormatted}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E8DFD2" />
-                    <XAxis dataKey="time" tick={{ fontSize: 11, fill: "#6b6358" }} />
-                    <YAxis yAxisId="left" tick={{ fontSize: 11, fill: "#6b6358" }} label={{ value: "$/MWh & MW/100", angle: -90, position: "insideLeft", style: { fontSize: 11, fill: "#6b6358" } }} />
-                    <YAxis yAxisId="right" orientation="right" domain={[0, 1]} tick={{ fontSize: 11, fill: "#6b6358" }} label={{ value: "Stress", angle: 90, position: "insideRight", style: { fontSize: 11, fill: "#6b6358" } }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#d8e9e2" />
+                    <XAxis dataKey="time" tick={{ fontSize: 11, fill: "var(--sprout-muted)" }} />
+                    <YAxis yAxisId="left" tick={{ fontSize: 11, fill: "var(--sprout-muted)" }} label={{ value: "$/MWh & MW/100", angle: -90, position: "insideLeft", style: { fontSize: 11, fill: "var(--sprout-muted)" } }} />
+                    <YAxis yAxisId="right" orientation="right" domain={[0, 1]} tick={{ fontSize: 11, fill: "var(--sprout-muted)" }} label={{ value: "Stress", angle: 90, position: "insideRight", style: { fontSize: 11, fill: "var(--sprout-muted)" } }} />
                     <Tooltip content={<CustomTooltip />} />
                     <Legend wrapperStyle={{ fontSize: 11, fontWeight: 600 }} />
                     <Area yAxisId="right" type="monotone" dataKey="avgStress" name="Stress Score" fill="#8FA87640" stroke="#8FA876" strokeWidth={2} />
@@ -232,15 +232,15 @@ export default function GridTrends({ InfoIcon }) {
 
             {/* 2. HOUR-OF-DAY PROFILE */}
             <div>
-              <h3 className="display-font text-2xl font-semibold mb-4" style={{ color: "#3A3A32" }}>
+              <h3 className="display-font text-2xl font-semibold mb-4" style={{ color: "var(--sprout-ink)" }}>
                 Hour-of-Day Average Profile (UTC)
               </h3>
-              <div className="rounded-xl p-4" style={{ background: "rgba(250,246,240,0.9)", border: "1.5px solid rgba(143,168,118,0.22)" }}>
+              <div className="rounded-xl p-4" style={{ background: "rgba(250,246,240,0.9)", border: "1px solid var(--sprout-line)" }}>
                 <ResponsiveContainer width="100%" height={250}>
                   <LineChart data={profileFormatted}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E8DFD2" />
-                    <XAxis dataKey="hourLabel" tick={{ fontSize: 10, fill: "#6b6358" }} interval={2} />
-                    <YAxis tick={{ fontSize: 11, fill: "#6b6358" }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#d8e9e2" />
+                    <XAxis dataKey="hourLabel" tick={{ fontSize: 10, fill: "var(--sprout-muted)" }} interval={2} />
+                    <YAxis tick={{ fontSize: 11, fill: "var(--sprout-muted)" }} />
                     <Tooltip content={<CustomTooltip />} />
                     <Legend wrapperStyle={{ fontSize: 11, fontWeight: 600 }} />
                     <Line type="monotone" dataKey="avgStress" name="Avg Stress" stroke="#8FA876" strokeWidth={2.5} dot={{ r: 3 }} />
@@ -254,15 +254,15 @@ export default function GridTrends({ InfoIcon }) {
 
             {/* 3. STRESS DISTRIBUTION HISTOGRAM */}
             <div>
-              <h3 className="display-font text-2xl font-semibold mb-4" style={{ color: "#3A3A32" }}>
+              <h3 className="display-font text-2xl font-semibold mb-4" style={{ color: "var(--sprout-ink)" }}>
                 Stress Score Distribution
               </h3>
-              <div className="rounded-xl p-4" style={{ background: "rgba(250,246,240,0.9)", border: "1.5px solid rgba(143,168,118,0.22)" }}>
+              <div className="rounded-xl p-4" style={{ background: "rgba(250,246,240,0.9)", border: "1px solid var(--sprout-line)" }}>
                 <ResponsiveContainer width="100%" height={220}>
                   <BarChart data={stressDistribution}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E8DFD2" />
-                    <XAxis dataKey="bin" tick={{ fontSize: 10, fill: "#6b6358" }} />
-                    <YAxis tick={{ fontSize: 11, fill: "#6b6358" }} label={{ value: "Count", angle: -90, position: "insideLeft", style: { fontSize: 11, fill: "#6b6358" } }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#d8e9e2" />
+                    <XAxis dataKey="bin" tick={{ fontSize: 10, fill: "var(--sprout-muted)" }} />
+                    <YAxis tick={{ fontSize: 11, fill: "var(--sprout-muted)" }} label={{ value: "Count", angle: -90, position: "insideLeft", style: { fontSize: 11, fill: "var(--sprout-muted)" } }} />
                     <Tooltip content={<CustomTooltip />} />
                     <Bar dataKey="count" name="Readings" fill="#D9A441" />
                   </BarChart>
@@ -277,19 +277,19 @@ export default function GridTrends({ InfoIcon }) {
 
             {/* 4. TOP SPIKE HOURS TABLE */}
             <div>
-              <h3 className="display-font text-2xl font-semibold mb-4" style={{ color: "#3A3A32" }}>
+              <h3 className="display-font text-2xl font-semibold mb-4" style={{ color: "var(--sprout-ink)" }}>
                 Top 10 Peak Stress Hours
               </h3>
-              <div className="rounded-xl overflow-hidden" style={{ border: "1.5px solid rgba(143,168,118,0.22)" }}>
+              <div className="rounded-xl overflow-hidden" style={{ border: "1px solid var(--sprout-line)" }}>
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs">
                     <thead style={{ background: "rgba(143,168,118,0.15)" }}>
                       <tr className="text-left">
-                        <th className="px-3 py-2 font-extrabold" style={{ color: "#6b6358" }}>Timestamp (UTC)</th>
-                        <th className="px-3 py-2 font-extrabold text-right" style={{ color: "#6b6358" }}>Avg Stress</th>
-                        <th className="px-3 py-2 font-extrabold text-right" style={{ color: "#6b6358" }}>Max Stress</th>
-                        <th className="px-3 py-2 font-extrabold text-right" style={{ color: "#6b6358" }}>Avg Price</th>
-                        <th className="px-3 py-2 font-extrabold text-right" style={{ color: "#6b6358" }}>Readings</th>
+                        <th className="px-3 py-2 font-extrabold" style={{ color: "var(--sprout-muted)" }}>Timestamp (UTC)</th>
+                        <th className="px-3 py-2 font-extrabold text-right" style={{ color: "var(--sprout-muted)" }}>Avg Stress</th>
+                        <th className="px-3 py-2 font-extrabold text-right" style={{ color: "var(--sprout-muted)" }}>Max Stress</th>
+                        <th className="px-3 py-2 font-extrabold text-right" style={{ color: "var(--sprout-muted)" }}>Avg Price</th>
+                        <th className="px-3 py-2 font-extrabold text-right" style={{ color: "var(--sprout-muted)" }}>Readings</th>
                       </tr>
                     </thead>
                     <tbody style={{ background: "rgba(250,246,240,0.9)" }}>
@@ -297,7 +297,7 @@ export default function GridTrends({ InfoIcon }) {
                         <tr><td colSpan="5" className="px-3 py-4 text-center text-stone-500 font-semibold">No spike data available</td></tr>
                       ) : (
                         topSpikes.map((spike, i) => (
-                          <tr key={i} className="border-t" style={{ borderColor: "#E8DFD2" }}>
+                          <tr key={i} className="border-t" style={{ borderColor: "#d8e9e2" }}>
                             <td className="px-3 py-2 font-semibold text-stone-800">
                               {new Date(spike.timestamp).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                             </td>
@@ -325,11 +325,11 @@ export default function GridTrends({ InfoIcon }) {
             {/* 5. ENHANCED HEATMAP */}
             <div>
               <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-                <h3 className="display-font text-2xl font-semibold" style={{ color: "#3A3A32" }}>
+                <h3 className="display-font text-2xl font-semibold" style={{ color: "var(--sprout-ink)" }}>
                   Stress Heatmap: Day × Hour
                 </h3>
                 <div className="flex gap-2">
-                  <span className="text-xs font-extrabold uppercase tracking-wide" style={{ color: "#6b6358" }}>View</span>
+                  <span className="text-xs font-extrabold uppercase tracking-wide" style={{ color: "var(--sprout-muted)" }}>View</span>
                   {[["stress", "Stress"], ["price", "Price"], ["demand", "Demand"]].map(([mode, label]) => (
                     <button
                       key={mode}
@@ -337,9 +337,9 @@ export default function GridTrends({ InfoIcon }) {
                       onClick={() => setHeatmapMode(mode)}
                       className="rounded-full px-3 py-1 text-xs font-bold transition-all"
                       style={{
-                        background: heatmapMode === mode ? "#7A3B36" : "#FFF8F4",
-                        color: heatmapMode === mode ? "#FFF" : "#6b6358",
-                        border: `1.5px solid ${heatmapMode === mode ? "#7A3B36" : "#E8DFD2"}`,
+                        background: heatmapMode === mode ? "var(--sprout-accent)" : "#FFF8F4",
+                        color: heatmapMode === mode ? "#FFF" : "var(--sprout-muted)",
+                        border: `1.5px solid ${heatmapMode === mode ? "var(--sprout-accent)" : "#d8e9e2"}`,
                       }}
                     >
                       {label}
@@ -404,7 +404,7 @@ export default function GridTrends({ InfoIcon }) {
                     if (!cell || cell.count === 0) return null;
                     return (
                       <div className="mt-4 rounded-xl p-4" style={{ background: "rgba(242,198,194,0.18)", border: "1.5px solid rgba(232,168,163,0.35)" }}>
-                        <p className="text-sm font-bold" style={{ color: "#3A3A32" }}>
+                        <p className="text-sm font-bold" style={{ color: "var(--sprout-ink)" }}>
                           {DAY_LABELS[hoveredCell.day]} {hoveredCell.hour}:00-{hoveredCell.hour + 1}:00 UTC
                         </p>
                         <div className="mt-2 grid grid-cols-2 gap-3 text-xs font-semibold text-stone-700">
