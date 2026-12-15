@@ -256,6 +256,11 @@
   margin: .35rem 0;
 }
 
+.growth-writing-list {
+  display: grid;
+  gap: .65rem;
+}
+
 .growth-feature {
   display: flex;
   flex-wrap: wrap;
