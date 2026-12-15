@@ -9,7 +9,7 @@ const MENU_ITEMS = [
   { emoji: '⭐', label: 'Company', href: '/dream-companies' },
   { emoji: '🎨', label: 'Art', href: '/art' },
   { emoji: '🛍️', label: 'Shop', href: '/shop' },
-  { emoji: '🧢', label: 'Anti Larp', href: 'https://www.marisummers.store/products/anti-larp-hat', external: true },
+  { emoji: '🧢', label: 'Anti Larp', href: 'https://antilarp.community/', external: true },
   { emoji: '📝', label: 'Blog', href: '/blog.html' },
   { emoji: '🌱', label: 'Sprout', href: '/sprout' },
   { emoji: '💾', label: 'Log On Log Off', href: 'https://logonlogoff.vercel.app', external: true },
