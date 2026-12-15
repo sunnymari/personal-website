@@ -9,6 +9,7 @@ const MENU_ITEMS = [
   { emoji: '⭐', label: 'Company', href: '/dream-companies' },
   { emoji: '🎨', label: 'Art', href: '/art' },
   { emoji: '🛍️', label: 'Shop', href: '/shop' },
+  { emoji: '🧢', label: 'Anti Larp', href: 'https://www.marisummers.store/products/anti-larp-hat', external: true },
   { emoji: '📝', label: 'Blog', href: '/blog.html' },
   { emoji: '🌱', label: 'Sprout', href: '/sprout' },
   { emoji: '💾', label: 'Log On Log Off', href: 'https://logonlogoff.vercel.app', external: true },
@@ -153,7 +154,7 @@ export default function KawaiiIslandLandingPage() {
         </div>
 
         <p className="mt-auto pt-3 text-sm font-bold sm:hidden">Swipe for more pages →</p>
-        <nav aria-label="Site navigation" className="island-page-menu sm:mt-auto flex w-full max-w-[960px] snap-x snap-mandatory flex-row gap-3 overflow-x-auto pb-4 pt-2 pointer-events-auto sm:grid sm:grid-cols-5 sm:gap-3 sm:overflow-visible sm:pb-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+        <nav aria-label="Site navigation" className="island-page-menu sm:mt-auto flex w-full max-w-[960px] snap-x snap-mandatory flex-row gap-3 overflow-x-auto pb-4 pt-2 pointer-events-auto sm:grid sm:gap-3 sm:overflow-visible sm:pb-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           {MENU_ITEMS.map((item) => (
             <a
               key={item.label}
@@ -504,7 +505,7 @@ export function runSmokeTests() {
     results.push(`✓ ${message}`);
   }
 
-  assert(MENU_ITEMS.length === 10, 'renders 10 menu items');
+  assert(MENU_ITEMS.length === 11, 'renders 11 menu items');
   assert(PATH_STONES.length === 6, 'renders 6 path stones');
   assert(FLOWER_PATCHES.length === 6, 'renders 6 flower patches');
   assert(MENU_ITEMS.some((item) => item.label === 'Projects'), 'includes a "Projects" menu item');
