@@ -4,6 +4,8 @@ import DailyEnergyFact from "./DailyEnergyFact.jsx";
 import HardwareInterest from "./HardwareInterest.jsx";
 import AboutProject, { AboutFooterBlurb } from "./AboutProject.jsx";
 import AboutMe from "./AboutMe.jsx";
+import SproutInHomes from "./SproutInHomes.jsx";
+import SproutNews from "./SproutNews.jsx";
 import LiveDataTracker from "./LiveDataTracker.jsx";
 import JudgingCriteria from "./JudgingCriteria.jsx";
 import AskSprout from "./AskSprout.jsx";
@@ -57,14 +59,22 @@ const TABS = [
   { id: "ev", label: "EV planner" },
   { id: "hardware", label: "Hardware" },
   { id: "research", label: "Research" },
+  { id: "sprouts-in-homes", label: "Sprouts in homes" },
+  { id: "news", label: "In the news" },
   { id: "about", label: "About me" },
 ];
 
 function tabFromHash() {
   const hash = window.location.hash;
-  if (hash === "#about") return "about";
   if (hash === "#ev-pilot") return "ev";
-  return "watch";
+  const id = hash.startsWith("#") ? hash.slice(1) : "";
+  return TABS.some((tab) => tab.id === id) ? id : "watch";
+}
+
+function hashForTab(id) {
+  if (id === "watch") return "";
+  if (id === "ev") return "#ev-pilot";
+  return `#${id}`;
 }
 
 const RESEARCH_TABS = [
@@ -274,7 +284,7 @@ export default function DataCenterWatch() {
   const [tab, setTab] = useState(tabFromHash);
   const openTab = useCallback((id) => {
     setTab(id);
-    const hash = id === "about" ? "#about" : id === "ev" ? "#ev-pilot" : "";
+    const hash = hashForTab(id);
     if (window.location.hash !== hash) {
       window.history.pushState(null, "", `${window.location.pathname}${window.location.search}${hash}`);
     }
@@ -282,8 +292,7 @@ export default function DataCenterWatch() {
 
   useEffect(() => {
     const onHash = () => {
-      const hash = window.location.hash;
-      if (hash === "#about" || hash === "#ev-pilot" || hash === "") setTab(tabFromHash());
+      setTab(tabFromHash());
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
@@ -373,6 +382,8 @@ export default function DataCenterWatch() {
         {tab === "hardware" ? <HardwareInterest SproutIcon={SproutIcon} /> : null}
 
         {tab === "about" ? <AboutMe /> : null}
+        {tab === "news" ? <SproutNews /> : null}
+        {tab === "sprouts-in-homes" ? <SproutInHomes onJoin={() => openTab("hardware")} /> : null}
 
         {tab === "research" && sub === "why" ? <JudgingCriteria InfoIcon={InfoIcon} onOpenTab={setTab} /> : null}
 
