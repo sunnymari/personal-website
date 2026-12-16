@@ -1429,6 +1429,110 @@ footer {
   }
 }
 
+/* Yet Still I Rise: story column with a poem panel beside it */
+.site-page .blog-essay.blog-essay-rise {
+  max-width: none;
+}
+
+.site-page .blog-essay.blog-essay-rise h2 {
+  font-size: clamp(2.15rem, 6vw, 3.05rem);
+  font-weight: 800;
+  letter-spacing: 0.045em;
+  line-height: 1.12;
+  margin-bottom: 0.4rem;
+}
+
+.site-page .blog-essay-byline {
+  margin: 0 0 0.2rem;
+  text-align: center;
+  text-indent: 0;
+  font-style: italic;
+  color: var(--island-plum);
+}
+
+.site-page .blog-essay-rise .blog-essay-meta {
+  text-align: center;
+}
+
+.site-page .blog-essay-split {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(13.5rem, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.site-page .blog-essay-story p {
+  margin: 0;
+  text-align: left;
+  text-indent: 0;
+}
+
+.site-page .blog-poem {
+  background: #f4efe6;
+  border: 2px solid var(--island-pink-border);
+  border-left: 4px solid var(--island-berry);
+  border-radius: 18px;
+  padding: 1.05rem 1.05rem 0.95rem;
+  text-align: left;
+}
+
+.site-page .blog-poem h3 {
+  margin: 0 0 0.15rem;
+  font-family: 'Roboto Serif', serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  color: var(--island-berry);
+}
+
+.site-page .blog-poem-attr {
+  margin: 0 0 0.85rem;
+  text-indent: 0;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--island-plum);
+}
+
+.site-page .blog-essay .blog-poem blockquote {
+  margin: 0 0 0.85rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0 !important;
+  background: transparent;
+  font-family: 'Roboto Serif', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--island-plum);
+  text-align: left;
+}
+
+.site-page .blog-poem blockquote p,
+.site-page .blog-poem-credit {
+  margin: 0;
+  text-indent: 0;
+  text-align: left;
+}
+
+.site-page .blog-poem-credit {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  font-style: normal;
+  color: var(--island-plum);
+}
+
+.site-page .blog-poem-credit cite {
+  font-style: italic;
+}
+
+@media (max-width: 760px) {
+  .site-page .blog-essay-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.15rem;
+  }
+}
+
 .site-page video,
 .site-page iframe,
 .site-page blockquote {
