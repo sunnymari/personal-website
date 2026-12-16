@@ -3,6 +3,7 @@ import { FUEL_COLORS } from "./fuelColors.js";
 import DailyEnergyFact from "./DailyEnergyFact.jsx";
 import HardwareInterest from "./HardwareInterest.jsx";
 import AboutProject, { AboutFooterBlurb } from "./AboutProject.jsx";
+import AboutMe from "./AboutMe.jsx";
 import LiveDataTracker from "./LiveDataTracker.jsx";
 import JudgingCriteria from "./JudgingCriteria.jsx";
 import AskSprout from "./AskSprout.jsx";
@@ -56,7 +57,15 @@ const TABS = [
   { id: "ev", label: "EV planner" },
   { id: "hardware", label: "Hardware" },
   { id: "research", label: "Research" },
+  { id: "about", label: "About me" },
 ];
+
+function tabFromHash() {
+  const hash = window.location.hash;
+  if (hash === "#about") return "about";
+  if (hash === "#ev-pilot") return "ev";
+  return "watch";
+}
 
 const RESEARCH_TABS = [
   { id: "why", label: "Why Sprout" },
@@ -262,7 +271,23 @@ export default function DataCenterWatch() {
   const [showPlants, setShowPlants] = useState(false);
   const state = live ? GRID_STATES.find((g) => g.key === live.stateKey) || GRID_STATES[idx] : GRID_STATES[idx];
   const [hovered, setHovered] = useState(null);
-  const [tab, setTab] = useState(() => window.location.hash === "#ev-pilot" ? "ev" : "watch");
+  const [tab, setTab] = useState(tabFromHash);
+  const openTab = useCallback((id) => {
+    setTab(id);
+    const hash = id === "about" ? "#about" : id === "ev" ? "#ev-pilot" : "";
+    if (window.location.hash !== hash) {
+      window.history.pushState(null, "", `${window.location.pathname}${window.location.search}${hash}`);
+    }
+  }, []);
+
+  useEffect(() => {
+    const onHash = () => {
+      const hash = window.location.hash;
+      if (hash === "#about" || hash === "#ev-pilot" || hash === "") setTab(tabFromHash());
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
   const [mapOpened, setMapOpened] = useState(tab === "watch");
 
   useEffect(() => {
@@ -300,7 +325,7 @@ export default function DataCenterWatch() {
               key={item.id}
               type="button"
               aria-current={tab === item.id ? "page" : undefined}
-              onClick={() => setTab(item.id)}
+              onClick={() => openTab(item.id)}
             >
               {item.label}
             </button>
@@ -308,7 +333,7 @@ export default function DataCenterWatch() {
         </nav>
 
         {tab === "ask" ? (
-          <AskSprout InfoIcon={InfoIcon} SproutIcon={SproutIcon} gridKey={state.key} live={gridStatus === "live" ? live : null} onOpenTab={setTab} />
+          <AskSprout InfoIcon={InfoIcon} SproutIcon={SproutIcon} gridKey={state.key} live={gridStatus === "live" ? live : null} onOpenTab={openTab} />
         ) : null}
 
         <div id="ev-pilot" hidden={tab !== "ev"}><EVPilot /></div>
@@ -346,6 +371,8 @@ export default function DataCenterWatch() {
         ) : null}
 
         {tab === "hardware" ? <HardwareInterest SproutIcon={SproutIcon} /> : null}
+
+        {tab === "about" ? <AboutMe /> : null}
 
         {tab === "research" && sub === "why" ? <JudgingCriteria InfoIcon={InfoIcon} onOpenTab={setTab} /> : null}
 
@@ -404,7 +431,7 @@ export default function DataCenterWatch() {
               <button
                 type="button"
                 className="dcw-tab mt-8"
-                onClick={() => setTab("watch")}
+                onClick={() => openTab("watch")}
                 style={{
                   background: "var(--sprout-pale)",
                   color: "var(--sprout-accent)",
@@ -420,7 +447,7 @@ export default function DataCenterWatch() {
 
         {/* Keep map mounted so tab switches don't reload MapLibre */}
         <div hidden={tab !== "watch"}>
-            {tab === "watch" && <GridHero live={live} status={gridStatus} state={state} onPlan={() => setTab("ask")} />}
+            {tab === "watch" && <GridHero live={live} status={gridStatus} state={state} onPlan={() => openTab("ask")} />}
             {/* MAP + STATE PANEL */}
             <section id="sprout-map" className="sprout-overview max-w-5xl mx-auto px-6 pb-8 grid lg:grid-cols-5 gap-5">
               <div
@@ -561,7 +588,7 @@ export default function DataCenterWatch() {
                 <button
                   type="button"
                   className="dcw-tab mt-5 w-full"
-                  onClick={() => setTab("ask")}
+                  onClick={() => openTab("ask")}
                   style={{
                     background: "var(--sprout-pale)",
                     color: "var(--sprout-accent)",
