@@ -1,0 +1,75 @@
+@import "@fontsource-variable/fredoka/index.css";
+@import "@fontsource-variable/nunito/index.css";
+* { box-sizing:border-box }
+:root { --ink:#492347; --rose:#b51964; --display:"Fredoka Variable", system-ui; --line:#ffb5d2; --shadow:0 5px #f2a6c571; font:17px/1.55 "Nunito Variable",system-ui; color:var(--ink); background:#ffedf6; scroll-padding:1.5rem }
+body { margin:0; background:radial-gradient(#e28eb73a 1.2px,transparent 1.5px) 0 0/22px 22px,radial-gradient(ellipse at 80% 14%,#ebe3ff,transparent 55%),linear-gradient(#ffecf5,#fff5fb,#ffdeee) }
+header,main { max-width:1190px; margin:auto; padding-inline:clamp(1rem,4vw,3rem) }
+header,nav,.logo,figcaption,.choices { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem }
+header,figcaption { justify-content:space-between }
+header { padding-top:1.5rem }
+header nav { gap:1.4rem }
+a { color:var(--rose); font-weight:850; text-underline-offset:.2rem }
+nav a,.logo,.shelf a,figcaption a { text-decoration:none }
+.logo { font:650 1.38rem var(--display); letter-spacing:-.04em }
+h1,h2,h3,p,figure { margin:0 }
+h1,h2,h3 { font-family:var(--display); line-height:1.04; letter-spacing:-.03em }
+h1 { margin:.65rem 0 1.3rem; font-size:clamp(3.4rem,7.45vw,5.95rem); line-height:.94; color:#57214c; text-shadow:0 4px white,0 8px #ffb6d566 }
+em { font-style:normal; color:#dd2479 }
+h1 span { font-size:.55em; color:#ffb624; display:inline-block; transform:translate(.2em,-.95em) }
+h2 { font-weight:620; font-size:clamp(2rem,4vw,3rem); margin:.55rem 0 1.1rem }
+h3 { font-weight:600; font-size:1.34rem; margin-bottom:.55rem }
+.label,small { font:bold .79rem/1.4 ui-monospace,monospace; letter-spacing:.1em; color:var(--rose); text-transform:uppercase }
+.lead { display:grid; grid-template-columns: .94fr 1.06fr; gap:3%; align-items:center; padding-block:4.2rem }
+.lead p:not(.label) { font-size:1.12rem; max-width:27rem }
+.jump,.choices { margin-top:1.4rem; gap:.5rem }
+.jump a,button,.donate { display:inline-block; border-radius:2rem; padding:.65rem .9rem; background:white; border:1.5px solid var(--line); box-shadow:0 3px #f4aaca85; cursor:pointer; font:750 .94rem/1.35 "Nunito Variable",sans-serif; color:var(--rose) }
+.jump .pink,.pink,.donate { color:white; background:linear-gradient(#dc307d,#be125f); border-color:#c41666 }
+figure,.paper,details,.shelf a { border:2px solid #ffc1da; border-radius:1.65rem; background:#fffdff; box-shadow:var(--shadow) }
+figure { padding:.68rem; transform:rotate(2deg); position:relative; box-shadow:0 8px #f3a6c580,0 17px 38px #7e377e21 }
+figure:before { position:absolute; content:""; height:1.8rem; width:6.8rem; background:repeating-linear-gradient(45deg,#ff94bdae 0 6px,#ffd0e4db 6px 12px); top:-1rem; left:40%; transform:rotate(-7deg); pointer-events:none }
+figure img { width:100%; height:auto; display:block; border-radius:1rem; cursor:zoom-in }
+figcaption { padding:.65rem .4rem .12rem; font-size:.86rem; font-weight:750 }
+section:not(.lead) { margin-bottom:3.4rem }
+.paper { padding:clamp(1.2rem,3vw,2.5rem) }
+.split,.words,.shelf { display:grid; gap:1rem; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.split { gap:2rem; margin:1.5rem 0 }
+.assignment { padding:1rem 1.3rem; background:#e4fae6; border-radius:1rem; color:#245434; margin-top:1.3rem }
+details { padding:.85rem 1.15rem; border-radius:1.15rem; font-size:.96rem }
+summary { color:var(--rose); cursor:pointer; font-weight:850; font-size:1.04rem }
+details[open] summary { margin-bottom:.55rem }
+.sources { padding-left:1.3rem }
+li+li { margin-top:.6rem }
+.words,.shelf { margin-top:1.2rem; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start }
+.words details:nth-child(3n+2) { border-color:#d5bafa; box-shadow:0 5px #cfaff04d }
+.words details:nth-child(3n+2) summary { color:#764096 }
+.shelf { align-items:stretch }
+.shelf a { padding:1.4rem; color:var(--ink); font-weight:520; transition:transform .18s }
+.shelf h3 { margin-top:.75rem }
+.shelf a:hover,a.pink:hover,button:enabled:hover { transform:translateY(-3px) }
+#drill p { margin:1rem 0 }
+button:disabled { cursor:default; color:#674568 }
+button.right { background:#d1f9e1; border-color:#57b284; color:#1f5329 }
+button.miss { background:#ffdeef; text-decoration:line-through }
+:focus-visible { outline:3px solid #763bca; outline-offset:4px }
+@media(max-width:890px) {
+  .lead { grid-template-columns:1fr; gap:2.6rem; padding-block:2.3rem; text-align:center }
+  h1 { font-size:clamp(3.35rem,12vw,5.2rem) }
+  .lead p,figure { margin:auto }
+  .jump { justify-content:center }
+  figure { width:96%; max-width:580px }
+  .shelf,.words { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:620px) {
+  header { justify-content:center; padding-top:1rem }
+  header nav { gap:1rem; font-size:.94rem }
+  .jump a { padding:.6rem .68rem; font-size:.85rem }
+  .jump { gap:.4rem }
+  .split,.shelf,.words { grid-template-columns:1fr; gap:1rem }
+  figcaption { font-size:.74rem; justify-content:center }
+  .paper { border-radius:1.2rem }
+  .lead p:not(.label) { font-size:1rem }
+}
+@media(max-width:470px) {
+  .jump { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:315px; margin-inline:auto }
+  .jump a { font-size:.94rem }
+}

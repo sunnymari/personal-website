@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380">
+<defs>
+  <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#a6daff"/><stop offset="1" stop-color="#76e5dc"/></linearGradient>
+  <pattern id="water" width="130" height="76" patternUnits="userSpaceOnUse"><path d="M10 30q6 6 12 0 6 6 12 0M72 62h12m6 0h5" fill="none" stroke="#e7ffff" stroke-width="3" stroke-linecap="round"/></pattern>
+  <g id="land" stroke-width="3">
+    <ellipse rx="97" ry="37" fill="#8cdded" stroke="#efffff"/>
+    <ellipse cy="-8" rx="82" ry="36" fill="#ffd996" stroke="#ba776b"/>
+    <ellipse cy="-19" rx="77" ry="31" fill="#92e1a6" stroke="#568e87"/>
+    <path d="M-46-20l-4-10m3 10 6-8m70 16 4-9m0 11 8-8" stroke="#3d9f7d"/>
+  </g>
+  <g id="pine" stroke="#49708c" stroke-width="3" stroke-linejoin="round">
+    <path d="M-5 0v-24H5V0Z" fill="#bb7661"/><path d="M0-72 -19-40h9l-16 25h52L10-40h9Z" fill="#50c497"/>
+    <path d="M-10-42l10-16" stroke="white" stroke-linecap="round"/>
+  </g>
+  <path id="star" d="M0-20Q2-2 15 0Q2 2 0 20Q-2 2-15 0Q-2-2 0-20" fill="#fff698" stroke="#fff" stroke-width="3"/>
+</defs>
+<rect width="720" height="380" fill="url(#sea)"/><rect width="720" height="380" fill="url(#water)"/>
+<path d="M123 241C176 327 343 322 352 164S534 20 599 216" fill="none" stroke="white" stroke-width="6" stroke-dasharray="4 17" stroke-linecap="round"/>
+<use href="#land" x="120" y="246"/><use href="#land" x="359" y="139"/><use href="#land" x="589" y="232"/>
+<use href="#pine" x="67" y="225"/><use href="#pine" x="412" y="109"/><use href="#pine" x="537" y="213"/>
+<g stroke="#594967" stroke-width="4" stroke-linejoin="round">
+  <g transform="translate(130 166)">
+    <path fill="#fff7fd" d="M-21 26h42v38h-42z"/><path stroke-linecap="round" d="M-19 40l-18 10M19 39l19-17M-14 63v6M14 63v6M0-20v-24"/>
+    <circle cy="-45" r="7" fill="#ff779f"/>
+    <rect x="-39" y="-26" width="78" height="57" rx="20" fill="#fff6fa"/>
+    <rect x="-29" y="-15" width="58" height="35" rx="13" fill="#574570"/>
+    <path d="M-15 0v5M15 0v5" stroke="#c1fff6" stroke-linecap="round" stroke-width="6"/>
+    <path d="M-5 6q5 7 10 0" stroke="#fff" stroke-width="2" fill="none"/>
+    <path d="M0 56q-16-12-6-14l6 3 6-3q10 2-6 14" fill="#ff76af" stroke="none"/>
+  </g>
+  <g transform="translate(348 81)">
+    <rect x="-42" y="-7" width="84" height="48" rx="6" fill="#fff6e8"/>
+    <path d="M-50 0l14-31H35L50 0Z" fill="#fb86b8"/><path d="M-14 41V19a14 14 0 0 1 28 0V41" fill="#b4acff"/>
+    <path d="M0-31v-32l30 10-30 11" fill="#ffcc54"/>
+  </g>
+  <g transform="translate(604 144)">
+    <path d="M-23 72l12-85h22l12 85z" fill="#fff8f9"/>
+    <path d="M-13 4h26l3 22h-32zM-20 48h40l3 24h-46z" fill="#fd809b"/>
+    <path d="M-20-14v-26h40v26Z" fill="#fff7ab"/><path d="M-28-40L0-60 28-40Z" fill="#a487f4"/>
+  </g>
+</g>
+<use href="#star" x="226" y="83"/><use href="#star" x="456" y="231"/><use href="#star" x="659" y="56"/><use href="#star" x="123" y="61"/>
+</svg>

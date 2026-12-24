@@ -22,6 +22,7 @@ export default defineConfig({
         about: resolve(__dirname, 'about.html'),
         blog: resolve(__dirname, 'blog.html'),
         projects: resolve(__dirname, 'projects.html'),
+        aiForGirls: resolve(__dirname, 'ai-is-for-the-girls.html'),
         robotics: resolve(__dirname, 'robotics.html'),
         actuatorDiagnostics: resolve(__dirname, 'actuator-diagnostics.html'),
         links: resolve(__dirname, 'links.html'),

@@ -1,47 +1,24 @@
-.robotics-page .nav-buttons {
-  margin-top: 1.5rem;
-}
-
-.robotics-hub {
-  max-width: min(1240px, calc(100vw - 2rem));
-}
-
-.robotics-intro {
-  margin-bottom: 1.25rem;
-  text-align: center;
-}
-
-.robotics-hub .robotics-intro h1 {
-  font-family: "Fredoka", "Nunito", sans-serif;
-}
-
-.robotics-intro p {
-  margin: .5rem auto .8rem;
-  max-width: 37rem;
-  text-indent: 0;
-  line-height: 1.55;
-}
-
-.robotics-hub .robotics-intro a {
-  display: inline-block;
-  padding: .35rem .9rem;
-  border: 1px solid var(--island-pink-border);
-  border-radius: 999px;
-  background: #fff8fb;
-  color: var(--island-berry) !important;
-}
-
-.robotics-frame {
-  display: block;
-  width: 100%;
-  height: clamp(36rem, 82dvh, 62rem);
-  border: 1px solid var(--island-pink-border);
-  border-radius: 18px;
-  background: #fff8fb;
-}
-
-@media (max-width: 640px) {
-  .robotics-hub {
-    padding: 1rem .75rem;
-  }
+.robotics-page .intro { padding:3rem 0 2rem; text-align:center }
+.robotics-page h1 { font-size:clamp(2.65rem,6vw,4.8rem); margin-bottom:1.4rem }
+.robotics-page #quest { display:grid; grid-template-columns:1.35fr 1fr; gap:1.6rem; padding:1.2rem; align-items:center; margin-bottom:0 }
+.atlas { position:relative; overflow:hidden; border-radius:1.2rem; background:#a4d7ff }
+.atlas img { width:100%; height:auto; display:block }
+.atlas span { position:absolute; left:17%; top:77%; transform:translateX(-50%); color:#452452; font-size:clamp(.66rem,1.2vw,.93rem); border:2px solid #fff; padding:.24rem .45rem; white-space:nowrap; font-weight:900; border-radius:40px; background:#fff; box-shadow:0 3px #388ca04d }
+.atlas span:nth-of-type(2) { left:50%; top:47% }
+.atlas span:last-child { left:82%; top:73% }
+.atlas .fog { box-shadow:0 -4.5vw 2.6vw 3.2vw #ffffffd6; background:#edf6fa; color:#596980 }
+.atlas .current { color:white; background:#b5276a }
+.atlas .earned { background:#fff4a8 }
+.mission { padding:1rem .5rem }
+.mission h2,.lesson-intro h2 { font-size:2rem; margin-bottom:.6rem }
+#task button,#task a { margin:.6rem .3rem 0 0; font-size:.95rem }
+#hint { font-weight:700; margin-top:.75rem; color:#633567 }
+.lesson-intro { display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap:1rem; margin:2.5rem 0 1rem }
+.robotics-frame { display:block; width:100%; height:clamp(36rem,82dvh,62rem); border:2px solid #ffbfda; border-radius:24px; background:white; margin-bottom:3rem }
+@media(max-width:870px) { .robotics-page #quest { grid-template-columns:1fr; padding:.7rem; gap:.4rem } .atlas .fog{box-shadow:0 -9vw 4vw 5vw #ffffffd9} }
+@media(max-width:540px) {
+  .robotics-page .intro { padding:1.6rem 0 1.2rem }
+  .robotics-page h1 em { display:block }
+  .robotics-page nav { gap:.6rem; font-size:.85rem; justify-content:center }
+  .atlas span { padding:.2rem .26rem; font-size:.61rem }
 }

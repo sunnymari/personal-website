@@ -27,6 +27,10 @@
       "destination": "/growth.html"
     },
     {
+      "source": "/ai-is-for-the-girls",
+      "destination": "/ai-is-for-the-girls.html"
+    },
+    {
       "source": "/robotics",
       "destination": "/robotics.html"
     },

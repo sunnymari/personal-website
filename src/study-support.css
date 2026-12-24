@@ -1,0 +1,9 @@
+.study-support { box-sizing:border-box; position:relative; z-index:1; display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:14px; width:min(1050px,92%); margin:30px auto 50px; padding:24px 18px; border:2px solid #ffb6d1; border-radius:26px; background:#fff7fb; box-shadow:0 5px #d7759d45; color:#602343; font:600 16px/1.45 "Nunito Variable",Nunito,sans-serif; text-align:left }
+.study-support strong { font-size:20px; font-weight:850 }
+.study-support div p { text-indent:0; font:inherit; color:inherit; margin:4px 0 0; padding:0; text-align:inherit }
+.study-support a,.study-support button { box-sizing:border-box; font:800 16px/1.4 "Nunito Variable",Nunito,sans-serif; color:#a41c59!important; border:1px solid #e879ac; background:white; border-radius:40px; padding:12px 18px; text-decoration:none!important; cursor:pointer }
+.study-support a { color:white!important; background:#bc185f }
+.study-support :is(button,a):hover { box-shadow:0 3px 0 #ffb4d4 }
+.study-support span:empty { display:none }
+@media(max-width:860px){.study-support {text-align:center; padding:18px 10px; gap:10px}.study-support :is(a,button){font-size:14px;padding:12px}}
+@media print { .study-support {display:none} }

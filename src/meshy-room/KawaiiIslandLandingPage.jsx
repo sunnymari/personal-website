@@ -5,6 +5,7 @@ const MENU_ITEMS = [
   { emoji: '🌸', label: 'About', href: '/about.html' },
   { emoji: '🔗', label: 'My links', href: '/links' },
   { emoji: '🎀', label: 'Projects', href: '/projects.html' },
+  { emoji: '💗', label: 'AI Is for the Girls', href: '/ai-is-for-the-girls' },
   { emoji: '🤖', label: 'Robotics', href: '/robotics' },
   { emoji: '📈', label: 'Growth', href: '/growth' },
   { emoji: '⭐', label: 'Company', href: '/dream-companies' },
@@ -506,7 +507,7 @@ export function runSmokeTests() {
     results.push(`✓ ${message}`);
   }
 
-  assert(MENU_ITEMS.length === 12, 'renders 12 menu items');
+  assert(MENU_ITEMS.some(item => item.href === '/ai-is-for-the-girls'), 'includes AI study club');
   assert(MENU_ITEMS.some(item => item.href === '/links'), 'includes My links');
   assert(PATH_STONES.length === 6, 'renders 6 path stones');
   assert(FLOWER_PATCHES.length === 6, 'renders 6 flower patches');

@@ -6,29 +6,43 @@
   <title>Robotics Upskill Hub | Marissa Codes</title>
   <meta name="description" content="Explore Marissa Curry’s daily robotics study plan, practice drills, and resources for C++, Go, robotics AI, and diagnostics." />
   <link rel="canonical" href="https://marissacodes.com/robotics" />
-  <link href="/style.css" rel="stylesheet" />
+  <link href="/src/girls.css" rel="stylesheet" />
   <link href="/src/robotics.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script type="module" src="/src/robotics.js"></script>
 </head>
-<body class="site-page robotics-page">
-  <nav class="nav-buttons" aria-label="Site navigation">
-    <a href="/" class="nav-link"><span class="nav-cloud-wrap"><span class="nav-cloud-text">Home</span></span></a>
-    <a href="/projects" class="nav-link"><span class="nav-cloud-wrap"><span class="nav-cloud-text">Projects</span></span></a>
-    <a href="/robotics" class="nav-link" aria-current="page"><span class="nav-cloud-wrap"><span class="nav-cloud-text">Robotics</span></span></a>
-    <a href="/growth" class="nav-link"><span class="nav-cloud-wrap"><span class="nav-cloud-text">Growth</span></span></a>
-  </nav>
-  <main class="container robotics-hub">
-    <div class="robotics-intro">
-      <h1>Robotics Upskill Hub</h1>
-      <p>Follow my daily robotics study plan and explore practice drills for C++, Go, robotics AI, and diagnostics.</p>
-      <a href="https://robotics-upskill-hub.lovable.app/" target="_blank" rel="noopener noreferrer">Open the full Lovable app <span aria-hidden="true">↗</span></a>
+<body class="robotics-page">
+<header><a href="/" class="logo"><img alt="" width="44" height="36" src="/images/growth/ribbon.svg"> Marissa Codes</a>
+<nav aria-label="Study pages"><a href="/ai-is-for-the-girls">AI Is for the Girls</a><a href="/projects">Projects</a><a class="donate" href="https://ko-fi.com/marisummerss">♡ Donate</a></nav></header>
+<main>
+  <div class="intro">
+    <p class="label">Study club &nbsp; / &nbsp; Robotics</p>
+    <h1>Robotics <em>Upskill Hub</em></h1>
+    <p>Guide Starbot across three islands, or <a href="#lessons">jump to the full study hub ↓</a></p>
+  </div>
+  <section id="quest" class="paper">
+    <div class="atlas">
+      <img src="/images/robot-islands.svg" alt="Starbot on a sea trail from Sensor Bay to Code Cove and Beacon Point." width="720" height="380">
+      <span>Sensor Bay</span><span>Code Cove</span><span>Beacon Point</span>
     </div>
-    <iframe
+    <div class="mission">
+      <p class="label" id="total"></p>
+      <h2 id="place">Starbot’s island quests</h2>
+      <div id="task"></div>
+      <p id="hint" role="status"></p>
+    </div>
+  </section>
+  <div data-study-footer></div>
+  <div class="lesson-intro" id="lessons"><div><h2>Study with me</h2>
+    <p>Explore C++, Go, AI, and diagnostics. Sign in inside the study hub to save lessons and projects.</p></div>
+    <a class="donate" href="https://robotics-upskill-hub.lovable.app/" target="_blank" rel="noopener noreferrer">Open full study hub ↗</a>
+  </div>
+  <iframe
       class="robotics-frame"
       src="https://robotics-upskill-hub.lovable.app/"
       title="Marissa’s interactive Robotics Upskill Hub"
       referrerpolicy="strict-origin-when-cross-origin"
     ></iframe>
   </main>
+  <script type="module" src="/src/study-support.js"></script>
 </body>
 </html>
