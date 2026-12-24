@@ -19,6 +19,10 @@
       "destination": "/projects.html"
     },
     {
+      "source": "/links",
+      "destination": "/links.html"
+    },
+    {
       "source": "/growth",
       "destination": "/growth.html"
     },
