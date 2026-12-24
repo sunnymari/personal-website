@@ -35,7 +35,7 @@ main { display:grid; grid-template-columns: .95fr 1.05fr; gap:clamp(2rem,6vw,7re
   box-shadow:0 7px 0 #f39ac0,0 16px 30px #da45812e;
 }
 .portrait-frame { width:100%; height:100%; border-radius:50%; overflow:hidden; border:2px solid #ffcae3 }
-.portrait { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 9% }
+.portrait { display:block; width:100%; height:100%; object-fit:cover; object-position:57% 7%; transform:scale(2.85); transform-origin:50% 15% }
 .bow,.cameo svg { position:absolute; height:auto; filter:drop-shadow(0 3px 1px #ab3d692d); pointer-events:none }
 .bow { width:40%; top:-2.5%; left:-2%; transform:rotate(-24deg) }
 .cameo svg { aspect-ratio:1 }
