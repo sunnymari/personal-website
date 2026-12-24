@@ -1,7 +1,7 @@
 import { neon } from "@neondatabase/serverless";
 
 // Keep the possible rows per day bounded. Never store raw URLs or visitor IDs.
-const events = new Set(["view","instagram","tiktok","youtube","linkedin","anti-larp","shop",
+const events = new Set(["view","instagram","tiktok","youtube","linkedin","anti-larp","shop","ko-fi",
   "lovable","jellyjelly","muse","modeling","partnerships","media-kit","sprout","projects",
   "home","blog","copy-jellyjelly","copy-muse","share"]);
 const sources = new Set(["instagram","tiktok","youtube","linkedin","website","other","direct"]);

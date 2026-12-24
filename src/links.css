@@ -1,113 +1,175 @@
-@import "@fontsource/instrument-serif/latin-400.css";
-@import "@fontsource/instrument-serif/latin-400-italic.css";
-@import "@fontsource-variable/dm-sans/index.css";
+@import "@fontsource-variable/fredoka/index.css";
+@import "@fontsource-variable/nunito/index.css";
 
 :root {
-  --ink:#3c1021; --wine:#571127; --rose:#ffcfce; --paper:#fcf6ef; --line:#e5d2ca;
-  --serif:"Instrument Serif", Georgia, serif;
-  font: 16px/1.45 "DM Sans Variable", system-ui, sans-serif;
+  --jam:#902151; --pink:#d82976; --edge:#ffb1d1; --ink:#622043;
+  --display:"Fredoka Variable",system-ui,sans-serif;
+  --shadow:0 4px 0 #ea8db663,0 8px 18px #b83f7610;
+  font:16px/1.45 "Nunito Variable",system-ui,sans-serif;
   color:var(--ink);
-  background:var(--paper);
+  background:#ffe0ef;
 }
 * { box-sizing:border-box }
 body,h1,h2,p { margin:0 }
-a,button { color:inherit; text-decoration:none; -webkit-tap-highlight-color:#963c5722 }
-button { font:inherit; cursor:pointer; background:none; padding:0; border:0 }
-:focus-visible { outline:3px solid #b5305f; outline-offset:3px }
-.cover :focus-visible,.feature:focus-visible { outline-color:#ff97ad; outline-offset:-4px }
-svg { width:22px; height:22px; flex:none; fill:none; stroke:currentColor; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round }
-.symbols { position:absolute; width:0; height:0; overflow:hidden }
-main { display:grid; grid-template-columns:minmax(0,46fr) minmax(0,54fr); align-items:start }
-.cover {
-  background:var(--wine); height:100vh; height:100svh; min-height:32rem;
-  position:sticky; top:0; isolation:isolate; color:var(--paper);
-  display:flex; align-items:end; overflow:hidden;
+body {
+  min-height:100vh;
+  background:
+    radial-gradient(circle,#ee89b745 1.45px,transparent 1.75px) 0 0/25px 25px,
+    radial-gradient(ellipse at 24% 24%,#fff4f9,transparent 49%),
+    linear-gradient(140deg,#ffcee4,#ffdaed 52%,#ffd0e6);
+  background-attachment:fixed;
 }
-.portrait,.cover::after { position:absolute; width:100%; height:100%; inset:0; z-index:-1 }
-.portrait { object-fit:cover; object-position:50% 20% }
-.cover::after { content:""; background:linear-gradient(0deg,#270611f7,#31071295 24%,transparent 60%) }
-#share { position:absolute; top:1.45rem; right:1.45rem; border-radius:50%; border:1px solid #fff9; padding:.75rem; background:#32061155; backdrop-filter:blur(10px); color:white }
-#share svg { display:block; width:20px; height:20px }
-.identity { padding:clamp(1.75rem,4.5vw,5rem); width:100% }
-h1 { font:400 clamp(4rem,8.2vw,10.5rem)/1 var(--serif); letter-spacing:-.045em; word-spacing:.05em; white-space:nowrap; margin-left:-.03em }
-h1 em { color:var(--rose); font-weight:400 }
-.identity p { margin-top:.75rem; font-size:clamp(.88rem,1.18vw,1.15rem); font-weight:450; text-wrap:balance }
-nav { display:flex; gap:.45rem; margin:1.15rem 0 0 -.6rem }
-nav a { display:grid; width:44px; height:44px; place-items:center; border-radius:50% }
-.index { padding:clamp(2.3rem,4vw,4.25rem) 0 2rem; width:min(80%,35rem); margin:auto }
-section+section { margin-top:2.2rem }
-h2 { display:flex; gap:1rem; align-items:center; font-size:.74rem; font-weight:720; text-transform:uppercase; letter-spacing:.18em; margin-bottom:.7rem }
-h2::after { content:""; height:1px; background:#d9bfb6; flex:1 }
-h2 svg { width:14px; height:14px; order:1; color:#9c4258 }
+a,button { color:inherit; text-decoration:none; -webkit-tap-highlight-color:#eb599636 }
+button { font:inherit; cursor:pointer; background:none; padding:0; border:0 }
+:focus-visible { outline:3px solid #962358; outline-offset:3px }
+svg { width:22px; height:22px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
+.symbols { position:absolute; width:0; height:0; overflow:hidden }
+main { display:grid; grid-template-columns: .95fr 1.05fr; gap:clamp(2rem,6vw,7rem); width:min(90%,72rem); margin:auto; align-items:start }
+.cover {
+  position:sticky; top:0; display:flex; flex-direction:column;
+  justify-content:center; align-items:center; min-height:100svh; padding:4rem 0; text-align:center;
+}
+.cameo {
+  position:relative; flex:none; contain:size; width:min(80%,23rem,45vh); aspect-ratio:1; border-radius:50%;
+  background:white; padding:.67rem; border:2px solid var(--edge);
+  box-shadow:0 7px 0 #f39ac0,0 16px 30px #da45812e;
+}
+.portrait-frame { width:100%; height:100%; border-radius:50%; overflow:hidden; border:2px solid #ffcae3 }
+.portrait { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 1%; transform:scale(1.65); transform-origin:50% 49% }
+.bow,.cameo svg { position:absolute; height:auto; filter:drop-shadow(0 3px 1px #ab3d692d); pointer-events:none }
+.bow { width:40%; top:-2.5%; left:-2%; transform:rotate(-24deg) }
+.cameo svg { aspect-ratio:1 }
+.big-heart { width:23%; color:#fc5395; bottom:2%; right:0; transform:rotate(14deg) }
+.little-heart { width:12%; color:#ff9ec5; bottom:22%; right:-7%; transform:rotate(26deg) }
+.glint { color:#ffb934; width:13% }
+.left { left:-12%; bottom:15%; transform:rotate(12deg) }
+.right { right:-7%; top:7%; transform:rotate(-12deg) }
+#share,nav a {
+  border-radius:50%; width:44px; height:44px; background:#fffafd; border:1.5px solid var(--edge);
+  color:var(--pink); box-shadow:0 3px #ef91bc88;
+}
+#share { position:absolute; top:2rem; left:0 }
+#share svg { display:block; margin:auto; width:19px; height:19px }
+.identity { width:100%; margin-top:1.8rem }
+h1 {
+  font:690 clamp(2.6rem,5.1vw,4.55rem)/1.05 var(--display); letter-spacing:-.03em; word-spacing:.06em;
+  color:#e73581; -webkit-text-stroke:.115em #fff; paint-order:stroke fill;
+  filter:drop-shadow(0 .065em 0 #f4a2c9); white-space:nowrap;
+}
+h1 em { font-style:normal; color:#f24490 }
+.identity p { margin-top:1rem; font-size:clamp(.9rem,1.22vw,1.05rem); font-weight:740; text-wrap:balance }
+.identity p span { font-weight:1000; color:var(--pink); margin:0 .25em }
+nav { display:flex; justify-content:center; gap:.83rem; margin-top:1.15rem }
+nav a { display:grid; place-items:center }
+.index { padding:3rem 0 1.5rem; min-width:0 }
+section+section { margin-top:1.95rem }
+h2 { display:flex; gap:.75rem; align-items:center; color:#b92265; font:625 1.33rem/1.15 var(--display); letter-spacing:-.015em; margin:0 0 .75rem }
+h2::after { content:""; flex:1; height:2px; background:repeating-linear-gradient(90deg,#ee8bbc 0 5px,transparent 5px 10px) }
+h2 svg { width:16px; height:16px; order:1; color:#e3458a }
 .feature,.row,.invite,.invite a,footer { display:flex; align-items:center }
-.feature { position:relative; overflow:hidden; padding:1.2rem 1.4rem; border-radius:1rem; background:linear-gradient(110deg,#3d091a,#7e1730); color:var(--paper); justify-content:space-between; isolation:isolate }
-.feature strong { font:400 2.35rem/1.2 var(--serif); letter-spacing:-.025em }
-.feature small { display:block; font-size:.86rem; color:#ffe1d8; margin-top:.1rem }
-.pass { font:italic 2.75rem var(--serif); display:grid; place-items:center; color:#80342d; border:4px double #9e6445; box-shadow:0 0 0 5px #eec19c,0 8px 22px #240009aa; background:linear-gradient(130deg,#d99d70,#ffe6b3,#dfab81); border-radius:.35rem; position:absolute; z-index:-1; width:7.6rem; height:4.9rem; right:16%; bottom:-.95rem; transform:rotate(-15deg); letter-spacing:-.07em }
-.pass i { margin-top:-.32rem }
-.row { padding:.8rem .2rem; min-height:3.9rem; gap:1rem; border-bottom:1px solid var(--line); font-size:1.02rem; font-weight:540; letter-spacing:-.015em }
-.row img { width:2.1rem; height:2.55rem; border-radius:.34rem; object-fit:cover; object-position:center top }
-.row svg:first-child { margin-inline:.36rem; color:#842841 }
-.row svg:last-child { margin-left:auto; width:17px }
-.shop { margin-top:.35rem }
-.disclosure { font-size:.83rem; margin-bottom:.3rem; color:#6e4a51 }
-.invite { min-height:3.8rem; justify-content:space-between; gap:.8rem; border-bottom:1px solid var(--line) }
-.invite a { flex:1; min-height:3.75rem; gap:.55rem }
-.invite strong { font:400 1.86rem/1.2 var(--serif); letter-spacing:-.015em }
-.invite a svg { width:15px; height:15px }
-.invite button,.direct a span { min-width:8.25rem; min-height:44px; border-radius:.65rem; display:flex; justify-content:center; align-items:center; gap:.7rem; color:var(--wine); background:#f3e5df; font-size:.85rem; font-weight:650 }
-.invite button { letter-spacing:.08em }
+.feature,.row,.invite { background:#fffbfd; border:2px solid var(--edge); border-radius:1.28rem; box-shadow:var(--shadow) }
+.feature {
+  position:relative; isolation:isolate; overflow:hidden; padding:1.1rem 1.35rem; justify-content:space-between;
+  background:radial-gradient(circle,#ffffff21 1px,transparent 1.5px) 0 0/16px 16px,linear-gradient(112deg,#bd1661,#f14390);
+  border-color:#fff; color:#fff; box-shadow:0 5px #ec8cba,0 12px 21px #bd3a6f1c;
+}
+.feature strong { font:640 1.8rem/1.1 var(--display); letter-spacing:-.02em }
+.feature small { display:block; font-weight:700; font-size:.88rem; margin-top:.18rem }
+.pass {
+  font:650 2.25rem var(--display); display:grid; place-items:center; color:#b52a69;
+  border:4px double #f778ab; box-shadow:0 0 0 4px #ffedf6,0 8px 20px #94094a80;
+  background:linear-gradient(125deg,#ffbad7,#fff4fa 55%,#ffb1d1);
+  border-radius:.48rem; position:absolute; z-index:-1; width:7rem; height:4.4rem; right:16%;
+  bottom:-.85rem; transform:rotate(-14deg); letter-spacing:-.04em;
+}
+.pass i { margin-top:-.35rem }
+.row { min-height:3.75rem; margin-top:.75rem; padding:.52rem 1rem; gap:.85rem; font-size:1.03rem; font-weight:800; line-height:1.2 }
+.row img { width:2.3rem; height:2.3rem; border-radius:50%; object-fit:cover; object-position:50% 5%; border:2px solid var(--edge) }
+.row svg:first-child { width:2.3rem; height:2.3rem; padding:.42rem; border-radius:50%; background:#ffe2f0; color:#c53074 }
+.row[data-id="sprout"] svg:first-child { color:#408945; background:#e6f6df }
+.row>svg:last-child { margin-left:auto; width:17px; color:#bc3172 }
+.support { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-top:.2rem }
+.support a { font:565 1.03rem/1.12 var(--display); padding-inline:.85rem; gap:.6rem }
+.support .kofi { background:linear-gradient(135deg,#fff4fb,#ffc6e1); border-color:#f584ba; color:#932053 }
+.kofi svg:first-child { padding:.2rem; background:white }
+.disclosure { font-weight:650; font-size:.86rem; margin:-.25rem 0 .67rem; color:#78415e }
+.invite { padding:.32rem .45rem .32rem 1rem; margin-top:.68rem; justify-content:space-between; gap:.4rem }
+.invite a { flex:1; min-height:3rem; gap:.5rem }
+.invite strong { font:575 1.25rem/1.15 var(--display); letter-spacing:-.01em }
+.invite a svg { width:15px; height:15px; color:#bc3172 }
+.invite a .charm { color:#ff589c; width:2rem; height:2rem; margin-right:.2rem; filter:drop-shadow(0 1px 1px #a8366633) }
+.invite a .jelly { color:#843daa }
+.invite a .muse { color:#c47713 }
+.invite button,.direct a span {
+  min-width:8.25rem; min-height:44px; border-radius:.92rem; display:flex; justify-content:center; align-items:center;
+  gap:.6rem; color:var(--jam); background:#ffe0ee; border:1px solid #ffaed2; font-size:.9rem; font-weight:850;
+}
+.invite button { letter-spacing:.06em }
 .invite button svg { width:16px; height:16px }
-.direct a span { margin-left:auto; background:transparent; border:1px solid #d7b7af }
-.invite button.done { background:var(--wine); color:#fff }
-footer { justify-content:space-between; padding-top:1.6rem; color:#6e4652; font-weight:550; font-size:.86rem }
+.direct a span { margin-left:auto }
+.invite button.done { background:var(--jam); color:white }
+footer { justify-content:space-between; padding:1.35rem .3rem 0; color:var(--jam); font-weight:800; font-size:.91rem }
 footer a { padding-block:.8rem }
-.toast:not(:empty) { position:fixed; bottom:1.5rem; left:50%; transform:translateX(-50%); border-radius:1rem; width:max-content; max-width:92%; font-size:.95rem; padding:.8rem 1.4rem; background:#3d091a; color:#fff; box-shadow:0 3px 12px #2f071638 }
+footer span { color:#f14b91 }
+.toast:not(:empty) { position:fixed; z-index:2; bottom:1.5rem; left:50%; transform:translateX(-50%); border-radius:1.5rem; width:max-content; max-width:92%; font-weight:750; font-size:.95rem; padding:.8rem 1.4rem; background:var(--jam); color:white; box-shadow:0 4px 15px #82234e40 }
 @media (hover:hover) {
-  .invite button:hover,.direct a:hover span { background:var(--wine); color:white }
-  .row:hover,.invite a:hover,footer a:hover { color:#ab2148 }
-  nav a:hover,#share:hover { background:#fff3 }
-  .feature:hover .pass { transform:translateY(-6px) rotate(-12deg) }
+  .invite button:hover,.direct a:hover span,nav a:hover,#share:hover { background:#c81d69; border-color:#c81d69; color:white }
+  .row:hover,.invite a:hover,footer a:hover { color:#b0125d }
+  .feature:hover .pass { transform:translateY(-6px) rotate(-10deg) }
+  .row:hover,.feature:hover { transform:translateY(-2px) }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .pass,.row svg:last-child { transition:transform .24s ease }
-  .row:hover svg:last-child { transform:translate(2px,-2px) }
+  .pass,.row,.feature { transition:transform .2s ease }
+  nav a,#share { transition:background .2s ease,color .2s ease }
 }
-@media(max-width:1050px) {
-  .index { width:86% }
-  .pass { width:5.6rem; height:4.1rem; font-size:2rem; right:14% }
-  .feature small { font-size:.78rem }
+@media (max-width:1040px) {
+  main { width:92%; gap:4%; grid-template-columns:44fr 52fr }
+  .support a { font-size:.96rem; padding-inline:.65rem }
+  .pass { width:5rem; height:3.6rem; font-size:1.7rem; right:15%; bottom:-.55rem }
+  h1 { font-size:5.1vw }
 }
-@media(max-width:800px) {
-  main { display:block }
-  .cover { position:relative; height:clamp(19rem,82vw,27rem); min-height:0; align-items:end }
-  .portrait { object-position:50% 15% }
-  .cover::after { background:linear-gradient(0deg,#260410f2,#2b08187a 34%,transparent 68%) }
-  #share { top:1rem; right:1rem }
-  .identity { padding:1rem 1rem .7rem; text-align:center }
-  h1 { font-size:clamp(3.65rem,16vw,5.8rem) }
-  .identity p { margin-top:.4rem; font-size:.86rem }
-  nav { margin:.3rem auto 0; justify-content:center; gap:.65rem }
-  .index { padding:1.55rem 0; width:min(89%,32rem) }
-  section+section { margin-top:1.7rem }
-  .feature { padding:1rem 1.1rem }
-  .feature strong { font-size:2rem }
-  .pass { right:15%; bottom:-.6rem; width:4.7rem; height:3.3rem }
-  .row { min-height:3.5rem; font-size:1rem; gap:.75rem }
-  .invite button,.direct a span { min-width:7.4rem }
+@media (max-width:800px) {
+  main { width:min(91%,33rem); display:block }
+  .cover { min-height:auto; position:relative; padding:1.55rem 0 0 }
+  .cameo { width:clamp(8rem,36vw,11.5rem); padding:.38rem; box-shadow:0 4px 0 #f39ac0,0 10px 22px #da45812e }
+  .bow { width:46%; left:-6%; top:-3% }
+  .big-heart { width:28% }
+  .little-heart { width:16%; right:-10% }
+  .glint { width:17% }
+  .left { left:-22% }
+  .right { right:-15% }
+  #share { top:1rem; right:0; left:auto }
+  .identity { margin-top:.88rem }
+  h1 { font-size:clamp(2.2rem,10.9vw,3.5rem) }
+  .identity p { margin-top:.5rem; font-size:.88rem }
+  nav { margin-top:.7rem; gap:.78rem }
+  .index { padding:1.5rem 0 1rem }
+  section+section { margin-top:1.55rem }
+  h2 { font-size:1.18rem; margin-bottom:.65rem }
+  .feature { padding:.93rem 1rem }
+  .feature strong { font-size:1.48rem }
+  .feature small { font-size:.79rem }
+  .pass { right:15%; width:4.6rem; height:3.1rem }
+  .row { padding:.48rem .78rem; font-size:1rem; gap:.6rem; min-height:3.45rem }
+  .support { gap:.6rem }
+  .support a { min-height:3.7rem; gap:.48rem }
+  .support a svg:first-child { width:2rem; height:2rem }
+  .invite { padding-left:.75rem }
+  .invite button,.direct a span { min-width:7rem }
+  .disclosure { font-size:.8rem }
 }
-@media(max-width:395px) {
-  .pass { right:14%; width:4.1rem; bottom:-.7rem; font-size:1.8rem }
-  .feature small { font-size:.73rem }
+@media (max-width:360px) {
   .identity p { font-size:.78rem }
+  .pass { width:3.7rem; height:2.7rem; right:16%; bottom:-.4rem; font-size:1.48rem }
+  .feature small { font-size:.71rem }
+  .feature { padding-inline:.82rem }
+  .invite { padding-left:.5rem }
+  .invite strong { font-size:1.13rem }
+  .invite a { gap:.32rem }
+  .invite a .charm { margin:0; width:1.7rem; height:1.7rem }
+  .invite button,.direct a span { min-width:6.35rem; font-size:.8rem; gap:.4rem }
+  .support a { font-size:.87rem; padding-inline:.4rem; gap:.36rem }
+  .row { font-size:.91rem }
+  footer { font-size:.8rem }
 }
-@media(max-width:359px) {
-  .pass { display:none }
-  .identity p { font-size:.72rem }
-  .row { font-size:.92rem }
-  footer { font-size:.78rem }
-}
-@media (min-width:560px) and (max-width:800px) {
-  .portrait { object-position:50% 19% }
-  .cover { height:clamp(29rem,78vw,36rem) }
-}
+@media (max-height:570px) { .cover { position:relative } }
