@@ -10,6 +10,7 @@ const MENU_ITEMS = [
   { emoji: '📈', label: 'Growth', href: '/growth' },
   { emoji: '⭐', label: 'Company', href: '/dream-companies' },
   { emoji: '🎨', label: 'Art', href: '/art' },
+  { emoji: '💗', label: 'Love', href: '/love' },
   { emoji: '🛍️', label: 'Shop', href: '/shop' },
   { emoji: '🧢', label: 'Anti Larp', href: 'https://antilarp.community/', external: true },
   { emoji: '📝', label: 'Blog', href: '/blog.html' },

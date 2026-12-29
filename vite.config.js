@@ -29,6 +29,7 @@ export default defineConfig({
         growth: resolve(__dirname, 'growth.html'),
         dreamCompanies: resolve(__dirname, 'dream-companies.html'),
         dataCenterWatch: resolve(__dirname, 'data-center-watch.html'),
+        love: resolve(__dirname, 'love.html'),
         art: resolve(__dirname, 'art.html'),
         dantesInferno: resolve(__dirname, 'dantes-inferno.html'),
         infernoScenery: resolve(__dirname, 'dantes-inferno/scenery.html'),

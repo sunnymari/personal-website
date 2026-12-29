@@ -2,6 +2,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/love", "destination": "/love.html" },
     {
       "source": "/api/carbonbench/:path*",
       "destination": "/api/carbonbench-proxy?path=:path*"
