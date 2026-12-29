@@ -19,8 +19,10 @@
   <meta name="twitter:image:alt" content="A white lamb with a golden halo surrounded by wolves.">
   <link href="/style.css" rel="stylesheet">
   <link href="/src/art-gallery.css" rel="stylesheet">
+  <link href="/src/ancestral-art.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script type="module" src="/src/art-gallery.js"></script>
+  <script type="module" src="/src/ancestral-art.js"></script>
 </head>
 <body class="gallery-page">
   <nav class="gallery-nav" aria-label="Main navigation">
@@ -46,6 +48,7 @@
       <p>Digital collages by Marissa Curry</p>
       <div class="gallery-heading-links">
         <a href="#artist-statement">Artist Statement <span aria-hidden="true">↓</span></a>
+        <a href="#ancestral-algorithm">The Algorithm of Remembrance <span aria-hidden="true">↓</span></a>
         <a href="/dantes-inferno">Visit the Dante’s Inferno gallery <span aria-hidden="true">↗</span></a>
       </div>
     </header>
@@ -72,6 +75,88 @@
       <p>As God says to Adam, "Remember you are dust, and to dust you shall return."</p>
       <p>I create art because I chose to bring meaning to my suffering. I am not special. I am dust, and I shall return, but I chose to make art of my suffering because I wish to communicate my suffering. I sit in the present, but my suffering has roots in the past, and I chose to keep a record, to REMEMBER.</p>
       <p>One day, maybe 2+2 = 5, as Orwell foreshadowed, but for today, while I write this, it is 4. That is the truth in the past and now the present, which is why I choose to express myself in the medium of today, code, but with odes to those who came before: authors, paints, and textiles.</p>
+    </section>
+
+    <section class="ancestral-work" id="ancestral-algorithm" aria-labelledby="ancestral-title">
+      <div class="ancestral-work-header">
+        <div>
+          <h2 id="ancestral-title">The Algorithm of Remembrance</h2>
+          <p class="gallery-medium">Generative art &amp; sonification · 2026</p>
+        </div>
+        <p>Three dates, two lives, one shared number. A computational memorial to my grandfather, translating the arithmetic of our lives into geometry and sound, in conversation with Beethoven’s <em>Ode to Joy</em>.</p>
+      </div>
+
+      <div class="ancestral-installation">
+        <figure>
+          <div class="gallery-frame ancestral-frame">
+            <canvas class="ancestral-canvas" width="560" height="560" role="img" aria-label="Three concentric geometric rings: 24 marks and six vertices for grandfather's birth, 15 marks and six vertices for Marissa's birth, and 18 marks and nine vertices for grandfather's death. The inner ring displays the selected number pattern.">24 → 6, 15 → 6, 18 → 9.</canvas>
+          </div>
+          <figcaption class="ancestral-figure-caption">Each ring has one mark per initial digit sum and one polygon vertex per final digit. The inner bead sequence changes with the selected calculation; the center displays its digital root or sounding digit.</figcaption>
+        </figure>
+        <div>
+          <ul class="ancestral-dates" aria-label="Core dates and their reductions">
+            <li><span class="ancestral-date-label"><span class="ancestral-swatch" aria-hidden="true"></span>Grandfather · birth</span><strong>24 → 6</strong><time datetime="1934-12-04">December 4, 1934</time></li>
+            <li><span class="ancestral-date-label"><span class="ancestral-swatch" aria-hidden="true"></span>Marissa · birth</span><strong>15 → 6</strong><time datetime="2000-11-29">November 29, 2000</time></li>
+            <li><span class="ancestral-date-label"><span class="ancestral-swatch" aria-hidden="true"></span>Grandfather · death</span><strong>18 → 9</strong><time datetime="2026-12-23">December 23, 2026 · Wednesday</time></li>
+          </ul>
+          <div class="ancestral-controls" data-controls hidden>
+            <label for="ancestral-pattern">Choose a number pattern</label>
+            <select id="ancestral-pattern"></select>
+            <p class="ancestral-equation" data-equation aria-live="polite"></p>
+            <p class="ancestral-notes" data-notes></p>
+            <div class="ancestral-buttons">
+              <button data-play-pattern type="button">Play pattern</button>
+              <button data-play-joy type="button">Ode to Joy + pattern</button>
+              <button data-stop type="button" disabled>Stop</button>
+            </div>
+            <p class="ancestral-status" data-status role="status">Sound is optional. Press Play to listen.</p>
+          </div>
+          <noscript><p class="ancestral-footnote">Enable JavaScript to explore the full interactive calculation and sound model.</p></noscript>
+        </div>
+      </div>
+
+      <dl class="ancestral-math">
+        <div><dt>Grandfather’s lifetime</dt><dd>92 years, 19 days</dd><span class="ancestral-footnote" data-lifespan></span></div>
+        <div><dt>Days after my 26th birthday</dt><dd>24 → 6</dd></div>
+        <div><dt>Birth root : death root</dt><dd data-ratio>2 : 3</dd></div>
+      </dl>
+
+      <details class="ancestral-details" open>
+        <summary>The algorithm</summary>
+        <p><strong>Reduction.</strong> Add the digits of a date or number, then repeat until one digit remains. Intermediate values such as 11 are preserved in the display; some numerology conventions call 11 and 33 master numbers. The digital root for a positive integer is also 1 + ((n − 1) mod 9).</p>
+        <pre><code>digits ← decimal digits(input)
+steps ← [sum(digits)]
+while last(steps) &gt; 9:
+    append(steps, sum(digits(last(steps))))
+root ← last(steps)
+
+for d in digits + digits_of_each(steps):
+    pitch ← D_major[d]
+    frequency ← 440 × 2^((pitch − 69) / 12)</code></pre>
+        <p><strong>Sound.</strong> The ten digits map to ascending notes in D major (D4, E4, F♯4, G4, A4, B4, C♯5, D5, E5, F♯5). The entered digits and each reduction step form the motif. In the second playback mode the motif repeats an octave lower as a soft accompaniment to Beethoven’s opening Joy theme, rendered directly by Web Audio. This mapping is an artistic choice, not a discovered relationship between the dates and music.</p>
+      </details>
+      <details class="ancestral-details" data-js-ledger hidden>
+        <summary>Calculation ledger · every number pattern</summary>
+        <div class="ancestral-table-scroll">
+          <table class="ancestral-table">
+            <thead><tr><th scope="col">Motif</th><th scope="col">Input</th><th scope="col">Reduction</th></tr></thead>
+            <tbody data-ledger></tbody>
+          </table>
+        </div>
+        <p>Age and interval calculations count elapsed calendar days, rather than reducing the date labels. My grandfather died one calendar day after my arrival and 24 days after my birthday. The 33 − 26 interval is seven years, not a prediction. The clock and nine-day motifs are included as abstract numbers without private narrative. The death time is unknown.</p>
+      </details>
+      <details class="ancestral-details" data-js-meanings hidden>
+        <summary>Symbolic vocabulary</summary>
+        <ul class="ancestral-meanings" data-meanings></ul>
+        <p>These are interpretive associations used in modern numerology, not a scientific model of personality or destiny. Six is used here as an artistic symbol of family and service; nine as a symbol of remembrance and closure. I also draw on the biblical emphasis on faith expressed through action (James 2:26). The artwork honors ancestral memory and is not a representation of a Yoruba or Lucumí ritual. Lucumí took shape in Cuba with Yoruba roots and its own cultural history.</p>
+      </details>
+      <details class="ancestral-details">
+        <summary>Astronomical context and score</summary>
+        <p>The December solstice occurred on December 21, 2026, at 20:50 UTC (3:50 p.m. EST). The full moon occurred at December 24, 01:28 UTC, which was December 23 at 8:28 p.m. EST. These are independently published astronomical events; they neither establish the time of death nor imply causation.</p>
+        <p>Sources: <a href="https://aa.usno.navy.mil/calculated/seasons?dst=false&amp;submit=Get+Data&amp;tz=0&amp;tz_label=true&amp;tz_sign=1&amp;year=2026">U.S. Naval Observatory · seasons</a>; <a href="https://aa.usno.navy.mil/calculated/moon/phases?date=2026-12-01&amp;format=t&amp;nump=5">moon phases</a>; <a href="https://festival.si.edu/articles/1989/santeria">Smithsonian Folklife Festival · Santería</a>.</p>
+        <p>Music: Ludwig van Beethoven, <em>Symphony No. 9 in D minor, Op. 125</em>, IV (1824), Joy theme. First edition: Mainz, Schott, 1826, plate 2322, public domain; <a href="https://imslp.org/wiki/Symphony_No.9,_Op.125_(Beethoven,_Ludwig_van)">historical score at IMSLP</a>. A synthesized interpretation, not a sampled recording.</p>
+      </details>
+      <p class="ancestral-footnote">The mathematics is reproducible, and the geometry, sonification and spiritual interpretation are artistic choices. The coincidences are not evidence of supernatural causation, prediction or predetermined destiny.</p>
     </section>
 
     <section class="gallery-collection" aria-labelledby="more-work">
