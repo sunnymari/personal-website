@@ -272,6 +272,44 @@ for d in digits + digits_of_each(steps):
         <small>// <time datetime="2022-07-17">JULY 17, 2022</time> · PIER 12 · BROOKLYN, NY</small>
         <h3 id="jaden-title">Meeting Jaden Smith</h3>
         I met Jaden Smith at Algorand’s clean energy event on Pier 12 in Red Hook during the <a href="https://global.abb/group/en/media/resources/formula-e/season-8/new-york">Formula E New York City E-Prix</a>.
+        <figure style="margin:1.2rem 0">
+          <figcaption id="joy-caption">Beethoven · <em>Ode to Joy</em> · Instrumental theme</figcaption>
+          <audio id="jaden-joy" controls hidden aria-labelledby="joy-caption" style="width:100%;margin-top:.5rem;vertical-align:middle"></audio>
+        </figure>
+        <script type="module">
+import { joyNotes, midiHz } from '/src/ancestral-model.js';
+const rate = 22050;
+const beat = .58;
+const length = Math.ceil((joyNotes.reduce((sum,n)=>sum+n.beats,0)*beat+.35)*rate);
+const buffer = new ArrayBuffer(44+length*2);
+const wav = new DataView(buffer);
+function tag(offset, str) {
+  for (let i=0;i<str.length;i++) wav.setUint8(offset+i,str.charCodeAt(i));
+}
+tag(0,'RIFF'); tag(8,'WAVEfmt '); tag(36,'data');
+for (const [offset,value] of [[4,buffer.byteLength-8],[16,16],[24,rate],[28,rate*2],[40,length*2]])
+  wav.setUint32(offset,value,true);
+for (const [offset,value] of [[20,1],[22,1],[32,2],[34,16]])
+  wav.setUint16(offset,value,true);
+let cursor=0;
+for (const {midi,beats} of joyNotes) {
+  const duration=beats*beat;
+  const omega=2*Math.PI*midiHz(midi);
+  for(let i=0;i<(duration+.32)*rate;i++){
+    const t=i/rate, phase=t*omega;
+    const env=Math.min(1,t/.012)*Math.exp(-1.3*t-18*Math.max(0,t-duration*.89));
+    const tone=Math.sin(phase)+.22*Math.sin(2*phase)+.09*Math.sin(3*phase);
+    const pos=44+2*(Math.round(cursor*rate)+i);
+    wav.setInt16(pos,wav.getInt16(pos,true)+12500*env*tone,true);
+  }
+  cursor+=duration;
+}
+const player=document.querySelector('#jaden-joy');
+player.src=URL.createObjectURL(new Blob([buffer],{type:'audio/wav'}));
+player.hidden=false;
+player.addEventListener('play',()=>document.querySelector('[data-stop]')?.click());
+document.querySelectorAll('[data-play-pattern],[data-play-joy]').forEach(b=>b.addEventListener('click',()=>player.pause()));
+        </script>
         <h3 style="margin-top:1.2rem">Algorand &amp; ALGO</h3>
         On the track, electric cars run on battery power. In Web3, the energy question is how to verify transactions. <a href="https://algorand.co/blockchain">Algorand</a> uses a system called Pure Proof of Stake. Its cryptocurrency, ALGO, helps secure the network without energy-intensive mining.
       </aside>
