@@ -23,6 +23,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script type="module" src="/src/art-gallery.js"></script>
   <script type="module" src="/src/ancestral-art.js"></script>
+  <style>
+    #industry ol {padding:0;list-style:none;margin:2rem 0}
+    #industry li {border-top:1px solid var(--gallery-rule);padding:1.2rem 0}
+    #industry small {display:block;font:600 .82rem/1.6 monospace;color:var(--gallery-muted)}
+    #industry h3 {font:normal clamp(1.6rem,4vw,2rem)/1.2 var(--gallery-serif);margin:.35rem 0;color:var(--gallery-wine)}
+    #industry aside {padding:1.25rem;background:#f9e3ea;border:1px solid var(--gallery-rule)}
+    #industry a {color:var(--gallery-wine);text-decoration:underline;text-underline-offset:.2em}
+  </style>
 </head>
 <body class="gallery-page">
   <nav class="gallery-nav" aria-label="Main navigation">
@@ -53,6 +61,7 @@
         <a href="#walking-their-path">Walking Their Path <span aria-hidden="true">↓</span></a>
         <a href="#here-through-them">Here Through Them <span aria-hidden="true">↓</span></a>
         <a href="#days-on-earth">9,526 Days on Earth <span aria-hidden="true">↓</span></a>
+        <a href="#industry">Industrial Revolutions <span aria-hidden="true">↓</span></a>
         <a href="/dantes-inferno">Visit the Dante’s Inferno gallery <span aria-hidden="true">↗</span></a>
       </div>
     </header>
@@ -229,6 +238,29 @@ for d in digits + digits_of_each(steps):
         <p>This lifetime. Every one of those days, I knocked until the door opened.</p>
         <p>One life, fully lived. ♡ @marisummerss ♡</p>
       </details>
+    </section>
+
+    <section class="gallery-statement" id="industry" aria-labelledby="industry-title">
+      <h2 id="industry-title">Industrial Revolutions</h2>
+      <p>From a thread of cotton to a line of code, whose hands do we see in the finished work?</p>
+      <ol role="list">
+        <li><small>01 / Late 1700s</small><h3>Water &amp; steam</h3>
+          A spinning frame draws out cotton and twists it into yarn. Waterwheels and later steam engines let workers run many spindles at once.</li>
+        <li><small>02 / Late 1800s to early 1900s</small><h3>Electricity &amp; mass production</h3>
+          Electric motors give factories more freedom to arrange machines. On a moving assembly line, the work travels to the worker.</li>
+        <li><small>03 / Late 1900s</small><h3>Computers &amp; automation</h3>
+          A programmer writes a sequence of instructions. A robot arm follows it, welding the same seam on one car body after another.</li>
+        <li><small>04 / Early 2000s onward</small><h3>Connected machines &amp; AI</h3>
+          A sensor picks up a change in the vibration of a motor. Software compares it with past readings and alerts a technician before the line stops.</li>
+      </ol>
+      <aside aria-labelledby="industry-ai">
+        <small>// 2015 · OPENAI</small>
+        <h3 id="industry-ai">Elon Musk &amp; Sam Altman</h3>
+        OpenAI’s <a href="https://openai.com/index/introducing-openai/">founding announcement</a> named Musk and Altman as co-chairs. It also named the researchers and engineers who would build the technology. Whose names do we remember when we open a chat window?
+      </aside>
+      <h3 style="margin-top:2rem">Industry 5.0 · An open question</h3>
+      The <a href="https://research-and-innovation.ec.europa.eu/research-area/industrial-research-and-innovation/industry-50_en">European Commission’s vision</a> builds on Industry 4.0 by putting worker well-being, sustainability and resilience at the center. If a machine saves an hour, who gets that hour back?
+      <p><a href="https://www.weforum.org/stories/2016/01/the-fourth-industrial-revolution-what-it-means-and-how-to-respond/">Read about the four industrial revolutions</a></p>
     </section>
 
     <section class="gallery-collection" aria-labelledby="more-work">
