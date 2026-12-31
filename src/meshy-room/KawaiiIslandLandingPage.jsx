@@ -77,6 +77,16 @@ export default function KawaiiIslandLandingPage() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#9ed8ff] text-[#8f5f79]">
       <style>{`
+        .homepage .island-home-link {
+          display: inline-flex; align-items: center; justify-content: center;
+          pointer-events: auto; flex: none; gap: 8px; min-height: 44px;
+          padding: 7px 22px; border: 3px solid white; border-radius: 999px;
+          background: #ffc3e0; color: #702753; font: 900 17px/1.3 Nunito, sans-serif;
+          text-decoration: none; box-shadow: 0 4px #cb679b, 0 7px 14px #69325630;
+        }
+        .homepage .island-home-link:hover { background: #ffdaed; }
+        .homepage .island-home-link:focus-visible { outline: 3px solid #702753; outline-offset: 5px; }
+        .homepage .island-home-link:active { transform: translateY(2px); }
         @keyframes floaty {
           0%, 100% { transform: translateY(0px); }
           50% { transform: translateY(-8px); }
@@ -155,6 +165,10 @@ export default function KawaiiIslandLandingPage() {
             </div>
           </div>
         </div>
+
+        <a className="island-home-link" href="/lets-go-home.html">
+          <span aria-hidden="true">♡</span> Let’s Go Home
+        </a>
 
         <p className="mt-auto pt-3 text-sm font-bold sm:hidden">Swipe for more pages →</p>
         <nav aria-label="Site navigation" className="island-page-menu sm:mt-auto flex w-full max-w-[960px] snap-x snap-mandatory flex-row gap-3 overflow-x-auto pb-4 pt-2 pointer-events-auto sm:grid sm:gap-3 sm:overflow-visible sm:pb-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
