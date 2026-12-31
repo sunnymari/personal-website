@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;padding:3vw;max-width:1230px;background:#081426;color:#f5f2ec;font:16px/1.5 system-ui}h1,h2{font:normal  clamp(32px,5vw,66px) Georgia;margin:8px 0}h2{font-size:29px}small{color:#91e5db;letter-spacing:2px}main{display:grid;grid-template-columns:1.55fr 1fr;gap:24px}canvas{width:100%;display:block;touch-action:none;cursor:grab}button,select,a{background:#142942;color:inherit;border:1px solid #3a506a;border-radius:18px;font:inherit;padding:7px 13px;margin:3px;cursor:pointer;max-width:98%}button:hover,button.on{background:#ffcf91;color:#151e31}main>*{min-width:0}aside,details{padding:18px;border-radius:20px;background:#0f2036;margin:14px 0}p{color:#c2cee0;margin:9px 0}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#a3e5d8;font-size:14px}#list{max-height:240px;overflow:auto}#list button{text-align:left;width:96%;font-size:14px}a{display:inline-block;font-size:14px}nav{text-align:center}#info{border-left:3px solid #ffcf91;padding-left:15px;margin:15px 0}label{display:inline-block;font-size:14px;margin:5px}footer{font-size:13px;color:#93a8bb}@media(max-width:740px){main{display:block}aside{padding:13px}button{font-size:14px}}
 </style>
-<a href="/oppenheimer.html#bowie-2000">← Timeline</a> <small>MARISSA CURRY &nbsp; / &nbsp; INTERACTIVE ATLAS</small><h1>From Bowie to the Cape</h1>
+<a href="/oppenheimer.html#bowie-2000">← Timeline</a> <a href="/lets-go-home.html" target="_top">Let’s Go Home</a> <small>MARISSA CURRY &nbsp; / &nbsp; INTERACTIVE ATLAS</small><h1>From Bowie to the Cape</h1>
 <p>Drag to rotate. Tap a pin or choose a place. The dotted arc connects Bowie to my 2017 trip.</p>
 <main><div><canvas width=680 height=680 aria-label="Interactive globe with an arc from Bowie to Cape Town"></canvas>
 <nav><button onclick="overview()">Globe</button><button onclick="go('bowie',480)">Bowie close-up</button><button onclick="go('cape')">Cape Town · 2017</button><button onclick="zoom(.5)">−</button><button onclick="zoom(2)">+</button></nav>
@@ -63,5 +63,5 @@ pins=[];let boxes=[];for(let n of [sel,...nodes.filter(n=>n!==sel)].filter(n=>ac
 }
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,lat,lon]};
 cv.onpointermove=e=>{if(!drag)return;let k=140/cv.clientWidth/z;lon=drag[3]-(e.clientX-drag[0])*k;lat=Math.max(-89,Math.min(89,drag[2]+(e.clientY-drag[1])*k));draw()};
-cv.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5){let k=680/cv.clientWidth,p=pins.find(p=>Math.hypot(p.x-e.offsetX*k,p.y-e.offsetY*k)<16);if(p)go(p.n.id)}drag=null};cv.onpointercancel=()=>drag=null;details(sel)
+cv.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5){let k=680/cv.clientWidth,p=pins.find(p=>Math.hypot(p.x-e.offsetX*k,p.y-e.offsetY*k)<16);if(p)go(p.n.id)}drag=null};cv.onpointercancel=()=>drag=null;if(location.hash==='#bowie')go('bowie',480);else details(sel)
 </script></html>
