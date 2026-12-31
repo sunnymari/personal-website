@@ -112,14 +112,37 @@
             <li><span class="ancestral-date-label"><span class="ancestral-swatch" aria-hidden="true"></span>Marissa · birth</span><strong>15 → 6</strong><time datetime="2000-11-29">November 29, 2000</time></li>
             <li><span class="ancestral-date-label"><span class="ancestral-swatch" aria-hidden="true"></span>Grandfather · death</span><strong>18 → 9</strong><time datetime="2026-12-23">December 23, 2026 · Wednesday</time></li>
           </ul>
+          <section aria-labelledby="sound-journey" style="margin:1.5rem 0">
+            <h3 id="sound-journey">Grief → Remembrance → Joy</h3>
+            <p id="lament-title"><strong>1. Grief</strong> · Mozart, <em>Lacrimosa</em> in D minor</p>
+            <audio id="lacrimosa" aria-labelledby="lament-title" controls preload="none" style="width:100%;margin:.6rem 0">
+              <source src="https://upload.wikimedia.org/wikipedia/commons/6/6c/PMLP02751-S002-07-Mozart_Requiem_Mass.ogg" type="audio/ogg">
+              <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6c/PMLP02751-S002-07-Mozart_Requiem_Mass.ogg/PMLP02751-S002-07-Mozart_Requiem_Mass.ogg.mp3" type="audio/mpeg">
+            </audio>
+            <p class="ancestral-footnote"><a href="https://commons.wikimedia.org/wiki/File:PMLP02751-S002-07-Mozart_Requiem_Mass.ogg">Listen on Wikimedia Commons</a> · Mozart, Requiem K. 626, VII. Recording via IMSLP, unchanged · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+            <p><strong>2. Remembrance</strong> · Hear a family date become a melody on the D major scale.</p>
+            <p><strong>3. Joy</strong> · Hear the same pattern beneath Beethoven’s <em>Ode to Joy</em>.</p>
+          </section>
+          <script type="module">
+const lament = document.querySelector('#lacrimosa');
+const jaden = document.querySelector('#jaden-joy');
+lament.addEventListener('play', () => {
+  jaden?.pause();
+  document.querySelector('[data-stop]:not(:disabled)')?.click();
+});
+jaden?.addEventListener('play', () => lament.pause());
+document.querySelectorAll('[data-play-pattern],[data-play-joy]').forEach(button =>
+  button.addEventListener('click', () => lament.pause()));
+window.addEventListener('pagehide', () => lament.pause());
+          </script>
           <div class="ancestral-controls" data-controls hidden>
             <label for="ancestral-pattern">Choose a number pattern</label>
             <select id="ancestral-pattern"></select>
             <p class="ancestral-equation" data-equation aria-live="polite"></p>
             <p class="ancestral-notes" data-notes></p>
             <div class="ancestral-buttons">
-              <button data-play-pattern type="button">Play pattern</button>
-              <button data-play-joy type="button">Ode to Joy + pattern</button>
+              <button data-play-pattern type="button">2. Play Remembrance</button>
+              <button data-play-joy type="button">3. Play Ode to Joy + pattern</button>
               <button data-stop type="button" disabled>Stop</button>
             </div>
             <p class="ancestral-status" data-status role="status">Sound is optional. Press Play to listen.</p>
